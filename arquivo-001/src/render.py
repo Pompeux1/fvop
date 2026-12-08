@@ -441,7 +441,7 @@ SPEED = 360.0            # world px / s
 T_ROAD0 = 10.8
 
 
-def truck(p, x, t, bob=0.0, lights=True):
+def truck(p, x, t, bob=0.0, lights=True, driver=True, look=1):
     """Side-view stickman truck facing right; x = rear of trailer. Returns headlight point."""
     by = bob
     # shadow
@@ -461,9 +461,10 @@ def truck(p, x, t, bob=0.0, lights=True):
     p.rect(cx0 + 200, 1168 + by, cx0 + 214, 1206 + by, r=4, fill=MID)          # bumper
     # window with the driver (cap) inside
     p.rect(cx0 + 64, 1076 + by, cx0 + 130, 1126 + by, r=8, fill=GLASS)
-    p.circle(cx0 + 92, 1106 + by, 13, fill=MID)
-    driver_cap(p, cx0 + 92, 1106 + by, 13, 1)
-    p.rect(cx0 + 80, 1119 + by, cx0 + 104, 1128 + by, fill=MID)
+    if driver:
+        p.circle(cx0 + 92, 1106 + by, 13, fill=MID)
+        driver_cap(p, cx0 + 92, 1106 + by, 13, look)
+        p.rect(cx0 + 80, 1119 + by, cx0 + 104, 1128 + by, fill=MID)
     p.line([(cx0 + 20, 1140 + by), (cx0 + 50, 1140 + by)], fill=MID, width=3)  # door handle
     p.rect(cx0 + 40, 1046 + by, cx0 + 48, 1076 + by, fill=MID)                 # exhaust
     hl = (cx0 + 204, 1150 + by)
@@ -606,10 +607,10 @@ def scene02_road(img, t, shot):
     return fx
 
 
-def scene02_cabin(img, t):
+def scene02_cabin(img, t, t_change=14.56, label="CAM 02  /  CABINE"):
     """Framed in-cab feed: driver (cap) at the wheel, empty passenger seat, dash clock."""
     p = Pen(img)
-    draw_chrome(p, "CAM 02  /  CABINE")
+    draw_chrome(p, label)
     x0, y0, x1, y1 = 84, 560, 932, 1360
     # windshield view
     p.rect(x0, y0, x1, y1, r=16, fill=(5, 7, 10))
@@ -632,7 +633,6 @@ def scene02_cabin(img, t):
     p.rect(x0 + 10, 1000, x1 - 10, 1100, r=20, fill=DARK_SLATE)
     p.line([(x0 + 30, 1002), (x1 - 30, 1002)], fill=SLATE, width=3)
     # dash clock 02:16 -> 02:17 on "história"
-    t_change = 14.56
     p.rect(CX - 90, 1022, CX + 90, 1082, r=10, fill=(8, 10, 13), outline=SLATE, width=2)
     mm = "17" if t >= t_change else "16"
     colon = ":" if int(t * 2) % 2 == 0 else " "
@@ -667,8 +667,8 @@ def scene02_cabin(img, t):
     if t < t_change:
         tc = "02:16:%02d" % min(59, int(secs))
     else:
-        tc = "02:17:%02d" % int(t - t_change)
-    cam_hud(p, x0, y0, x1, y1, "CAM 02  /  CABINE", tc, t)
+        tc = "02:17:%02d" % (int(t - t_change) % 60)
+    cam_hud(p, x0, y0, x1, y1, label, tc, t)
     return {}
 
 
@@ -697,6 +697,8 @@ del _bm
 
 
 def crt(im1x, frame, fx, cut_twitch=0):
+    if fx.get("shake"):
+        im1x = im1x.transform(im1x.size, Image.AFFINE, (1, 0, fx["shake"][0], 0, 1, fx["shake"][1]))
     src = np.asarray(im1x, dtype=np.float32)
     small = im1x.resize((W // 4, H // 4), Image.BILINEAR)
     b1 = np.asarray(small.filter(ImageFilter.GaussianBlur(1.0)).resize((W, H), Image.BILINEAR), dtype=np.float32)
@@ -724,7 +726,15 @@ def crt(im1x, frame, fx, cut_twitch=0):
     if fx.get("tape", 0) > 0:
         ty = int((frame * 37) % H)
         out[ty:ty + 40] += rng.normal(30, 40, (min(40, H - ty), W, 1)).astype(np.float32) * fx["tape"]
+    if fx.get("flicker"):
+        out *= 1.0 + 0.045 * fx["flicker"] * rng.uniform(-1, 1)
+    if fx.get("scratch"):
+        for _ in range(int(rng.integers(0, 3))):
+            x = int(rng.uniform(40, W - 40))
+            out[:, x:x + 2] += 26 * fx["scratch"]
     out = out * _SCAN * _VIG * _BEZEL
+    if fx.get("blackout"):
+        out[:] = 0
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
@@ -762,14 +772,16 @@ def render_frame(f):
             fx["glitch"] = 0.7
     elif shot == "s02b-cabine":
         fx = scene02_cabin(img, t)
-    elif shot == "s03-transicao":
-        fx = scene03_transition(img, t)
-    else:
+    elif shot.startswith("s02"):
         fx = scene02_road(img, t, shot)
+    else:
+        import scenes2
+        fx = scenes2.draw(img, t, shot)
     im1 = img.resize((W, H), Image.LANCZOS)
     tw = 5 if f in CUT_FRAMES else (-2 if (f - 1) in CUT_FRAMES else 0)
     out = crt(im1, f, fx, tw)
-    draw_caption(out, t)
+    if not fx.get("blackout"):
+        draw_caption(out, t)
     return out
 
 

@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "purpose": "project_selected_audio",
+  "catalog_sha256": "83e5eae2452b5010e8b62eceeacefddfd28aba5fc85f976f788ddb9d3497fdf6",
+  "assets": [
+    {
+      "id": "bgm-heartbreaking",
+      "title": "Heartbreaking",
+      "kind": "music",
+      "category": "sad",
+      "tags": [
+        "sad",
+        "disappointment",
+        "piano"
+      ],
+      "recommended_use_zh": "落空、失落、短暂情绪回落",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-heartbreaking",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100208",
+      "path": "audio/music/bgm-heartbreaking.mp3",
+      "sha256": "b888fa087b580959d5bd49e61340b44dc0b9f85cd3b4c2d35042d47edea77ae8",
+      "original_sha256": "b888fa087b580959d5bd49e61340b44dc0b9f85cd3b4c2d35042d47edea77ae8",
+      "original_filename": "Heartbreaking.mp3",
+      "bytes": 3947252,
+      "duration": 96.048,
+      "sample_rate": 48000,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-heartbreaking/official-record.json",
+          "evidence/bgm-heartbreaking/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Heartbreaking\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100208\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:01:36",
+        "bpm": "72",
+        "instruments": "Piano",
+        "feel": "Calming, Somber",
+        "uploaded": "2007-01-01"
+      },
+      "roles": [
+        "sad-bed"
+      ],
+      "style_hints": []
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-footstep-footstepgrass01",
+      "title": "FootstepGrass01",
+      "kind": "sfx",
+      "category": "footsteps-grass",
+      "tags": [
+        "footsteps-grass",
+        "one-shot"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Footstep/FootstepGrass01.wav",
+      "original_sha256": "240252830b467ae2a694c97f374a9272d92f3f096a686f251a93b64148c124b9",
+      "sha256": "240252830b467ae2a694c97f374a9272d92f3f096a686f251a93b64148c124b9",
+      "canonical_pcm_sha256": "c217332b20a43c50c016877ed90de44626704a4eb699f37dfefa6c11851258ba",
+      "duration": 0.241746,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 43380,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass01.wav",
+      "roles": [
+        "walk"
+      ],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-footstep-footstepgrass02",
+      "title": "FootstepGrass02",
+      "kind": "sfx",
+      "category": "footsteps-grass",
+      "tags": [
+        "footsteps-grass",
+        "one-shot"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Footstep/FootstepGrass02.wav",
+      "original_sha256": "b6d51498d0d08df13a07f7e0a0671994c6881922e3c1e4329af6eb9043e58a14",
+      "sha256": "b6d51498d0d08df13a07f7e0a0671994c6881922e3c1e4329af6eb9043e58a14",
+      "canonical_pcm_sha256": "7d8674f66d721c3da0650f9ba8d3aafb4bd7629b77758c637cede53166901165",
+      "duration": 0.181315,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 32720,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass02.wav",
+      "roles": [
+        "walk"
+      ],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-footstep-footstepgrass03",
+      "title": "FootstepGrass03",
+      "kind": "sfx",
+      "category": "footsteps-grass",
+      "tags": [
+        "footsteps-grass",
+        "one-shot"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Footstep/FootstepGrass03.wav",
+      "original_sha256": "ea8debf94f49da3bb700d4c08a034608b8bece67ffb9c4ed357bb04a9ca9a64b",
+      "sha256": "ea8debf94f49da3bb700d4c08a034608b8bece67ffb9c4ed357bb04a9ca9a64b",
+      "canonical_pcm_sha256": "a0c65f00065dcca21bdf2fa04c06135ef343db5896b1e45f0514186773e660cf",
+      "duration": 0.392336,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 69944,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass03.wav",
+      "roles": [
+        "walk"
+      ],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-footstep-footstepgrass04",
+      "title": "FootstepGrass04",
+      "kind": "sfx",
+      "category": "footsteps-grass",
+      "tags": [
+        "footsteps-grass",
+        "one-shot"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Footstep/FootstepGrass04.wav",
+      "original_sha256": "ae34c12beb48f041a811f28c134d518a8c1cb4cbafba89a683ae6e010adbc0ff",
+      "sha256": "ae34c12beb48f041a811f28c134d518a8c1cb4cbafba89a683ae6e010adbc0ff",
+      "canonical_pcm_sha256": "bee4b325ceb775dd3be1da14b0010f08880ca5635f086aea20d3ef557188b59a",
+      "duration": 0.747029,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 132512,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass04.wav",
+      "roles": [
+        "walk"
+      ],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-foliage-foliage01",
+      "title": "Foliage01",
+      "kind": "sfx",
+      "category": "foliage-foley",
+      "tags": [
+        "foliage-foley",
+        "one-shot"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Foliage/Foliage01.wav",
+      "original_sha256": "cf390fc8e02f026ec4f4e71bab8857fcdb8cd0ea071d835cf36f0afce61e1908",
+      "sha256": "cf390fc8e02f026ec4f4e71bab8857fcdb8cd0ea071d835cf36f0afce61e1908",
+      "canonical_pcm_sha256": "54e35143bb59c5e1bf4c751f7bf2e0aa2d859bcdf7fc7a890ad78ce16082c9c1",
+      "duration": 0.646508,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 114780,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Foliage/Foliage01.wav",
+      "roles": [],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": []
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-foliage-foliage02",
+      "title": "Foliage02",
+      "kind": "sfx",
+      "category": "foliage-foley",
+      "tags": [
+        "foliage-foley",
+        "one-shot"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Foliage/Foliage02.wav",
+      "original_sha256": "a8ac555db703f0589f8247860245f48fdf65cea20548facf87821dce271af871",
+      "sha256": "a8ac555db703f0589f8247860245f48fdf65cea20548facf87821dce271af871",
+      "canonical_pcm_sha256": "e17b88111b2534d6ed52a3e2ca09e12e4db31018dcbf0d17216341823c7f96f0",
+      "duration": 0.631383,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 112112,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Foliage/Foliage02.wav",
+      "roles": [],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": []
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-foliage-foliage03",
+      "title": "Foliage03",
+      "kind": "sfx",
+      "category": "foliage-foley",
+      "tags": [
+        "foliage-foley",
+        "one-shot"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Foliage/Foliage03.wav",
+      "original_sha256": "75a72bf1bfa8c9c3a944777c30c746df8e9c561d5609f87eca16ec16ce9b010b",
+      "sha256": "75a72bf1bfa8c9c3a944777c30c746df8e9c561d5609f87eca16ec16ce9b010b",
+      "canonical_pcm_sha256": "b2d981f5110cc3fddf1b249f7e349885ed843d201805a0695024c9240c004f47",
+      "duration": 0.629456,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 111772,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Foliage/Foliage03.wav",
+      "roles": [],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "bgm-heartbreaking",
+      "title": "Heartbreaking",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100208",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartbreaking.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-heartbreaking/official-record.json",
+        "evidence/bgm-heartbreaking/acquisition.json"
+      ]
+    },
+    {
+      "id": "antoine-nature",
+      "title": "Nature Sounds Pack",
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_declaration_urls": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "retrieved_at": "2026-11-14T07:06:32.223340+00:00",
+      "description": "Hi, my name is Antoine. I'm a French Sound Designer. I've created a Sound pack with the theme of nature. Ambient sound (5 sounds) Foliage (6 sounds) Footstep (9 sounds) Stream (3 sounds) Here is my portfolio : https://antoinegoumain.fr/ Here is my LinkedIn : https://www.linkedin.com/in/antoinegoumain/ Here is my Patreon page if you like my work and you want to help me : https://www.patreon.com/antoinegoumain",
+      "attribution_notice": "Copyright/Attribution Notice: Share — copy and redistribute the material in any medium or format Adapt — remix, transform, and build upon the material for any purpose, even commercially. It would be nice if you can credit.",
+      "license_declaration": "License(s): CC-BY 4.0",
+      "downloads": [
+        {
+          "url": "https://opengameart.org/sites/default/files/nature_sounds_pack.7z",
+          "filename": "nature_sounds_pack.7z",
+          "sha256": "b308acf3848d57fa27b4cb8f5dc644595fb0792ef979c7157032532781da178f",
+          "bytes": 8044155
+        }
+      ],
+      "download_url": "https://opengameart.org/sites/default/files/nature_sounds_pack.7z",
+      "source_page_sha256": "3a9653dac49983eec2a82dd1126df3fa3a939afc0fd03c4c2a85694c0188d2d5",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/antoine-nature/acquisition.json"
+      ]
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "evidence/bgm-heartbreaking/official-record.json",
+      "sha256": "b57d3088804a52890ed36cc3a0600689966f3abdca706567f94d43f60dfe9584"
+    },
+    {
+      "path": "evidence/bgm-heartbreaking/acquisition.json",
+      "sha256": "fc79fb3d0ae83bbf77d792a29913b85199e246594769321bfed36cdd574dff35"
+    },
+    {
+      "path": "evidence/antoine-nature/acquisition.json",
+      "sha256": "da08b95a43906345342bade97db745630188c899ed8310c145e3745b1b5b9399"
+    }
+  ],
+  "required_credits_path": "CREDITS.md",
+  "files": [
+    {
+      "path": "audio/music/bgm-heartbreaking.mp3",
+      "sha256": "b888fa087b580959d5bd49e61340b44dc0b9f85cd3b4c2d35042d47edea77ae8",
+      "bytes": 3947252,
+      "role": "audio"
+    },
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-heartbreaking/official-record.json",
+      "sha256": "b57d3088804a52890ed36cc3a0600689966f3abdca706567f94d43f60dfe9584",
+      "bytes": 625,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-heartbreaking/acquisition.json",
+      "sha256": "fc79fb3d0ae83bbf77d792a29913b85199e246594769321bfed36cdd574dff35",
+      "bytes": 1059,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass01.wav",
+      "sha256": "240252830b467ae2a694c97f374a9272d92f3f096a686f251a93b64148c124b9",
+      "bytes": 43380,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/antoine-nature/acquisition.json",
+      "sha256": "da08b95a43906345342bade97db745630188c899ed8310c145e3745b1b5b9399",
+      "bytes": 1593,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass02.wav",
+      "sha256": "b6d51498d0d08df13a07f7e0a0671994c6881922e3c1e4329af6eb9043e58a14",
+      "bytes": 32720,
+      "role": "audio"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass03.wav",
+      "sha256": "ea8debf94f49da3bb700d4c08a034608b8bece67ffb9c4ed357bb04a9ca9a64b",
+      "bytes": 69944,
+      "role": "audio"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Footstep/FootstepGrass04.wav",
+      "sha256": "ae34c12beb48f041a811f28c134d518a8c1cb4cbafba89a683ae6e010adbc0ff",
+      "bytes": 132512,
+      "role": "audio"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Foliage/Foliage01.wav",
+      "sha256": "cf390fc8e02f026ec4f4e71bab8857fcdb8cd0ea071d835cf36f0afce61e1908",
+      "bytes": 114780,
+      "role": "audio"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Foliage/Foliage02.wav",
+      "sha256": "a8ac555db703f0589f8247860245f48fdf65cea20548facf87821dce271af871",
+      "bytes": 112112,
+      "role": "audio"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Foliage/Foliage03.wav",
+      "sha256": "75a72bf1bfa8c9c3a944777c30c746df8e9c561d5609f87eca16ec16ce9b010b",
+      "bytes": 111772,
+      "role": "audio"
+    },
+    {
+      "path": "CREDITS.md",
+      "sha256": "cae85cf61d43840d13593974151d94b5c8b318851d29cd0209d489a5ff6306d4",
+      "bytes": 3777,
+      "role": "credits"
+    }
+  ]
+}
