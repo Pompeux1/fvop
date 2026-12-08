@@ -7,45 +7,52 @@
 
 ---
 
-## Parte A — Identidade visual do canal **Histórias Narradas** (a "bíblia" de produção)
+## Parte A — Identidade visual do canal **Histórias Narradas** (a "bíblia" de produção, v3)
 
-Tudo abaixo vale para **todos** os vídeos do canal. A paleta é azul, pensada para não lembrar nenhuma das referências: o Kingsmap usa preto com amarelo e caixas brancas.
+Tudo abaixo vale para **todos** os vídeos do canal. A v3 adota a linguagem de "atlas pintado" que o canal escolheu como referência: mapa colorido com relevo, câmera inclinada, nomes com serifa, ícones em medalhões e transições por nuvens. A assinatura própria vem do **azul** (protagonista, rótulos e vinheta HN), dos painéis de pergaminho para comparações e da régua de anos azul-marinho. Nenhuma arte, música ou elemento gráfico da referência é copiado: tudo é gerado pelo motor do canal a partir de dados públicos.
 
 | Elemento | Definição |
 |---|---|
 | **Nome / assinatura** | **HISTÓRIAS NARRADAS** · subtítulo "O MUNDO CONTADO NO MAPA" · monograma **HN** dentro de um hexágono azul |
-| **Oceano** | Azul-marinho profundo `#060E1C`, um pouco mais claro perto da costa |
-| **Terra** | Relevo sombreado em cinza-azulado (tom máximo `#C4CFDD`) |
-| **Cor do canal / protagonista** | **Azul-celeste** `#3FA9F5` (preenchimento) · `#9BD5FF` (destaques e monogramas) |
-| **Paleta de potências (fixa no canal)** | Protagonista: azul-celeste `#3FA9F5` · Mongóis/Horda: vermelho `#B8423A` · Suécia: amarelo `#E3B341` · Polônia-Lituânia: rosa `#D0607F` · Otomanos: verde-escuro `#3E9C6B` · China (Qing): roxo `#8E5BC9` · Brasil (comparações): verde-bandeira `#3FA34D` · Riqueza/recursos (peles, ouro): âmbar luminoso |
-| **Tipografia** | **Inter ExtraBold/Bold** (gratuita) em MAIÚSCULAS para rótulos; Inter SemiBold para legendas |
-| **Rótulos** | Caixa azul-marinho `#0E2240` (94% opaca), texto `#EAF2FF` e **barra vertical azul-celeste à esquerda** (marca do canal) |
-| **Números grandes** | Mesma caixa marinho com o número gigante + faixa azul-celeste abaixo com a margem de incerteza |
-| **Pílula do ano** | Centro inferior, fundo `#0A1830`, borda azul-celeste, ano em branco |
-| **Personagens** | **Ficha de personagem**: hexágono azul com retrato, ou com **monograma** quando não houver retrato (ex.: "P·I", "C·II"), mais nome, anos e papel. Entra deslizando pela esquerda. |
-| **Pinturas e documentos** | Cartão flutuante com borda fina azul-celeste e crédito: `AUTOR, ANO · DOMÍNIO PÚBLICO` |
-| **Reconstruções** | Tela cheia, levemente dessaturadas e esfriadas (tom azul), vinheta, selo **`RECONSTRUÇÃO POR IA`** no canto inferior esquerdo |
-| **Comparações de tamanho** | Sempre num **painel de área igual** ("PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA"), nunca no Mercator |
+| **Mapa-base** | Relevo natural pintado (Natural Earth II, domínio público): florestas verdes, tundra, estepe dourada, desertos ocre e cordilheiras sombreadas |
+| **Oceano** | Azul-petróleo profundo com degradê de profundidade e **brilho ciano na costa** |
+| **Rios e lagos** | Azul-ciano claro, ficando mais grossos no zoom |
+| **Câmera** | **2.5D inclinada** (perspectiva de "mesa de guerra"), com névoa leve no horizonte e sombras de nuvens passando sobre o mapa |
+| **Cor do canal / protagonista** | **Azul-royal** `#2F6EE6` com o relevo aparecendo por baixo e contorno branco fino · `#3FA9F5` / `#9BD5FF` nos destaques |
+| **Paleta de potências (fixa no canal)** | Protagonista: azul-royal · Mongóis/Horda: vermelho-sangue `#A8221E` · Suécia: amarelo `#E3B341` · Polônia-Lituânia: rosa `#D0607F` · Otomanos: verde-escuro `#3E9C6B` · China (Qing): roxo `#8E5BC9` · Brasil (comparações): verde-bandeira `#2FA84F` · Riqueza/recursos: âmbar luminoso |
+| **Tipografia** | **Cinzel** (serifa clássica, licença OFL) para nomes de territórios, títulos e fichas · **Inter** Bold para números e rótulos |
+| **Nomes no mapa** | Cinzel branco com sombra, "deitado" no plano do mapa (inclina junto com a câmera) |
+| **Mares e oceanos** | Inter em **ciano, letras espaçadas** (ex.: `M A R   N E G R O`), aparecem só na escala certa |
+| **Rótulos** | Caixa azul-marinho `#0E2240` com **barra azul-celeste à esquerda** (marca do canal) |
+| **Medalhões de ícone** | Círculo escuro com aro prateado e ícone ilustrado (moedas, coroa, espadas, relógio, "?", cidade, floco de neve); entram com um "salto" |
+| **Rotas** | **Faixa listrada** grossa (âmbar/preto) para tributos, comércio e caminhos de exército; **seta curva grossa** com borda branca para avanços e expedições |
+| **Pulsos** | Anéis concêntricos em cidades-chave (capitais, batalhas) |
+| **Régua de anos** | Fileira de 7 caixas no rodapé; o ano atual fica em azul-celeste e os vizinhos em branco |
+| **Personagens** | **Moldura metálica prateada** com losangos no topo e na base; retrato (ou monograma provisório), nome em Cinzel e anos. Entra deslizando pela esquerda. |
+| **Viagem no tempo** | Mergulho em **nuvens** com o **ano gigante em 3D** (face gelo-azulada, laterais azul-marinho) |
+| **Comparações de tamanho** | **Painel de pergaminho** com rosa dos ventos, sempre em **projeção de área igual** ("PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA"), nunca no Mercator |
+| **Pinturas e documentos** | Na mesma moldura metálica, com crédito `AUTOR, ANO · DOMÍNIO PÚBLICO` |
+| **Reconstruções** | Tela cheia, levemente esfriadas (tom azul), vinheta, selo **`RECONSTRUÇÃO POR IA`** no canto inferior esquerdo |
 | **Fronteiras atuais** | As reconhecidas internacionalmente (ex.: Crimeia como Ucrânia nos mapas atuais) |
-| **Ritmo** | Algo novo a cada 4–6 s; câmera sempre em movimento lento com aceleração e desaceleração; fronteiras "crescem" a partir de um ponto |
-| **Som** | Trilha baixa (−24 a −28 dB sob a voz), "whoosh" nas transições, "tick" na contagem de anos, ambiência (vento, neve, mar). Mix em −14 LUFS |
+| **Ritmo** | Plano-sequência: a câmera quase nunca corta, só voa de um ponto a outro. Algo novo a cada 4–6 s |
+| **Som** | Trilha baixa (−24 a −28 dB sob a voz), "whoosh" nas nuvens, "pop" nos medalhões, "tick" na régua de anos, ambiência (vento, neve, mar). Mix em −14 LUFS |
 | **Vinheta** | 3 s: o hexágono se desenha, o monograma HN aparece e depois o nome do canal |
 
 ### A1. Kit de animações (para não depender só de banco de imagens)
-Esses recursos são gerados pelo motor do canal (`ferramentas/render.py`) e não precisam de nenhuma imagem pronta:
+Esses recursos são gerados pelo motor do canal (`ferramentas/render3.py` + `ferramentas/basemap3.py`) e não precisam de nenhuma imagem pronta:
 
-1. **Mapa com câmera viva:** zoom e pan suaves, com troca automática para relevo de alta resolução nos zooms próximos.
-2. **Território que cresce** a partir de um ponto (conquista) ou se revela em "cortina" (de oeste para leste).
-3. **Painel de comparação de área igual** (ex.: quantos Brasis cabem).
-4. **Rotas tracejadas animadas** (campanhas, expedições, rotas de comércio).
-5. **Linha do tempo no topo**, com os marcos do capítulo se acendendo.
-6. **Ficha de personagem** com monograma (vira retrato quando houver pintura).
-7. **Contador de números e de anos** (pílula, "11 FUSOS HORÁRIOS" contando).
-8. **Faixas e camadas temáticas** (fusos horários, rios, cordilheiras).
-9. **Partículas de ambiente:** neve, brilho de recursos (peles, ouro), poeira e fumaça de batalha.
-10. **Pontos pulsantes** em cidades, com anel animado.
+1. **Mapa pintado com câmera 2.5D** e troca automática para relevo de alta resolução nos zooms próximos.
+2. **Território que cresce** a partir de um ponto (conquista) ou se revela em "cortina" (de oeste para leste), sempre sem pintar mares e lagos.
+3. **Transição por nuvens** com ano 3D.
+4. **Painel de pergaminho** de área igual (ex.: quantos Brasis cabem).
+5. **Rota listrada** e **seta curva grossa**.
+6. **Medalhões de ícone** com salto.
+7. **Moldura metálica** de personagem (vira retrato quando houver pintura).
+8. **Régua de anos** e contador ("11 FUSOS HORÁRIOS" contando).
+9. **Faixas temáticas** (fusos horários, rios, cordilheiras).
+10. **Partículas e pulsos:** brilho de recursos (peles, ouro), anéis concêntricos, sombras de nuvens.
 
-Próximos itens do kit para o vídeo completo: cartão de documento/citação com efeito de máquina de escrever, árvore dinástica (Rurikidas → Romanov), gráfico de barras animado (população e área por século), setas de batalha com blocos de tropas e *parallax* 2.5D nas pinturas e reconstruções.
+Próximos itens do kit para o vídeo completo: cartão de documento/citação com efeito de máquina de escrever, árvore dinástica (Rurikidas → Romanov), quadro de batalha (estandartes, blocos de tropas, "1 UNIDADE = 1.000"), gráfico animado de área por século e *parallax* 2.5D nas pinturas e reconstruções.
 
 **Regra de ouro de precisão:** toda fronteira histórica é aproximada — mostrar a legenda discreta `FRONTEIRAS APROXIMADAS` sempre que um mapa histórico aparecer.
 
@@ -61,13 +68,13 @@ Legenda das marcações:
 
 ### 0. GANCHO (0:00 – 1:15)
 
-**[MAPA]** Abre no mundo inteiro, escuro. A Rússia atual acende em cobre, de oeste a leste, como um rastilho de pólvora.
+**[MAPA]** Abre atravessando nuvens até revelar o mundo inteiro, em câmera inclinada. A Rússia atual acende em azul-royal, de oeste a leste, como um rastilho de pólvora.
 **[TEXTO]** `≈ 17,1 MILHÕES KM²`
 
 NARRAÇÃO:
 *Este é o maior país do planeta. Mais de dezessete milhões de quilômetros quadrados.*
 
-**[MAPA]** O contorno do Brasil (verde) se descola da América do Sul e "voa" até a Rússia — **em tamanho real**, corrigido para a latitude (não é o tamanho distorcido do mapa). Cabe uma vez… e uma segunda cópia aparece ao lado.
+**[MAPA]** O mapa vira um **painel de pergaminho** de área igual. O contorno do Brasil (verde) se descola da América do Sul e "voa" até a Rússia — **em tamanho real**, corrigido para a latitude (não é o tamanho distorcido do mapa). Cabe uma vez… e uma segunda cópia aparece ao lado.
 
 *Pra você ter uma ideia: se a gente pegar o Brasil e colocar em cima da Rússia, ele cabe duas vezes. E ainda sobra espaço.*
 
@@ -81,7 +88,7 @@ NARRAÇÃO:
 *Só a Sibéria, sozinha, é maior que o Brasil inteiro.*
 
 **[SOM]** Corte seco. Silêncio de 1 s.
-**[MAPA]** Tudo apaga. Zoom forte até um pontinho no meio da floresta. Pílula do ano: `1300`.
+**[MAPA]** Tudo apaga. Mergulho nas nuvens com o ano **1300** em 3D; ao sair delas, zoom forte até um pontinho no meio da floresta. Régua de anos: `1300`.
 **[3D]** Uma pequena fortaleza de madeira à beira de um rio: Moscou.
 
 *Mas, há setecentos anos, nada disso existia. Em 1300, Moscou era só um principado pequeno, cercado de floresta, que caberia várias vezes dentro de Minas Gerais. E mais: Moscou nem era livre. Ela pagava tributo aos herdeiros do maior império de terras contínuas da história: os mongóis.*
@@ -102,7 +109,7 @@ NARRAÇÃO:
 
 ### 1. RUS DE KIEV E A CHEGADA DOS MONGÓIS (1:15 – 3:30)
 
-**[MAPA]** Pílula: `862`. Europa Oriental. Linhas azuis dos rios Dnieper e Volkhov se desenham de norte a sul; setas de barcos descendo do Báltico ao Mar Negro.
+**[MAPA]** Régua de anos: `862`. Europa Oriental. Linhas azuis dos rios Dnieper e Volkhov se desenham de norte a sul; setas de barcos descendo do Báltico ao Mar Negro.
 **[TEXTO]** `ROTA DOS VARANGIANOS AOS GREGOS`
 
 NARRAÇÃO:
@@ -111,7 +118,7 @@ NARRAÇÃO:
 *No século nove, esta região era cortada por rios enormes, e esses rios eram estradas. Por eles passavam comerciantes escandinavos — os varangianos — levando peles, mel, cera e escravizados do Báltico até Constantinopla, a cidade mais rica da Europa.*
 
 **[3D]** Kiev no alto de uma colina sobre o Dnieper.
-**[MAPA]** A Rus de Kiev se preenche (cor neutra cinza-claro, não cobre — ainda não é a "Rússia").
+**[MAPA]** A Rus de Kiev se preenche (cor neutra cinza-claro, não azul-royal — ainda não é a "Rússia").
 
 *Ao longo dessa rota surgiu uma federação de cidades governadas por uma mesma família de príncipes, a dinastia Rurikida. Os historiadores chamam esse conjunto de Rus de Kiev. É dela que vêm os nomes "Rússia", "russo" — e também a origem comum de russos, ucranianos e bielorrussos.*
 
@@ -126,7 +133,7 @@ NARRAÇÃO:
 *Só que a Rus nunca foi um país unificado como a gente imagina hoje. Com o tempo, ela se dividiu em dezenas de principados rivais. Lá no meio da floresta, em 1147, aparece pela primeira vez nos registros uma vila sem importância nenhuma: Moscou.*
 
 **[SOM]** Tambores distantes, cavalos.
-**[MAPA]** Pílula `1237`. Setas vermelho-escuras entram pelo leste, rápidas, em várias pontas. Cidades piscam e "apagam" uma a uma: `RIAZAN`, `VLADIMIR`, `MOSCOU`, `KIEV (1240)`.
+**[MAPA]** Régua de anos `1237`. Setas vermelho-escuras entram pelo leste, rápidas, em várias pontas. Cidades piscam e "apagam" uma a uma: `RIAZAN`, `VLADIMIR`, `MOSCOU`, `KIEV (1240)`.
 **[IA]** Cavaleiros mongóis na estepe de inverno, horizonte coberto de fumaça.
 
 *E aí, em 1237, chegou o desastre. Os mongóis — netos de Gengis Khan — entraram pelo leste com uma velocidade que ninguém na Europa conseguia acompanhar. Em três anos, quase todos os principados da Rus foram arrasados. Em 1240, Kiev, a cidade mais importante da região, foi saqueada.*
@@ -142,7 +149,7 @@ NARRAÇÃO:
 
 ### 2. MOSCOU: DE COBRADORA DE IMPOSTOS A "TERCEIRA ROMA" (3:30 – 6:30)
 
-**[MAPA]** Zoom em Moscou. Pílula `1325`.
+**[MAPA]** Zoom em Moscou. Régua de anos `1325`.
 **[3D]** Kremlin de madeira sobre a colina, rio Moscou ao redor.
 **[PINTURA]** "Kremlin de Moscou no tempo de Ivan Kalitá" — Apollinary Vasnetsov.
 
@@ -151,7 +158,7 @@ NARRAÇÃO:
 
 *Ivan descobriu que a melhor forma de crescer não era enfrentar os mongóis, e sim trabalhar para eles. Ele conseguiu do khan o direito de recolher o tributo dos outros principados russos. Moscou virou a cobradora oficial da Horda.*
 
-**[MAPA]** Setas finas de "moedas" (pontos cobre) saem de vários principados e convergem para Moscou; uma parte segue para Sarai.
+**[MAPA]** Setas finas de "moedas" (pontos âmbar) saem de vários principados e convergem para Moscou; uma parte segue para Sarai.
 
 *Parte desse dinheiro ia pra Horda. Parte ficava em Moscou. E com ele, Ivan comprava terras, comprava aliados e casava os filhos com as famílias certas.*
 
@@ -159,12 +166,12 @@ NARRAÇÃO:
 
 *Ele também conseguiu atrair para Moscou o chefe da Igreja russa, o metropolita. Ou seja: em poucas décadas, Moscou passou a concentrar dinheiro e prestígio religioso. As duas coisas que faltavam pra uma cidade pequena se tornar uma capital.*
 
-**[MAPA]** O território de Moscou passa para a cor **cobre** pela primeira vez e cresce em pequenas "mordidas" sobre os vizinhos (anima 1325 → 1380).
+**[MAPA]** O território de Moscou passa para a cor **azul-royal** pela primeira vez e cresce em pequenas "mordidas" sobre os vizinhos (anima 1325 → 1380).
 
-*A partir daqui, a cor cobre no mapa é Moscou. E repara como ela vai crescendo, pedaço por pedaço.*
+*A partir daqui, a cor azul-royal no mapa é Moscou. E repara como ela vai crescendo, pedaço por pedaço.*
 
 **[PINTURA]** "Batalha de Kulikovo" — Adolphe Yvon (1850).
-**[MAPA]** Pílula `1380`. Marcador de batalha (dois sabres cruzados) ao sul de Moscou: `KULIKOVO`.
+**[MAPA]** Régua de anos `1380`. Marcador de batalha (dois sabres cruzados) ao sul de Moscou: `KULIKOVO`.
 
 *Em 1380, o neto de Ivan, Dmitri, fez o que ninguém tinha feito: enfrentou um exército da Horda em campo aberto, na batalha de Kulikovo, e venceu. A vitória não acabou com o domínio mongol — dois anos depois, os mongóis voltaram e incendiaram Moscou. Mas a ideia ficou: Moscou era quem liderava os russos contra a Horda.*
 
@@ -173,11 +180,11 @@ NARRAÇÃO:
 *E a Horda começou a enfraquecer por dentro. Brigas de sucessão, peste, rebeliões. No século quinze, aquele império gigante já tinha se partido em vários canatos menores.*
 
 **[PINTURA]** Retrato de Ivan III (gravura de domínio público).
-**[MAPA]** Pílula `1462 → 1505`, contagem rápida. Moscou engole Novgorod (enorme território no norte, até o Ártico) — `NOVGOROD · 1478`.
+**[MAPA]** Régua de anos `1462 → 1505`, contagem rápida. Moscou engole Novgorod (enorme território no norte, até o Ártico) — `NOVGOROD · 1478`.
 
 *Quem aproveitou isso foi Ivan III, chamado de "o Grande". Em 1478 ele conquistou Novgorod, uma república comerciante riquíssima que controlava uma faixa imensa de terra até o Oceano Ártico. De uma vez, o território de Moscou deu um salto.*
 
-**[MAPA]** Rio Ugra destacado. Dois exércitos (cobre e vermelho-escuro) frente a frente, um de cada lado do rio. Neve caindo. Pílula `1480`.
+**[MAPA]** Rio Ugra destacado. Dois exércitos (azul-royal e vermelho-escuro) frente a frente, um de cada lado do rio. Neve caindo. Régua de anos `1480`.
 **[IA]** Margem de rio congelando no outono, tropas em silêncio dos dois lados.
 
 *E em 1480 aconteceu um dos momentos mais estranhos da história russa. O khan da Grande Horda marchou contra Moscou para cobrar o tributo atrasado. Os dois exércitos se encontraram no rio Ugra… e ficaram parados. Semanas olhando um para o outro, de margens opostas. Até que, com o inverno chegando, os mongóis simplesmente foram embora.*
@@ -209,12 +216,12 @@ NARRAÇÃO:
 *Olha esse rio. É o Volga, o maior rio da Europa. Ele desce do coração da Rússia até o Mar Cáspio. Quem controlasse o Volga controlaria o comércio com a Pérsia e a Ásia Central. E, no meio do caminho, havia dois herdeiros da Horda: os canatos de Kazan e de Astracã.*
 
 **[3D]** Kazan murada, com torres.
-**[MAPA]** Pílula `1552`. Setas cobre descem o Volga; cerco a Kazan (anel pulsante). Kazan vira cobre.
+**[MAPA]** Régua de anos `1552`. Setas azul-royal descem o Volga; cerco a Kazan (anel pulsante). Kazan vira azul-royal.
 **[IA]** Muralhas de Kazan sob cerco, fumaça de pólvora.
 
 *Em 1552, depois de um cerco longo, com minas de pólvora explodindo as muralhas, Kazan caiu. Quatro anos depois, em 1556, foi a vez de Astracã.*
 
-**[MAPA]** O Volga inteiro fica cobre até o Cáspio. Destaque: a "porta" dos Montes Urais se abre (brilho na cordilheira).
+**[MAPA]** O Volga inteiro fica azul-royal até o Cáspio. Destaque: a "porta" dos Montes Urais se abre (brilho na cordilheira).
 
 *Pela primeira vez, Moscou controlava o Volga de ponta a ponta. E, mais importante: o caminho para o leste estava aberto. Do outro lado daqueles montes — os Urais — começava a Sibéria.*
 
@@ -235,14 +242,14 @@ NARRAÇÃO:
 
 *Vale uma pausa pra explicar quem eram os cossacos. Eram comunidades de homens livres que viviam nas fronteiras — muitos eram camponeses fugidos, aventureiros, ex-soldados. Viviam de pesca, saque e de servir como mercenários. E viajavam muito bem por rio.*
 
-**[MAPA]** Pílula `1581–1582`. Linha pontilhada cobre: barcos sobem os rios, cruzam os Urais por um trecho de arrasto (ícone de barco sendo puxado por terra) e descem o rio Tobol até `ISKER`.
+**[MAPA]** Régua de anos `1581–1582`. Linha pontilhada azul-royal: barcos sobem os rios, cruzam os Urais por um trecho de arrasto (ícone de barco sendo puxado por terra) e descem o rio Tobol até `ISKER`.
 **[IA]** Cossacos puxando barcos de madeira por terra, entre pinheiros, no outono.
 
 *Com algumas centenas de homens, Yermak subiu os rios, arrastou os barcos por terra para atravessar os Urais, e desceu pelo outro lado. Em 1582, eles derrotaram as tropas do khan Kuchum e tomaram a capital do Canato da Sibéria.*
 
 *Algumas centenas de homens. Contra um canato inteiro. A vantagem decisiva foi a pólvora: os cossacos tinham arcabuzes, e muitos dos adversários lutavam com arco e flecha.*
 
-**[MAPA]** O Canato da Sibéria vira cobre. A câmera abre para mostrar o quanto ainda falta até o Pacífico — um vazio enorme.
+**[MAPA]** O Canato da Sibéria vira azul-royal. A câmera abre para mostrar o quanto ainda falta até o Pacífico — um vazio enorme.
 **[TEXTO]** `ATÉ O PACÍFICO: ~ 5.000 KM`
 
 *Yermak morreria pouco depois, afogado num rio durante uma emboscada. Mas a porta estava aberta. E do outro lado dela havia milhares de quilômetros de floresta… e uma riqueza que ia mover tudo.*
@@ -251,7 +258,7 @@ NARRAÇÃO:
 
 ### 4. O TEMPO DE DIFICULDADES (9:30 – 10:30)
 
-**[MAPA]** Zoom de volta para Moscou. Céu escurece. Pílula `1598`.
+**[MAPA]** Zoom de volta para Moscou. Céu escurece. Régua de anos `1598`.
 
 NARRAÇÃO:
 *Antes de seguir pra Sibéria, uma parada rápida — porque o próprio Estado russo quase deixou de existir.*
@@ -283,12 +290,12 @@ NARRAÇÃO:
 
 *E a geografia ajudou. A Sibéria é cortada por rios enormes, que correm de sul para norte. Mas os afluentes desses rios quase se encostam uns nos outros. Bastava subir um rio, arrastar o barco por alguns quilômetros de terra, e descer pelo próximo. A Sibéria inteira era uma escada de rios.*
 
-**[MAPA]** Animação acelerada com pílula contando `1587 → 1639`. A cada fundação, um **[3D]** forte de madeira (ostrog) "cai" no mapa e o território cobre se espalha a partir dele:
+**[MAPA]** Animação acelerada com régua de anos contando `1587 → 1639`. A cada fundação, um **[3D]** forte de madeira (ostrog) "cai" no mapa e o território azul-royal se espalha a partir dele:
 `TOBOLSK 1587` · `TOMSK 1604` · `IENISSEISK 1619` · `IAKUTSK 1632` · `MAR DE OKHOTSK 1639`
 
 *O método era sempre o mesmo. Cossacos e caçadores avançavam pelos rios e construíam um ostrog — um forte de paliçada de madeira. Dali, cobravam dos povos locais um tributo em peles, chamado iasak. Quando a zibelina da região começava a acabar, eles seguiam para o próximo rio.*
 
-**[SOM]** O "tick" da pílula acelera.
+**[SOM]** O "tick" da régua de anos acelera.
 
 *Tobolsk, Tomsk, Ieniseisk, Iakutsk… E em 1639, um grupo de cossacos liderado por Ivan Moskvitin chegou ao Oceano Pacífico.*
 
@@ -302,12 +309,12 @@ NARRAÇÃO:
 
 *Mas é importante dizer: a Sibéria não estava vazia. Ela era habitada por dezenas de povos — khanty, mansi, evenks, sakha, buriates, chukchis e muitos outros. Muitos resistiram durante décadas; os chukchis, no extremo nordeste, nunca foram totalmente dominados pelas armas. A conquista trouxe tributo forçado, violência e, principalmente, doenças como a varíola, que devastaram populações inteiras — algo muito parecido com o que aconteceu com os povos indígenas aqui nas Américas.*
 
-**[MAPA]** O avanço chega ao rio Amur, no sul; aparece a China (mostarda). Setas se chocam. Pílula `1689`.
+**[MAPA]** O avanço chega ao rio Amur, no sul; aparece a China (mostarda). Setas se chocam. Régua de anos `1689`.
 **[TEXTO]** `TRATADO DE NERCHINSK · 1689`
 
 *O avanço só parou quando os russos esbarraram em alguém do mesmo tamanho: a China da dinastia Qing. Depois de vários confrontos no rio Amur, os dois impérios assinaram em 1689 o Tratado de Nerchinsk — o primeiro tratado da história entre a China e uma potência europeia. A Rússia recuou do Amur. Por enquanto.*
 
-**[MAPA]** Zoom out geral. Pílula `1689`. A Rússia agora vai dos Urais ao Pacífico.
+**[MAPA]** Zoom out geral. Régua de anos `1689`. A Rússia agora vai dos Urais ao Pacífico.
 
 *No fim do século dezessete, a Rússia já ia da Europa até o Pacífico. Mas ela ainda tinha um problema enorme: no oeste, ela continuava presa. Sem um porto decente para a Europa. E é aí que entra o czar mais famoso da história russa.*
 
@@ -315,7 +322,7 @@ NARRAÇÃO:
 
 ### 6. PEDRO, O GRANDE: UMA JANELA PARA A EUROPA (13:45 – 16:30)
 
-**[MAPA]** Pílula `1654`. Rápido: a margem esquerda do Dnieper (Hetmanato cossaco) passa a cor cobre com contorno tracejado. `1654 · HETMANATO COSSACO SOB PROTEÇÃO DO CZAR`.
+**[MAPA]** Régua de anos `1654`. Rápido: a margem esquerda do Dnieper (Hetmanato cossaco) passa a cor azul-royal com contorno tracejado. `1654 · HETMANATO COSSACO SOB PROTEÇÃO DO CZAR`.
 
 NARRAÇÃO:
 *Antes dele, em 1654, os cossacos da Ucrânia, em guerra contra a Polônia, aceitaram a proteção do czar. Pouco depois, a própria Kiev — aquela cidade onde tudo começou — passou para o controle russo, o que foi confirmado num tratado com a Polônia em 1686. Esse episódio é interpretado de formas muito diferentes por russos e ucranianos até hoje.*
@@ -334,7 +341,7 @@ NARRAÇÃO:
 
 *Pedro viajou pela Europa em pessoa, meio disfarçado, e chegou a trabalhar num estaleiro na Holanda para aprender a construir navios. Voltou com engenheiros, ideias e uma meta: tirar o Báltico da Suécia.*
 
-**[MAPA]** Pílula `1700`. Grande Guerra do Norte: setas azuis esmagam as cobre em `NARVA 1700`. Depois `POLTAVA 1709` — inversão, setas cobre esmagam as azuis.
+**[MAPA]** Régua de anos `1700`. Grande Guerra do Norte: setas amarelas (Suécia) esmagam as azuis em `NARVA 1700`. Depois `POLTAVA 1709` — inversão, setas azul-royal esmagam as azuis.
 **[PINTURA]** "Batalha de Poltava" — Louis Caravaque ou Ivan Nikitin (cartão).
 
 *A guerra começou com um desastre: em 1700, em Narva, um exército sueco muito menor destroçou o russo. Mas Pedro reconstruiu o exército do zero. E em 1709, em Poltava, esmagou o exército do rei Carlos XII da Suécia. Foi o fim da Suécia como grande potência.*
@@ -344,7 +351,7 @@ NARRAÇÃO:
 
 *Enquanto a guerra ainda acontecia, em 1703, Pedro fundou uma cidade nova, num terreno pantanoso tomado dos suecos, na foz do rio Neva: São Petersburgo. Foi construída por dezenas de milhares de trabalhadores forçados — muitos morreram no processo. Pedro fez dela a nova capital. Era a sua "janela para a Europa".*
 
-**[MAPA]** Pílula `1721`. Litoral báltico (Estônia, Livônia) vira cobre. Título na tela: `IMPÉRIO RUSSO`.
+**[MAPA]** Régua de anos `1721`. Litoral báltico (Estônia, Livônia) vira azul-royal. Título na tela: `IMPÉRIO RUSSO`.
 **[TEXTO]** `1721 · TRATADO DE NYSTAD · PEDRO SE PROCLAMA IMPERADOR`
 
 *Em 1721, a paz com a Suécia confirmou as conquistas no Báltico. E Pedro trocou o título: não era mais só czar. Era imperador. A partir daqui, a Rússia passa a se chamar oficialmente Império Russo.*
@@ -358,21 +365,21 @@ NARRAÇÃO:
 NARRAÇÃO:
 *Quarenta anos depois, quem assume o trono é uma mulher que nem russa era. Sofia de Anhalt-Zerbst, uma princesa alemã, que chegou ao poder em 1762 num golpe contra o próprio marido. Ela adotou o nome Catarina e governou por trinta e quatro anos. A história a chama de Catarina, a Grande.*
 
-**[MAPA]** Sul: estepe do Mar Negro, `CANATO DA CRIMEIA` (protegido otomano, verde-claro). Setas de guerras russo-turcas. Pílula `1768 → 1774`.
+**[MAPA]** Sul: estepe do Mar Negro, `CANATO DA CRIMEIA` (protegido otomano, verde-claro). Setas de guerras russo-turcas. Régua de anos `1768 → 1774`.
 
 *O objetivo de Catarina era o mesmo que Pedro não conseguiu: o Mar Negro. Ela enfrentou os otomanos em duas guerras longas. Depois da primeira, em 1774, o Canato da Crimeia deixou de ser protegido otomano.*
 
-**[MAPA]** Pílula `1783`. A Crimeia passa para cobre com um "carimbo".
+**[MAPA]** Régua de anos `1783`. A Crimeia passa para azul-royal com um "carimbo".
 **[3D]** Porto de Sebastopol com navios.
 
 *E em 1783, Catarina simplesmente anexou a Crimeia por decreto. Logo depois, os russos fundaram Sebastopol, que viraria a base da frota russa no Mar Negro.*
 
-**[MAPA]** Polônia-Lituânia (rosa) grande no centro da Europa. Três "mordidas" animadas com pílula: `1772`, `1793`, `1795`, cada uma dividida entre Rússia (cobre), Prússia (cinza-azulado) e Áustria (branco-amarelado). No fim, a Polônia some.
+**[MAPA]** Polônia-Lituânia (rosa) grande no centro da Europa. Três "mordidas" animadas com régua de anos: `1772`, `1793`, `1795`, cada uma dividida entre Rússia (azul-royal), Prússia (cinza-azulado) e Áustria (branco-amarelado). No fim, a Polônia some.
 **[TEXTO]** `PARTILHAS DA POLÔNIA`
 
 *No oeste, ela fez algo ainda mais radical. A Polônia-Lituânia, que dois séculos antes tinha ocupado o Kremlin, estava fraca e dividida. Rússia, Prússia e Áustria resolveram repartir o país entre si. Em três partilhas — 1772, 1793 e 1795 — a Polônia desapareceu do mapa. A maior fatia ficou com a Rússia.*
 
-**[MAPA]** Do outro lado do mundo: zoom no Alasca. Pílula `1784`. `KODIAK`, depois `NOVO-ARKHANGELSK (SITKA)`.
+**[MAPA]** Do outro lado do mundo: zoom no Alasca. Régua de anos `1784`. `KODIAK`, depois `NOVO-ARKHANGELSK (SITKA)`.
 
 *E no outro extremo, os caçadores de peles russos já tinham atravessado o estreito de Bering. Em 1784, fundaram o primeiro assentamento permanente no Alasca. A Rússia agora tinha um pé na América do Norte.*
 
@@ -382,7 +389,7 @@ NARRAÇÃO:
 
 ### 8. O SÉCULO XIX: CÁUCASO, ÁSIA CENTRAL E… A VENDA DO ALASCA (18:45 – 21:15)
 
-**[MAPA]** Pílula `1800 → 1900` (contador lento). Cada aquisição acende com rótulo e ano:
+**[MAPA]** Régua de anos `1800 → 1900` (contador lento). Cada aquisição acende com rótulo e ano:
 `GEÓRGIA 1801` · `FINLÂNDIA 1809` · `BESSARÁBIA 1812`
 
 NARRAÇÃO:
@@ -395,22 +402,22 @@ NARRAÇÃO:
 
 **[MAPA]** Ásia Central: desertos e oásis. Cartões e setas: `TASHKENT 1865` · `BUKHARA 1868` · `KHIVA 1873` · `KOKAND 1876` · `MERV 1884`.
 **[PINTURA]** Vasily Vereshchagin — "As portas de Tamerlão" (1872).
-**[TEXTO]** `"O GRANDE JOGO"` — Rússia (cobre) vs Império Britânico (vermelho-tijolo, na Índia).
+**[TEXTO]** `"O GRANDE JOGO"` — Rússia (azul-royal) vs Império Britânico (vermelho-tijolo, na Índia).
 
 *Na Ásia Central, os russos avançaram sobre as antigas cidades da Rota da Seda — Tashkent, Bukhara, Khiva, Samarcanda. Do outro lado, os britânicos, que controlavam a Índia, assistiam preocupados. Essa disputa entre os dois impérios ficou conhecida como "o Grande Jogo".*
 
-**[MAPA]** Extremo Oriente: o Amur de novo. Pílula `1858 / 1860`. China (mostarda) cede a margem norte do Amur e a costa do Pacífico. **[3D]** Vladivostok.
+**[MAPA]** Extremo Oriente: o Amur de novo. Régua de anos `1858 / 1860`. China (mostarda) cede a margem norte do Amur e a costa do Pacífico. **[3D]** Vladivostok.
 **[TEXTO]** `VLADIVOSTOK = "SENHORA DO ORIENTE"`
 
 *E lembra do Amur, de onde os russos tinham sido barrados em 1689? Em 1858 e 1860, com a China enfraquecida pelas Guerras do Ópio, a Rússia conseguiu tudo de volta e mais um pouco. Ali fundou uma cidade com um nome que diz tudo: Vladivostok, "a senhora do Oriente".*
 
-**[MAPA]** Alasca pisca. Pílula `1867`. O Alasca muda de cobre para azul-americano.
+**[MAPA]** Alasca pisca. Régua de anos `1867`. O Alasca muda de azul-royal para cinza-azulado (EUA).
 **[PINTURA]** "A assinatura do tratado do Alasca" — Emanuel Leutze (1867).
 **[TEXTO]** `1867 · US$ 7,2 MILHÕES`
 
 *E o Alasca? Era longe demais, difícil de defender, e a zibelina e as lontras marinhas estavam acabando. Depois de perder a Guerra da Crimeia para britânicos e franceses, o governo russo temia perder o Alasca sem receber nada. Em 1867, vendeu o território aos Estados Unidos por sete milhões e duzentos mil dólares. Hoje parece uma barganha absurda — mas, na época, muitos americanos acharam que era dinheiro jogado fora.*
 
-**[MAPA]** Pílula `1900`. O Império Russo no auge acende inteiro, contorno pulsando.
+**[MAPA]** Régua de anos `1900`. O Império Russo no auge acende inteiro, contorno pulsando.
 **[TEXTO]** `≈ 22 MILHÕES KM²` / faixa: `≈ 1/6 DAS TERRAS DO PLANETA`
 
 *No começo do século vinte, o Império Russo tinha cerca de vinte e dois milhões de quilômetros quadrados — algo como um sexto de toda a terra firme do planeta.*
@@ -444,13 +451,13 @@ NARRAÇÃO:
 
 ### 10. FECHAMENTO E GANCHO PARA O PRÓXIMO VÍDEO (22:45 – 23:45)
 
-**[MAPA]** Pílula `1917`. O mapa treme; o cobre se rasga em várias cores (Finlândia, Polônia, Bálticos se separam). Depois, do caos, surge uma cor vermelha nova.
+**[MAPA]** Régua de anos `1917`. O mapa treme; o azul-royal se rasga em várias cores (Finlândia, Polônia, Bálticos se separam). Depois, do caos, surge uma cor vermelha nova.
 **[PINTURA/FOTO]** Foto de domínio público da Revolução de 1917 (cartão).
 
 NARRAÇÃO:
 *Em 1917, no meio da Primeira Guerra Mundial, o Império Russo desmoronou. O último czar, Nicolau II, foi derrubado. Finlândia, Polônia e os países bálticos se tornaram independentes. Mas, poucos anos depois, quase todo o resto foi reunido de novo, sob uma bandeira nova, vermelha: a União Soviética.*
 
-**[MAPA]** Fade para a Rússia atual em cobre, com o Brasil (tamanho real) ao lado — o mesmo enquadramento do início.
+**[MAPA]** Fade para a Rússia atual em azul-royal, com o Brasil (tamanho real) ao lado — o mesmo enquadramento do início.
 
 *E é por isso que, quando você olha o mapa hoje, vê esse país gigantesco, do Báltico ao Pacífico. Ele é o resultado de mais de quinhentos anos de expansão — começando por um principado pequeno que pagava impostos aos mongóis.*
 
@@ -516,7 +523,7 @@ Estilo: cinematográfico, luz natural, cores dessaturadas, sem rostos de persona
 3. Por que a Rússia é tão grande? 500 anos de expansão no mapa
 
 **Miniatura (conceitos):**
-1. Mapa escuro com a Rússia em cobre brilhante + Brasil verde pequeno dentro dela, duas vezes, + texto curto: **"CABE 2 BRASIS"**.
+1. Mapa escuro com a Rússia em azul-royal brilhante + Brasil verde pequeno dentro dela, duas vezes, + texto curto: **"CABE 2 BRASIS"**.
 2. Lado a lado: pontinho de Moscou em 1300 (pequeno, com seta) × Rússia gigante hoje. Texto: **"1300 → HOJE"**.
 3. Retrato de Pedro, o Grande (hexágono) sobre o mapa, olhando para o leste. Texto: **"COMO?"**
 → Fazer o teste A/B nativo do YouTube com os conceitos 1 e 2.
