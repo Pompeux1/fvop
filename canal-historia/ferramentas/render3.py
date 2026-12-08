@@ -550,14 +550,14 @@ def render(t):
                 pc.set_source_rgba(*PARCH_BOX, aa); rrect(pc, x_ - tw / 2 - 24, y_ - 30, tw + 48, 56, 8); pc.fill_preserve(); pc.set_source_rgba(*BROWN, aa); pc.set_line_width(2); pc.stroke()
                 text_at(pc, txt, x_, y_ + 10, 30, aa, SERIF, BROWN)
         else:
-            for (ta0, tb0, dx) in ((8.5, 10.3, -2150), (10.9, 12.6, 2150)):
+            for (ta0, tb0, dx, dy) in ((8.5, 10.3, -1650, 150), (10.9, 12.6, 900, -900)):
                 if t < ta0: continue
                 u = ramp(t, ta0, tb0); ddx = lerp(-9000 if dx < 0 else 9000, dx, u)
-                ea_draw(pc, EA_BRA, ddx, 0); pc.set_source_rgba(*GREEN, 0.72); pc.fill_preserve(); pc.set_source_rgba(1, 1, 1, 1); pc.set_line_width(2.5); pc.stroke()
+                ea_draw(pc, EA_BRA, ddx, dy); pc.set_source_rgba(*GREEN, 0.72); pc.fill_preserve(); pc.set_source_rgba(1, 1, 1, 1); pc.set_line_width(2.5); pc.stroke()
             aa = win(t, 12.6, 15.4, .3, .6)
             if aa > 0:
-                text_at(pc, '2 × BRASIL', 960, 950, 64, aa, SERIF, BROWN, shadow=0)
-                text_at(pc, '8,5 + 8,5 ≈ 17 MILHÕES DE KM² · EM ÁREA', 960, 1000, 24, aa, SANS, BROWN)
+                text_at(pc, '2 × BRASIL', 1590, 930, 64, aa, SERIF, BROWN, shadow=0)
+                text_at(pc, '8,5 + 8,5 ≈ 17 MILHÕES DE KM² · EM ÁREA', 1590, 975, 22, aa, SANS, BROWN)
         text_at(pc, 'PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA', OW - 40, 52, 18, .8, SANS, BROWN, 'r')
         pcol, pal = arr(ps, OW, OH)
         bgp = PARCH * (1 - pal[..., None]) + pcol
