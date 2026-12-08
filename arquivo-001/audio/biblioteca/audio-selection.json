@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "purpose": "project_selected_audio",
+  "catalog_sha256": "83e5eae2452b5010e8b62eceeacefddfd28aba5fc85f976f788ddb9d3497fdf6",
+  "assets": [
+    {
+      "id": "bgm-darkest-child",
+      "title": "Darkest Child",
+      "kind": "music",
+      "category": "eerie",
+      "tags": [
+        "eerie",
+        "horror",
+        "unnerving"
+      ],
+      "recommended_use_zh": "怪异童话、悬疑危机、隐约不安",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-darkest-child",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100783",
+      "path": "audio/music/bgm-darkest-child.mp3",
+      "sha256": "7591bd67ba227c2a3ffd97a6751c66e0b56d543ba91a6a2699a765191c880518",
+      "original_sha256": "7591bd67ba227c2a3ffd97a6751c66e0b56d543ba91a6a2699a765191c880518",
+      "original_filename": "Darkest Child.mp3",
+      "bytes": 9551329,
+      "duration": 238.680825,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-darkest-child/official-record.json",
+          "evidence/bgm-darkest-child/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Darkest Child\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100783\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:03:59",
+        "bpm": "128",
+        "instruments": "Harp, Celesta, Cellos, Basses",
+        "feel": "Dark, Eerie, Unnerving",
+        "uploaded": "2011-01-06"
+      },
+      "roles": [
+        "tension-bed"
+      ],
+      "style_hints": [
+        "B4"
+      ]
+    },
+    {
+      "id": "kenney-interface-glitch-001",
+      "title": "Glitch 001",
+      "kind": "transition",
+      "category": "ui-transition",
+      "tags": [
+        "diagram",
+        "glitch",
+        "interface",
+        "切换",
+        "界面"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-interface",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "path": "audio/kenney-interface/glitch_001.ogg",
+      "sha256": "da78c642bbd95da2c364ed0e991ebbfc5a4c0d281165d932b5819e0dd31a39d2",
+      "original_sha256": "da78c642bbd95da2c364ed0e991ebbfc5a4c0d281165d932b5819e0dd31a39d2",
+      "original_filename": "glitch_001.ogg",
+      "canonical_pcm_sha256": "48c318ff5d10dfd804e9d8e8860ba4c69f0762e873aaae2f6194e58ad2bd74c7",
+      "duration": 0.020023,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 5121,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-interface/original-license-1.txt",
+          "evidence/kenney-interface/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Interface Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": 1.96,
+        "rms_dbfs": -6.78,
+        "near_full_scale_samples": 38
+      },
+      "roles": [
+        "interface-transition"
+      ],
+      "style_hints": [
+        "B1",
+        "B3",
+        "B7",
+        "B9"
+      ]
+    },
+    {
+      "id": "kenney-interface-glitch-002",
+      "title": "Glitch 002",
+      "kind": "transition",
+      "category": "ui-transition",
+      "tags": [
+        "diagram",
+        "glitch",
+        "interface",
+        "切换",
+        "界面"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-interface",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "path": "audio/kenney-interface/glitch_002.ogg",
+      "sha256": "1da06a2e63ce131f5e0316ca27c75fc0d672db7a8f9b986c70693f2bd992eabc",
+      "original_sha256": "1da06a2e63ce131f5e0316ca27c75fc0d672db7a8f9b986c70693f2bd992eabc",
+      "original_filename": "glitch_002.ogg",
+      "canonical_pcm_sha256": "33decc7108666c407a68596da82755717bfc3fcb6cfdfb35470f33c6f7cdffe5",
+      "duration": 0.030023,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 5473,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-interface/original-license-1.txt",
+          "evidence/kenney-interface/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Interface Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": 2.03,
+        "rms_dbfs": -10.66,
+        "near_full_scale_samples": 17
+      },
+      "roles": [
+        "interface-transition"
+      ],
+      "style_hints": [
+        "B1",
+        "B3",
+        "B7",
+        "B9"
+      ]
+    },
+    {
+      "id": "kenney-interface-glitch-003",
+      "title": "Glitch 003",
+      "kind": "transition",
+      "category": "ui-transition",
+      "tags": [
+        "diagram",
+        "glitch",
+        "interface",
+        "切换",
+        "界面"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-interface",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "path": "audio/kenney-interface/glitch_003.ogg",
+      "sha256": "d55e0c64aee9f1ab2ba9523d0e256ca76639c3ec2f230405e2ff25aff36020b3",
+      "original_sha256": "d55e0c64aee9f1ab2ba9523d0e256ca76639c3ec2f230405e2ff25aff36020b3",
+      "original_filename": "glitch_003.ogg",
+      "canonical_pcm_sha256": "f1a6f79c9febcdc08a89361c37ac6f76cbda1a59ca7b68bfb860be869def19a5",
+      "duration": 0.010023,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 4915,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-interface/original-license-1.txt",
+          "evidence/kenney-interface/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Interface Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": 2.5,
+        "rms_dbfs": -9.22,
+        "near_full_scale_samples": 5
+      },
+      "roles": [
+        "interface-transition"
+      ],
+      "style_hints": [
+        "B1",
+        "B3",
+        "B7",
+        "B9"
+      ]
+    },
+    {
+      "id": "kenney-interface-glitch-004",
+      "title": "Glitch 004",
+      "kind": "transition",
+      "category": "ui-transition",
+      "tags": [
+        "diagram",
+        "glitch",
+        "interface",
+        "切换",
+        "界面"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-interface",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "path": "audio/kenney-interface/glitch_004.ogg",
+      "sha256": "d0f4db4d12f88592bc328bd621d356d099eaa2dda37bab37a6cf17891c5026d1",
+      "original_sha256": "d0f4db4d12f88592bc328bd621d356d099eaa2dda37bab37a6cf17891c5026d1",
+      "original_filename": "glitch_004.ogg",
+      "canonical_pcm_sha256": "0d22c1eeefaf90cba9c68ca2dbd6fcfe0a89a162875dbbc53cc72e222c43cbbd",
+      "duration": 0.022902,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 5225,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-interface/original-license-1.txt",
+          "evidence/kenney-interface/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Interface Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": 2.37,
+        "rms_dbfs": -12.57,
+        "near_full_scale_samples": 5
+      },
+      "roles": [
+        "interface-transition"
+      ],
+      "style_hints": [
+        "B1",
+        "B3",
+        "B7",
+        "B9"
+      ]
+    },
+    {
+      "id": "antoine-nature-nature-sounds-pack-ambient-ambientnatureoutside",
+      "title": "AmbientNatureOutside",
+      "kind": "sfx",
+      "category": "nature-ambience",
+      "tags": [
+        "nature-ambience",
+        "ambience-bed"
+      ],
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_id": "antoine-nature",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "original_filename": "Nature Sounds Pack/Ambient/AmbientNatureOutside.wav",
+      "original_sha256": "947c9971d1d833e0dd36ac16e56248d82c440807695d4367d2caf92949192091",
+      "sha256": "947c9971d1d833e0dd36ac16e56248d82c440807695d4367d2caf92949192091",
+      "canonical_pcm_sha256": "bc6dde1cd162c562c908660ffe36a1183432434adb9f5ea53b56ab76ab139bc6",
+      "duration": 10,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 1764736,
+      "path": "audio/antoine-nature/Nature Sounds Pack/Ambient/AmbientNatureOutside.wav",
+      "roles": [
+        "environment-bed"
+      ],
+      "loopable_from_source": false,
+      "source_role": "ambience-bed",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/antoine-nature/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "Nature Sounds Pack - Antoine Goumain (Antoinemax) (https://opengameart.org/content/nature-sounds-pack), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "kenney-impact-impact-wood-heavy-000",
+      "title": "Impact Wood Heavy 000",
+      "kind": "sfx",
+      "category": "impact",
+      "tags": [
+        "contact",
+        "heavy",
+        "material",
+        "wood",
+        "碰撞"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-impact",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "path": "audio/kenney-impact/impactWood_heavy_000.ogg",
+      "sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "original_sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "original_filename": "impactWood_heavy_000.ogg",
+      "canonical_pcm_sha256": "14d7b372468dc066f0b539b13bc05aaad4dd9cf8ab81ca142d61fad754d33601",
+      "duration": 0.313039,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 6233,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-impact/original-license-1.txt",
+          "evidence/kenney-impact/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Impact Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": 2.07,
+        "rms_dbfs": -16.59,
+        "near_full_scale_samples": 121
+      },
+      "roles": [],
+      "style_hints": []
+    },
+    {
+      "id": "kenney-rpg-creak1",
+      "title": "Creak1",
+      "kind": "sfx",
+      "category": "door-wood",
+      "tags": [
+        "creak",
+        "door",
+        "木头",
+        "门"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-rpg",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "path": "audio/kenney-rpg/creak1.ogg",
+      "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e",
+      "original_sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e",
+      "original_filename": "creak1.ogg",
+      "canonical_pcm_sha256": "d09957f920c1fb4a1b8a6026196dc49ffeaccf29e06c2bb69b249bdeb7290a01",
+      "duration": 0.661042,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bytes": 15761,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-rpg/original-license-1.txt",
+          "evidence/kenney-rpg/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "RPG Audio — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -6.11,
+        "rms_dbfs": -23.72,
+        "near_full_scale_samples": 0
+      },
+      "roles": [
+        "door-contact"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "kenney-rpg-creak2",
+      "title": "Creak2",
+      "kind": "sfx",
+      "category": "door-wood",
+      "tags": [
+        "creak",
+        "door",
+        "木头",
+        "门"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-rpg",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "path": "audio/kenney-rpg/creak2.ogg",
+      "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a",
+      "original_sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a",
+      "original_filename": "creak2.ogg",
+      "canonical_pcm_sha256": "08f06a11d697e85b313f3e855c5c18a8925c62a342e6af5897f37ebf9a97d362",
+      "duration": 0.830146,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bytes": 19012,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-rpg/original-license-1.txt",
+          "evidence/kenney-rpg/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "RPG Audio — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -5.6,
+        "rms_dbfs": -23.41,
+        "near_full_scale_samples": 0
+      },
+      "roles": [
+        "door-contact"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bgm-darkest-child",
+      "title": "Darkest Child",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100783",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-darkest-child/official-record.json",
+        "evidence/bgm-darkest-child/acquisition.json"
+      ]
+    },
+    {
+      "id": "kenney-interface",
+      "title": "Interface Sounds",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "download_url": "https://kenney.nl/download/6173736574732f696e746572666163652d736f756e6473/84873ce76aebba253661deaa156b7d1c3a7b035fece19a90c4eaab0f0e8e5b47?expires=1794639049",
+      "license_spdx": "CC0-1.0",
+      "verified_at": "2026-11-14",
+      "archive_sha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232",
+      "archive_bytes": 834536,
+      "source_page_sha256": "e7cc3dfbaa28b3d2563a4ce9c24e862a959015905ae24b3e5cc1c4c08ed54382",
+      "note": "Download signatures may expire; use the source page. Original audio bytes retained. Web snapshots are inert text.",
+      "license_id": "CC0-1.0",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/kenney-interface/original-license-1.txt",
+        "evidence/kenney-interface/acquisition.json"
+      ]
+    },
+    {
+      "id": "antoine-nature",
+      "title": "Nature Sounds Pack",
+      "author": "Antoine Goumain (Antoinemax)",
+      "source_url": "https://opengameart.org/content/nature-sounds-pack",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_declaration_urls": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "retrieved_at": "2026-11-14T07:06:32.223340+00:00",
+      "description": "Hi, my name is Antoine. I'm a French Sound Designer. I've created a Sound pack with the theme of nature. Ambient sound (5 sounds) Foliage (6 sounds) Footstep (9 sounds) Stream (3 sounds) Here is my portfolio : https://antoinegoumain.fr/ Here is my LinkedIn : https://www.linkedin.com/in/antoinegoumain/ Here is my Patreon page if you like my work and you want to help me : https://www.patreon.com/antoinegoumain",
+      "attribution_notice": "Copyright/Attribution Notice: Share — copy and redistribute the material in any medium or format Adapt — remix, transform, and build upon the material for any purpose, even commercially. It would be nice if you can credit.",
+      "license_declaration": "License(s): CC-BY 4.0",
+      "downloads": [
+        {
+          "url": "https://opengameart.org/sites/default/files/nature_sounds_pack.7z",
+          "filename": "nature_sounds_pack.7z",
+          "sha256": "b308acf3848d57fa27b4cb8f5dc644595fb0792ef979c7157032532781da178f",
+          "bytes": 8044155
+        }
+      ],
+      "download_url": "https://opengameart.org/sites/default/files/nature_sounds_pack.7z",
+      "source_page_sha256": "3a9653dac49983eec2a82dd1126df3fa3a939afc0fd03c4c2a85694c0188d2d5",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/antoine-nature/acquisition.json"
+      ]
+    },
+    {
+      "id": "kenney-impact",
+      "title": "Impact Sounds",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "download_url": "https://kenney.nl/download/6173736574732f696d706163742d736f756e6473/d8303d7a4447be023ad19dd0aadea4c571227b3052f44e8fae5d600bfc706eb2?expires=1794639049",
+      "license_spdx": "CC0-1.0",
+      "verified_at": "2026-11-14",
+      "archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "archive_bytes": 800850,
+      "source_page_sha256": "a2957c50738113cfd5159fbd5c32b4fcbbe920fd6bb798a1383291afd759933d",
+      "note": "Download signatures may expire; use the source page. Original audio bytes retained. Web snapshots are inert text.",
+      "license_id": "CC0-1.0",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/kenney-impact/original-license-1.txt",
+        "evidence/kenney-impact/acquisition.json"
+      ]
+    },
+    {
+      "id": "kenney-rpg",
+      "title": "RPG Audio",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "download_url": "https://kenney.nl/download/6173736574732f7270672d617564696f/078b3986e98a32f978d652ae77c61e7662e5630299251160188db11db33e5eff?expires=1794639049",
+      "license_spdx": "CC0-1.0",
+      "verified_at": "2026-11-14",
+      "archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "archive_bytes": 964837,
+      "source_page_sha256": "f7dab478d045be8d5083c514d63860e9dd3c37db08d3a99baf1114381cd87ecf",
+      "note": "Download signatures may expire; use the source page. Original audio bytes retained. Web snapshots are inert text.",
+      "license_id": "CC0-1.0",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/kenney-rpg/original-license-1.txt",
+        "evidence/kenney-rpg/acquisition.json"
+      ]
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "evidence/bgm-darkest-child/official-record.json",
+      "sha256": "758e26c5b6f81e2169333079eb37c48007d0e52a3c5492a3af821db75e1bc332"
+    },
+    {
+      "path": "evidence/bgm-darkest-child/acquisition.json",
+      "sha256": "0cf0cffd9b5f05906f045e82069c1018d21320477f095c339332b4a8e956f1bb"
+    },
+    {
+      "path": "licenses/CC0-1.0-legalcode.html.txt",
+      "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+    },
+    {
+      "path": "evidence/kenney-interface/original-license-1.txt",
+      "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+    },
+    {
+      "path": "evidence/kenney-interface/acquisition.json",
+      "sha256": "8d194a2b1223cd00c62b564861a31fb92594bd9437b7f070d16237ffdbb41499"
+    },
+    {
+      "path": "evidence/antoine-nature/acquisition.json",
+      "sha256": "da08b95a43906345342bade97db745630188c899ed8310c145e3745b1b5b9399"
+    },
+    {
+      "path": "evidence/kenney-impact/original-license-1.txt",
+      "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db"
+    },
+    {
+      "path": "evidence/kenney-impact/acquisition.json",
+      "sha256": "6bf5346b2072407a7d73e67b345c0ce6cdb8ca50f04d5a9212b1def8a711bed3"
+    },
+    {
+      "path": "evidence/kenney-rpg/original-license-1.txt",
+      "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539"
+    },
+    {
+      "path": "evidence/kenney-rpg/acquisition.json",
+      "sha256": "df97ca5836684f7dd9fc1274aecfde86bb158f409969e21a9a0f644c29bef6f2"
+    }
+  ],
+  "required_credits_path": "CREDITS.md",
+  "files": [
+    {
+      "path": "audio/music/bgm-darkest-child.mp3",
+      "sha256": "7591bd67ba227c2a3ffd97a6751c66e0b56d543ba91a6a2699a765191c880518",
+      "bytes": 9551329,
+      "role": "audio"
+    },
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-darkest-child/official-record.json",
+      "sha256": "758e26c5b6f81e2169333079eb37c48007d0e52a3c5492a3af821db75e1bc332",
+      "bytes": 972,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-darkest-child/acquisition.json",
+      "sha256": "0cf0cffd9b5f05906f045e82069c1018d21320477f095c339332b4a8e956f1bb",
+      "bytes": 1093,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-interface/glitch_001.ogg",
+      "sha256": "da78c642bbd95da2c364ed0e991ebbfc5a4c0d281165d932b5819e0dd31a39d2",
+      "bytes": 5121,
+      "role": "audio"
+    },
+    {
+      "path": "licenses/CC0-1.0-legalcode.html.txt",
+      "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726",
+      "bytes": 32223,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/kenney-interface/original-license-1.txt",
+      "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "bytes": 574,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/kenney-interface/acquisition.json",
+      "sha256": "8d194a2b1223cd00c62b564861a31fb92594bd9437b7f070d16237ffdbb41499",
+      "bytes": 718,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-interface/glitch_002.ogg",
+      "sha256": "1da06a2e63ce131f5e0316ca27c75fc0d672db7a8f9b986c70693f2bd992eabc",
+      "bytes": 5473,
+      "role": "audio"
+    },
+    {
+      "path": "audio/kenney-interface/glitch_003.ogg",
+      "sha256": "d55e0c64aee9f1ab2ba9523d0e256ca76639c3ec2f230405e2ff25aff36020b3",
+      "bytes": 4915,
+      "role": "audio"
+    },
+    {
+      "path": "audio/kenney-interface/glitch_004.ogg",
+      "sha256": "d0f4db4d12f88592bc328bd621d356d099eaa2dda37bab37a6cf17891c5026d1",
+      "bytes": 5225,
+      "role": "audio"
+    },
+    {
+      "path": "audio/antoine-nature/Nature Sounds Pack/Ambient/AmbientNatureOutside.wav",
+      "sha256": "947c9971d1d833e0dd36ac16e56248d82c440807695d4367d2caf92949192091",
+      "bytes": 1764736,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/antoine-nature/acquisition.json",
+      "sha256": "da08b95a43906345342bade97db745630188c899ed8310c145e3745b1b5b9399",
+      "bytes": 1593,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-impact/impactWood_heavy_000.ogg",
+      "sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "bytes": 6233,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/kenney-impact/original-license-1.txt",
+      "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db",
+      "bytes": 608,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/kenney-impact/acquisition.json",
+      "sha256": "6bf5346b2072407a7d73e67b345c0ce6cdb8ca50f04d5a9212b1def8a711bed3",
+      "bytes": 703,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-rpg/creak1.ogg",
+      "sha256": "8a346186fd297254248cab8e8117060a52a5cf2a84f603153a762108550ea95e",
+      "bytes": 15761,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/kenney-rpg/original-license-1.txt",
+      "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539",
+      "bytes": 478,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/kenney-rpg/acquisition.json",
+      "sha256": "df97ca5836684f7dd9fc1274aecfde86bb158f409969e21a9a0f644c29bef6f2",
+      "bytes": 684,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-rpg/creak2.ogg",
+      "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a",
+      "bytes": 19012,
+      "role": "audio"
+    },
+    {
+      "path": "CREDITS.md",
+      "sha256": "164540ea4c9b7e3fcb4ba805c43585b76eea532081c8773ac508bc8957a5c99a",
+      "bytes": 2746,
+      "role": "credits"
+    }
+  ]
+}
