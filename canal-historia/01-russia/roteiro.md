@@ -7,29 +7,47 @@
 
 ---
 
-## Parte A — Identidade visual do canal (a "bíblia" de produção)
+## Parte A — Identidade visual do canal **Histórias Narradas** (a "bíblia" de produção)
 
-Tudo abaixo vale para **todos** os vídeos do canal. É o que torna o canal reconhecível e diferente do Kingsmap.
+Tudo abaixo vale para **todos** os vídeos do canal. A paleta é azul, pensada para não lembrar nenhuma das referências: o Kingsmap usa preto com amarelo e caixas brancas.
 
 | Elemento | Definição |
 |---|---|
-| **Mapa-base** | Relevo sombreado (hillshade) em tons de cinza sobre oceano quase preto `#0B0D10`. Terra em cinza `#8A8A86` → `#D9D6CF` conforme o relevo. |
-| **Cor de destaque do canal** | **Cobre** `#E0874A` (o Kingsmap usa amarelo; o nosso é cobre). Usada no território protagonista, na pílula do ano e em números de destaque. |
-| **Paleta de potências (fixa em todo o canal)** | Rússia/protagonista: cobre `#E0874A` · Mongóis/Horda: vermelho-escuro `#B8423A` · Suécia: azul `#4A7FC1` · Polônia-Lituânia: rosa `#C95C8A` · Otomanos: verde `#4E9A6B` · China (Qing): mostarda `#C9A43A` · Brasil (comparações): verde-bandeira `#3FA34D` |
-| **Tipografia** | **Inter ExtraBold** (gratuita, Google Fonts) em MAIÚSCULAS para rótulos; Inter SemiBold para legendas e créditos. |
-| **Rótulos** | Caixa off-white `#F2EEE6` com texto quase preto `#121212`, cantos levemente arredondados (4 px), sombra suave. |
-| **Pílula do ano** | Fixa no centro inferior; fundo `#121418` com borda cobre e ano em cobre. Muda com "contagem" quando o tempo avança. |
-| **Números grandes** | Caixa off-white com número gigante + faixa cobre abaixo com a margem de incerteza (ex.: "≈ 17,1 MILHÕES KM²"). |
-| **Personagens** | Retrato de domínio público dentro de um **hexágono** com borda cobre (o Kingsmap usa losango; o nosso é hexágono) + nome em rótulo. |
-| **Pinturas e documentos** | Cartão flutuante com borda fina off-white e crédito no rodapé: `AUTOR, ANO · DOMÍNIO PÚBLICO`. |
-| **Cenas de reconstrução** | Tela cheia, levemente dessaturadas, vinheta escura, e a marca fixa no canto inferior esquerdo: **`RECONSTRUÇÃO POR IA`**. |
-| **Miniaturas 3D** | Cidades e fortes em vista isométrica, "pousados" no mapa, com sombra projetada. |
-| **Mapa de localização** | Mini-mapa no canto inferior esquerdo com um anel cobre marcando onde estamos. |
-| **Movimento** | Algo novo na tela a cada 4–8 s. Câmera sempre se movendo devagar (zoom/pan suave com aceleração e desaceleração). Fronteiras "crescem" em vez de aparecer de uma vez. |
-| **Som** | Trilha orquestral/ambiente baixa (−24 a −28 dB sob a voz), efeitos sutis: "whoosh" em transições, "tick" na contagem do ano, vento e neve na Sibéria. Mix final em −14 LUFS. |
-| **Vinheta do canal** | 3 s: o hexágono cobre se desenha sobre o relevo e revela o nome do canal. |
+| **Nome / assinatura** | **HISTÓRIAS NARRADAS** · subtítulo "O MUNDO CONTADO NO MAPA" · monograma **HN** dentro de um hexágono azul |
+| **Oceano** | Azul-marinho profundo `#060E1C`, um pouco mais claro perto da costa |
+| **Terra** | Relevo sombreado em cinza-azulado (tom máximo `#C4CFDD`) |
+| **Cor do canal / protagonista** | **Azul-celeste** `#3FA9F5` (preenchimento) · `#9BD5FF` (destaques e monogramas) |
+| **Paleta de potências (fixa no canal)** | Protagonista: azul-celeste `#3FA9F5` · Mongóis/Horda: vermelho `#B8423A` · Suécia: amarelo `#E3B341` · Polônia-Lituânia: rosa `#D0607F` · Otomanos: verde-escuro `#3E9C6B` · China (Qing): roxo `#8E5BC9` · Brasil (comparações): verde-bandeira `#3FA34D` · Riqueza/recursos (peles, ouro): âmbar luminoso |
+| **Tipografia** | **Inter ExtraBold/Bold** (gratuita) em MAIÚSCULAS para rótulos; Inter SemiBold para legendas |
+| **Rótulos** | Caixa azul-marinho `#0E2240` (94% opaca), texto `#EAF2FF` e **barra vertical azul-celeste à esquerda** (marca do canal) |
+| **Números grandes** | Mesma caixa marinho com o número gigante + faixa azul-celeste abaixo com a margem de incerteza |
+| **Pílula do ano** | Centro inferior, fundo `#0A1830`, borda azul-celeste, ano em branco |
+| **Personagens** | **Ficha de personagem**: hexágono azul com retrato, ou com **monograma** quando não houver retrato (ex.: "P·I", "C·II"), mais nome, anos e papel. Entra deslizando pela esquerda. |
+| **Pinturas e documentos** | Cartão flutuante com borda fina azul-celeste e crédito: `AUTOR, ANO · DOMÍNIO PÚBLICO` |
+| **Reconstruções** | Tela cheia, levemente dessaturadas e esfriadas (tom azul), vinheta, selo **`RECONSTRUÇÃO POR IA`** no canto inferior esquerdo |
+| **Comparações de tamanho** | Sempre num **painel de área igual** ("PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA"), nunca no Mercator |
+| **Fronteiras atuais** | As reconhecidas internacionalmente (ex.: Crimeia como Ucrânia nos mapas atuais) |
+| **Ritmo** | Algo novo a cada 4–6 s; câmera sempre em movimento lento com aceleração e desaceleração; fronteiras "crescem" a partir de um ponto |
+| **Som** | Trilha baixa (−24 a −28 dB sob a voz), "whoosh" nas transições, "tick" na contagem de anos, ambiência (vento, neve, mar). Mix em −14 LUFS |
+| **Vinheta** | 3 s: o hexágono se desenha, o monograma HN aparece e depois o nome do canal |
 
-**Regra de ouro de precisão:** toda fronteira histórica é aproximada — mostrar a legenda discreta `FRONTEIRAS APROXIMADAS` na primeira vez que um mapa histórico aparece.
+### A1. Kit de animações (para não depender só de banco de imagens)
+Esses recursos são gerados pelo motor do canal (`ferramentas/render.py`) e não precisam de nenhuma imagem pronta:
+
+1. **Mapa com câmera viva:** zoom e pan suaves, com troca automática para relevo de alta resolução nos zooms próximos.
+2. **Território que cresce** a partir de um ponto (conquista) ou se revela em "cortina" (de oeste para leste).
+3. **Painel de comparação de área igual** (ex.: quantos Brasis cabem).
+4. **Rotas tracejadas animadas** (campanhas, expedições, rotas de comércio).
+5. **Linha do tempo no topo**, com os marcos do capítulo se acendendo.
+6. **Ficha de personagem** com monograma (vira retrato quando houver pintura).
+7. **Contador de números e de anos** (pílula, "11 FUSOS HORÁRIOS" contando).
+8. **Faixas e camadas temáticas** (fusos horários, rios, cordilheiras).
+9. **Partículas de ambiente:** neve, brilho de recursos (peles, ouro), poeira e fumaça de batalha.
+10. **Pontos pulsantes** em cidades, com anel animado.
+
+Próximos itens do kit para o vídeo completo: cartão de documento/citação com efeito de máquina de escrever, árvore dinástica (Rurikidas → Romanov), gráfico de barras animado (população e área por século), setas de batalha com blocos de tropas e *parallax* 2.5D nas pinturas e reconstruções.
+
+**Regra de ouro de precisão:** toda fronteira histórica é aproximada — mostrar a legenda discreta `FRONTEIRAS APROXIMADAS` sempre que um mapa histórico aparecer.
 
 ---
 
@@ -78,7 +96,7 @@ NARRAÇÃO:
 
 *Hoje a gente vai contar essa história do começo. No mapa.*
 
-**[SOM]** Vinheta do canal (3 s).
+**[SOM]** Vinheta do canal Histórias Narradas (3 s).
 
 ---
 

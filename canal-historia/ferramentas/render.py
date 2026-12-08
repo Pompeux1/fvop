@@ -11,12 +11,14 @@ DUR = 85.0
 Image.MAX_IMAGE_PIXELS = None
 
 # ---------------- palette ----------------
-COPPER = (0xE0/255, 0x87/255, 0x4A/255)
+ACCENT = (0x3F/255, 0xA9/255, 0xF5/255)   # azul-celeste: cor do canal
+ACCENT_HI = (0x9B/255, 0xD5/255, 0xFF/255)
 HORDE = (0xB8/255, 0x42/255, 0x3A/255)
 GREEN = (0x3F/255, 0xA3/255, 0x4D/255)
-OFFW = (0xF2/255, 0xEE/255, 0xE6/255)
+OFFW = (0xEA/255, 0xF2/255, 0xFF/255)
+NAVYBOX = (0x0E/255, 0x22/255, 0x40/255)
 INK = (0x12/255, 0x12/255, 0x12/255)
-PILL = (0x12/255, 0x14/255, 0x18/255)
+PILL = (0x0A/255, 0x18/255, 0x30/255)
 
 # ---------------- projection (z4 canvas) ----------------
 Z4 = 4096
@@ -150,7 +152,7 @@ def path(ctx, rs):
         for p in r[1:]: ctx.line_to(*p)
         ctx.close_path()
 
-def label(ctx, text, x, y, size=30, a=1.0, anchor='l', bg=OFFW, fg=INK, pad=(16, 9)):
+def label(ctx, text, x, y, size=30, a=1.0, anchor='l', bg=NAVYBOX, fg=OFFW, pad=(16, 9)):
     if a <= 0.01: return
     ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(size)
@@ -162,7 +164,9 @@ def label(ctx, text, x, y, size=30, a=1.0, anchor='l', bg=OFFW, fg=INK, pad=(16,
     ctx.save()
     ctx.set_source_rgba(0, 0, 0, 0.35 * a)
     rrect(ctx, bx + 3, by + 4, w, h, 4); ctx.fill()
-    ctx.set_source_rgba(*bg, a); rrect(ctx, bx, by, w, h, 4); ctx.fill()
+    ctx.set_source_rgba(*bg, a * (0.94 if bg == NAVYBOX else 1)); rrect(ctx, bx, by, w, h, 4); ctx.fill()
+    if bg == NAVYBOX:
+        ctx.set_source_rgba(*ACCENT, a); ctx.rectangle(bx, by, 5, h); ctx.fill()
     ctx.set_source_rgba(*fg, a)
     ctx.move_to(bx + pad[0] - xb, by + pad[1] + asc); ctx.show_text(text)
     ctx.restore()
@@ -179,7 +183,7 @@ def bignumber(ctx, num, x, y, a, sub=None):
     r = label(ctx, num, x, y, size=78, a=a, anchor='c', pad=(28, 18))
     if r and sub:
         bx, by, w, h = r
-        label(ctx, sub, x, by + h + 30, size=26, a=a, anchor='c', bg=COPPER, fg=INK, pad=(14, 8))
+        label(ctx, sub, x, by + h + 30, size=26, a=a, anchor='c', bg=ACCENT, fg=NAVYBOX, pad=(14, 8))
 
 def pill(ctx, text, a):
     if a <= 0.01: return
@@ -189,8 +193,8 @@ def pill(ctx, text, a):
     w, h = max(tw + 64, 170), 62
     x, y = OW / 2 - w / 2, OH - 40 - h
     ctx.set_source_rgba(*PILL, 0.92 * a); rrect(ctx, x, y, w, h, h / 2); ctx.fill_preserve()
-    ctx.set_source_rgba(*COPPER, 0.9 * a); ctx.set_line_width(2); ctx.stroke()
-    ctx.set_source_rgba(*COPPER, a)
+    ctx.set_source_rgba(*ACCENT, 0.9 * a); ctx.set_line_width(2); ctx.stroke()
+    ctx.set_source_rgba(*OFFW, a)
     ctx.move_to(OW / 2 - tw / 2 - xb, y + h / 2 + 14); ctx.show_text(text)
 
 def small(ctx, text, x, y, a, size=18, anchor='r', col=(0.85, 0.83, 0.79)):
@@ -239,16 +243,16 @@ def render(t):
         wipe_lon = lerp(18, 195, ramp(t, 0.5, 3.4)) if t < 30 else lerp(18, 195, ramp(t, 76.6, 78.8))
         tc.save(); wx, _ = px(wipe_lon, 0); tc.rectangle(-1e5, -1e5, wx + 1e5, 2e5); tc.clip()
         sib_boost = win(t, 27.7, 32.6, 0.6, 0.6)
-        path(tc, R_RUS); tc.set_source_rgba(*COPPER, 0.55 * rus_a * (1 - 0.6 * sib_boost)); tc.fill()
+        path(tc, R_RUS); tc.set_source_rgba(*ACCENT, 0.55 * rus_a * (1 - 0.6 * sib_boost)); tc.fill()
         if sib_boost > 0:
-            path(tc, R_SIB); tc.set_source_rgba(*COPPER, 0.55 * sib_boost); tc.fill()
-        path(tc, R_RUS); tc.set_source_rgba(*COPPER, 0.95 * rus_a); tc.set_line_width(2.2 * lw); tc.stroke()
+            path(tc, R_SIB); tc.set_source_rgba(*ACCENT, 0.55 * sib_boost); tc.fill()
+        path(tc, R_RUS); tc.set_source_rgba(*ACCENT, 0.95 * rus_a); tc.set_line_width(2.2 * lw); tc.stroke()
         tc.restore()
     # dashed modern outline during history beats
     dash_a = win(t, 54.5, 77.2, 1.2, 0.8)
     if dash_a > 0:
         mc.save(); path(mc, R_RUS); mc.set_dash([10 * lw, 7 * lw]); mc.set_line_width(2 * lw)
-        mc.set_source_rgba(*COPPER, 0.85 * dash_a); mc.stroke(); mc.restore()
+        mc.set_source_rgba(*ACCENT, 0.85 * dash_a); mc.stroke(); mc.restore()
 
     # 2) Brazil + true-size copies
     bra_a = win(t, 7.0, 15.6, 0.6, 0.8)
@@ -277,8 +281,8 @@ def render(t):
         g = max(ramp(t, 36.8, 38.4), 0.001)
         mx, my = px(37.6, 55.75)
         tc.save(); tc.translate(mx, my); tc.scale(g, g); tc.translate(-mx, -my)
-        path(tc, R_MOS); tc.set_source_rgba(*COPPER, 0.65 * mos_a); tc.fill_preserve()
-        tc.set_source_rgba(*COPPER, mos_a); tc.set_line_width(2.5 * lw); tc.stroke(); tc.restore()
+        path(tc, R_MOS); tc.set_source_rgba(*ACCENT, 0.65 * mos_a); tc.fill_preserve()
+        tc.set_source_rgba(*ACCENT, mos_a); tc.set_line_width(2.5 * lw); tc.stroke(); tc.restore()
 
     # 5) Golden Horde
     hz = win(t, 47.3, 59.4, 0.8, 1.0)
@@ -312,7 +316,7 @@ def render(t):
         u = ramp(t, 63.6, 66.4)
         L = [0]
         for a_, b_ in zip(pts, pts[1:]): L.append(L[-1] + math.dist(a_, b_))
-        mc.save(); mc.set_dash([7 * lw, 6 * lw]); mc.set_line_width(4 * lw); mc.set_source_rgba(*COPPER, yer)
+        mc.save(); mc.set_dash([7 * lw, 6 * lw]); mc.set_line_width(4 * lw); mc.set_source_rgba(*ACCENT, yer)
         mc.move_to(*pts[0]); lim = u * L[-1]
         for i in range(1, len(pts)):
             if L[i] <= lim: mc.line_to(*pts[i])
@@ -322,7 +326,7 @@ def render(t):
     spb = win(t, 68.2, 72.0, 0.5, 0.6)
     crim = win(t, 71.6, 76.6, 0.5, 0.8)
     if crim > 0:
-        path(tc, R_CRIMEA); tc.set_source_rgba(*COPPER, 0.7 * crim * ramp(t, 72.0, 72.8)); tc.fill()
+        path(tc, R_CRIMEA); tc.set_source_rgba(*ACCENT, 0.7 * crim * ramp(t, 72.0, 72.8)); tc.fill()
 
     # ---- composite map layers ----
     def arr(surf):
@@ -338,10 +342,10 @@ def render(t):
         out = out * (1 - 0.72 * pa_)
         ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, OW, OH); pc = cairo.Context(ps)
         sib = win(t, 27.7, 32.5, 0.5, 0.6)
-        ea_draw(pc, EA_RUS); pc.set_source_rgba(*COPPER, (0.55 - 0.35 * sib) * pa_); pc.fill_preserve()
-        pc.set_source_rgba(*COPPER, pa_); pc.set_line_width(2); pc.stroke()
+        ea_draw(pc, EA_RUS); pc.set_source_rgba(*ACCENT, (0.55 - 0.35 * sib) * pa_); pc.fill_preserve()
+        pc.set_source_rgba(*ACCENT, pa_); pc.set_line_width(2); pc.stroke()
         if sib > 0:
-            ea_draw(pc, EA_SIB); pc.set_source_rgba(*COPPER, 0.7 * sib); pc.fill()
+            ea_draw(pc, EA_SIB); pc.set_source_rgba(*ACCENT, 0.7 * sib); pc.fill()
             g = ramp(t, 28.6, 29.8)
             ea_draw(pc, EA_BRA, 1500, -150); pc.set_source_rgba(*GREEN, 0.5 * g * sib); pc.fill_preserve()
             pc.set_source_rgba(0.75, 1, 0.78, g * sib); pc.set_line_width(2.5); pc.stroke()
@@ -365,9 +369,9 @@ def render(t):
     def ring(lon, lat, a, r=10):
         if a <= 0.01: return
         X, Y = scr(lon, lat)
-        ui.set_source_rgba(*COPPER, a); ui.arc(X, Y, 6, 0, 2 * math.pi); ui.fill()
+        ui.set_source_rgba(*ACCENT, a); ui.arc(X, Y, 6, 0, 2 * math.pi); ui.fill()
         rr = r + 14 * ((t * 0.8) % 1)
-        ui.set_source_rgba(*COPPER, a * (1 - (t * 0.8) % 1)); ui.set_line_width(2.5); ui.arc(X, Y, rr, 0, 2 * math.pi); ui.stroke()
+        ui.set_source_rgba(*ACCENT, a * (1 - (t * 0.8) % 1)); ui.set_line_width(2.5); ui.arc(X, Y, rr, 0, 2 * math.pi); ui.stroke()
     bignumber(ui, '≈ 17,1 MILHÕES KM²', 1340, 300, win(t, 3.0, 7.3, 0.4, 0.4) if t < 8 else 0)
     if 3.0 < t < 7.3:
         small(ui, 'RÚSSIA · O MAIOR PAÍS DO MUNDO', 1340, 450, win(t, 3.4, 7.3, 0.4, 0.4), 20, 'c')
@@ -403,18 +407,58 @@ def render(t):
     # beats
     X, Y = scr(110, 57); label(ui, 'PELES · O "OURO MACIO"', X, Y, 32, win(t, 59.4, 63.2, 0.4, 0.4), 'c')
     X, Y = scr(68.4, 58.15); label(ui, 'YERMAK E OS COSSACOS', X + 30, Y - 70, 30, win(t, 63.8, 68.2, 0.4, 0.5))
-    X, Y = scr(59.4, 62.6); small(ui, 'MONTES URAIS', X, Y, win(t, 64.4, 68.0, 0.5, 0.5), 24, 'c', col=(1, 0.85, 0.7))
+    X, Y = scr(58.4, 56.9); small(ui, 'MONTES URAIS', X, Y, win(t, 64.4, 68.0, 0.5, 0.5), 24, 'c', col=(1, 0.85, 0.7))
     X, Y = scr(30.3, 59.94); ring(30.3, 59.94, spb)
     label(ui, 'SÃO PETERSBURGO · 1703', X + 30, Y - 50, 30, spb)
     small(ui, 'ERGUIDA SOBRE UM PÂNTANO', X + 32, Y + 2, spb, 20, 'l')
     X, Y = scr(34.2, 45.3); label(ui, 'CRIMEIA · 1783', X, Y - 110, 32, crim, 'c')
+    # --- kit: timeline ribbon (no images needed) ---
+    tl_a = win(t, 59.0, 76.8, 0.6, 0.6)
+    if tl_a > 0:
+        nodes = [('PELES', 59.0), ('1582', 63.1), ('1703', 68.0), ('1783', 71.4)]
+        xL, xR, yT = 620, 1300, 70
+        ui.set_source_rgba(*OFFW, 0.25 * tl_a); ui.set_line_width(3); ui.move_to(xL, yT); ui.line_to(xR, yT); ui.stroke()
+        prog = 0
+        for k, (_, tk) in enumerate(nodes):
+            if t >= tk: prog = k + ramp(t, tk, tk + 0.8) * (1 if k < 3 else 0)
+        prog = min(prog, 3)
+        ui.set_source_rgba(*ACCENT, tl_a); ui.move_to(xL, yT); ui.line_to(xL + (xR - xL) * prog / 3, yT); ui.stroke()
+        for k, (nm, tk) in enumerate(nodes):
+            X = xL + (xR - xL) * k / 3; on = ramp(t, tk, tk + 0.4)
+            ui.set_source_rgba(*(ACCENT if on > 0.5 else (0.3, 0.38, 0.5)), tl_a); ui.arc(X, yT, 9 + 3 * on, 0, 2 * math.pi); ui.fill()
+            small(ui, nm, X, yT + 38, tl_a * (0.45 + 0.55 * on), 20, 'c', col=OFFW)
+    # --- kit: character card with hexagon monogram (works without a portrait) ---
+    for (mono, nm, yrs, role, a0, a1) in (('Y', 'YERMAK', 'c. 1532 – 1585', 'CHEFE COSSACO', 63.7, 68.2),
+                                          ('P·I', 'PEDRO, O GRANDE', '1672 – 1725', 'CZAR E PRIMEIRO IMPERADOR', 68.5, 71.6),
+                                          ('C·II', 'CATARINA, A GRANDE', '1729 – 1796', 'IMPERATRIZ', 71.9, 76.5)):
+        ca = win(t, a0, a1, 0.45, 0.45)
+        if ca <= 0: continue
+        slide = (1 - ease((t - a0) / 0.5)) * -40
+        bx, by = 60 + slide, 820
+        ui.set_source_rgba(*NAVYBOX, 0.9 * ca); rrect(ui, bx, by, 560, 150, 10); ui.fill()
+        hx, hy, R = bx + 85, by + 75, 58
+        hp = [(hx + R * math.cos(math.radians(60 * k - 90)), hy + R * math.sin(math.radians(60 * k - 90))) for k in range(6)]
+        ui.move_to(*hp[0]); [ui.line_to(*q) for q in hp[1:]]; ui.close_path()
+        ui.set_source_rgba(0.04, 0.09, 0.19, ca); ui.fill_preserve(); ui.set_source_rgba(*ACCENT, ca); ui.set_line_width(4); ui.stroke()
+        small(ui, mono, hx, hy + 14, ca, 36 if len(mono) < 3 else 28, 'c', col=ACCENT_HI)
+        small(ui, nm, bx + 165, by + 58, ca, 30, 'l', col=OFFW)
+        small(ui, yrs, bx + 165, by + 92, ca, 20, 'l', col=ACCENT)
+        small(ui, role, bx + 165, by + 124, ca, 18, 'l', col=(0.7, 0.76, 0.86))
+    # --- kit: snow particles over Siberia beats ---
+    sn = win(t, 58.9, 68.2, 0.8, 0.8)
+    if sn > 0:
+        rng = np.random.default_rng(11)
+        sx_, sy_, sp_, sz_ = rng.random(170), rng.random(170), rng.uniform(25, 70, 170), rng.uniform(1.2, 3.2, 170)
+        for i in range(170):
+            X = (sx_[i] * OW + 30 * math.sin(t * 0.6 + i)) % OW; Y = (sy_[i] * OH + t * sp_[i]) % OH
+            ui.set_source_rgba(1, 1, 1, 0.55 * sn * (sz_[i] / 3.2)); ui.arc(X, Y, sz_[i], 0, 2 * math.pi); ui.fill()
     # final title
     fa = win(t, 79.3, 81.3, 0.4, 0.5)
     if fa > 0:
         label(ui, 'COMO A RÚSSIA FICOU TÃO GRANDE?', 960, 540, 64, fa, 'c', pad=(30, 22))
-        ui.set_source_rgba(*COPPER, fa); ui.rectangle(960 - 260 * fa, 600, 520 * fa, 6); ui.fill()
+        ui.set_source_rgba(*ACCENT, fa); ui.rectangle(960 - 260 * fa, 600, 520 * fa, 6); ui.fill()
     # preview tag
-    small(ui, 'PRÉVIA v1 · NARRAÇÃO E IMAGENS PROVISÓRIAS', 40, 46, 0.55, 16, 'l')
+    small(ui, 'PRÉVIA v2 · NARRAÇÃO E IMAGENS PROVISÓRIAS', 40, 46, 0.55, 16, 'l')
 
     ucol, ua = arr(us)
     out = out * (1 - ua[..., None]) + ucol
@@ -428,12 +472,13 @@ def render(t):
         d = ramp(t, 81.6, 83.0)
         R = 110; cxh, cyh = 960, 470
         hexp = [(cxh + R * math.cos(math.radians(60 * k - 90)), cyh + R * math.sin(math.radians(60 * k - 90))) for k in range(7)]
-        per = 6 * R; lc.set_line_width(8); lc.set_source_rgba(*COPPER, la)
+        per = 6 * R; lc.set_line_width(8); lc.set_source_rgba(*ACCENT, la)
         lc.set_dash([per * d + 0.1, per]); lc.move_to(*hexp[0])
         for p in hexp[1:]: lc.line_to(*p)
         lc.stroke(); lc.set_dash([])
-        small(lc, '[NOME DO CANAL]', 960, 660, la * ramp(t, 82.6, 83.4), 54, 'c', col=OFFW)
-        small(lc, 'HISTÓRIA NO MAPA', 960, 710, la * ramp(t, 82.9, 83.7), 24, 'c', col=COPPER)
+        small(lc, 'HN', 960, 492, la * ramp(t, 82.3, 83.0), 62, 'c', col=ACCENT_HI)
+        small(lc, 'HISTÓRIAS NARRADAS', 960, 660, la * ramp(t, 82.6, 83.4), 58, 'c', col=OFFW)
+        small(lc, 'O MUNDO CONTADO NO MAPA', 960, 712, la * ramp(t, 82.9, 83.7), 24, 'c', col=ACCENT)
         lcol, lal = arr(ls)
         out = out * (1 - lal[..., None]) + lcol
     # black fade-in at start

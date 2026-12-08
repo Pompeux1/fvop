@@ -47,11 +47,11 @@ hs=np.clip(hs,0,1)
 flat=np.sin(alt)
 land=np.clip(0.46+1.05*(hs-flat)+0.10*np.clip(e/2500,0,1),0.08,0.95)
 land=land*np.array([0.86,0.855,0.84]).reshape(1,1,3).transpose(2,0,1)[:, :, :].reshape(3,1,1) if False else land
-L=land[...,None]*np.array([221,217,208],np.float32)/255*255
-ocean=np.zeros_like(L); ocean[...]=np.array([11,13,16],np.float32)
+L=land[...,None]*np.array([196,207,221],np.float32)/255*255
+ocean=np.zeros_like(L); ocean[...]=np.array([6,14,28],np.float32)
 # subtle bathymetry glow near coasts
 dep=np.clip(-elev/5000,0,1)
-ocean=ocean+ (1-dep)[...,None]*np.array([8,10,13],np.float32)
+ocean=ocean+ (1-dep)[...,None]*np.array([9,20,38],np.float32)
 img=L*m[...,None]+ocean*(1-m[...,None])
 Image.fromarray(np.clip(img,0,255).astype(np.uint8)).save(f'{S}/build/basemap.png')
 Image.fromarray((m*255).astype(np.uint8)).save(f'{S}/build/landmask.png')
