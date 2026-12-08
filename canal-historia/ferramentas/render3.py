@@ -96,7 +96,7 @@ EA_RUS = laea(RUS, 100, 62); EA_SIB = laea(SIB, 100, 62); EA_BRA = laea(BRA, BRA
 _xs = [p[0] for r in EA_RUS for p in r]; _ys = [p[1] for r in EA_RUS for p in r]
 EA_CX, EA_CY = (min(_xs) + max(_xs)) / 2, (min(_ys) + max(_ys)) / 2
 EA_K = 1250 / (max(_xs) - min(_xs))
-def ea_draw(ctx, rs, dx=0, dy=0, scx=960, scy=500):
+def ea_draw(ctx, rs, dx=0, dy=0, scx=980, scy=478):
     for r in rs:
         ctx.move_to(scx + (r[0][0] - EA_CX + dx) * EA_K, scy + (r[0][1] - EA_CY + dy) * EA_K)
         for x, y in r[1:]: ctx.line_to(scx + (x - EA_CX + dx) * EA_K, scy + (y - EA_CY + dy) * EA_K)
@@ -164,17 +164,131 @@ CLA_IM = [Image.fromarray((a * 255).astype(np.uint8)) for a in CLA]
 CLS_IM = [Image.fromarray((np.clip(s, 0, 1) * 255).astype(np.uint8)) for s in CLS]
 SHADOW_IM = Image.fromarray((cloud_alpha(fbm(1024, 21), 0.5) * 255).astype(np.uint8))
 
-def make_parchment():
-    n = fbm(1024, 31, octaves=(8, 16, 32, 64, 128, 256)); m = fbm(1024, 32, octaves=(2, 4, 8))
-    nn = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((OW, OH), Image.BICUBIC)).astype(np.float32) / 255
-    mm = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((OW, OH), Image.BICUBIC)).astype(np.float32) / 255
-    base_c = np.array([0.90, 0.83, 0.68]); dark = np.array([0.62, 0.48, 0.30])
-    yy, xx = np.mgrid[0:OH, 0:OW]
-    vig = np.clip((((xx - OW / 2) / (OW * 0.55)) ** 2 + ((yy - OH / 2) / (OH * 0.55)) ** 2), 0, 1) ** 1.5
-    k = np.clip(0.15 + 0.25 * nn + 0.25 * mm + 0.55 * vig, 0, 1)[..., None]
-    img = base_c * (1 - k) + dark * k
+INK = (0.25, 0.15, 0.07)
+def make_oldmap():
+    rng = np.random.default_rng(41)
+    def up(a): return np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((OW, OH), Image.BICUBIC)).astype(np.float32) / 255
+    fine = up(fbm(1024, 31, octaves=(32, 64, 128, 256, 512))); mid = up(fbm(1024, 32, octaves=(4, 8, 16, 32))); big = up(fbm(1024, 33, octaves=(2, 3, 5)))
+    yy, xx = np.mgrid[0:OH, 0:OW].astype(np.float32)
+    paper = np.array([0.94, 0.87, 0.71], np.float32); aged = np.array([0.80, 0.65, 0.42], np.float32)
+    k = np.clip(0.05 + 0.45 * big + 0.25 * (mid - 0.5), 0, 1)[..., None]
+    img = paper * (1 - k) + aged * k
+    img = img * (0.92 + 0.12 * fine[..., None])
+    # water / tea stains with darker rims
+    for _ in range(8):
+        cx, cy = rng.uniform(0, OW), rng.uniform(0, OH); r = rng.uniform(70, 260)
+        dd = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / r + (mid - 0.5) * 0.6
+        f = 0.07 * np.clip((1 - dd) * 5, 0, 1) + 0.16 * np.exp(-((dd - 1) / 0.035) ** 2)
+        img = img * (1 - f[..., None]) + aged * 0.7 * f[..., None]
+    # foxing spots
+    for _ in range(90):
+        cx, cy = rng.uniform(0, OW), rng.uniform(0, OH); r = rng.uniform(1.5, 7)
+        x0_, x1_, y0_, y1_ = int(max(cx - 4 * r, 0)), int(min(cx + 4 * r, OW)), int(max(cy - 4 * r, 0)), int(min(cy + 4 * r, OH))
+        sub = np.exp(-(((xx[y0_:y1_, x0_:x1_] - cx) ** 2 + (yy[y0_:y1_, x0_:x1_] - cy) ** 2) / (r * r)))
+        img[y0_:y1_, x0_:x1_] *= (1 - rng.uniform(0.12, 0.35) * sub)[..., None]
+    # fold creases (one vertical, one horizontal)
+    fx = OW * 0.5 + (mid - 0.5) * 6; fy = OH * 0.52 + (mid - 0.5) * 6
+    for d_ in (xx - fx, yy - fy):
+        img = img * (1 - 0.10 * np.exp(-(d_ / 2.5) ** 2) + 0.05 * np.exp(-((d_ - 6) / 6) ** 2) - 0.04 * np.exp(-((d_ + 10) / 14) ** 2))[..., None]
+    # worn, darkened, slightly burnt edges
+    d = np.minimum.reduce([xx, OW - 1 - xx, yy, OH - 1 - yy]) + (mid - 0.5) * 70 + (fine - 0.5) * 14
+    edge = (np.clip(1 - d / 190, 0, 1) ** 1.7)[..., None]
+    img = img * (1 - 0.55 * edge) + np.array([0.45, 0.28, 0.12]) * 0.55 * edge
+    burn = (np.clip(1 - d / 22, 0, 1) ** 1.3)[..., None]
+    img = img * (1 - 0.85 * burn) + np.array([0.15, 0.08, 0.03]) * 0.85 * burn
     return np.clip(img, 0, 1).astype(np.float32)
-PARCH = make_parchment()
+
+def fleur(ctx, x, y, s):
+    """Simple fleur-de-lis pointing up; (x, y) = base centre, s = height."""
+    u = s / 100
+    ctx.move_to(x, y - 100 * u)
+    ctx.curve_to(x + 16 * u, y - 78 * u, x + 18 * u, y - 52 * u, x + 6 * u, y - 30 * u)
+    ctx.line_to(x - 6 * u, y - 30 * u)
+    ctx.curve_to(x - 18 * u, y - 52 * u, x - 16 * u, y - 78 * u, x, y - 100 * u); ctx.close_path()
+    for sg in (1, -1):
+        ctx.move_to(x + sg * 5 * u, y - 26 * u)
+        ctx.curve_to(x + sg * 22 * u, y - 70 * u, x + sg * 58 * u, y - 62 * u, x + sg * 48 * u, y - 36 * u)
+        ctx.curve_to(x + sg * 42 * u, y - 48 * u, x + sg * 26 * u, y - 44 * u, x + sg * 18 * u, y - 22 * u); ctx.close_path()
+    rrect(ctx, x - 24 * u, y - 30 * u, 48 * u, 9 * u, 2 * u)
+    ctx.move_to(x - 6 * u, y - 21 * u); ctx.line_to(x + 6 * u, y - 21 * u); ctx.line_to(x + 3 * u, y); ctx.line_to(x - 3 * u, y); ctx.close_path()
+
+def compass_rose(ctx, cx, cy, R):
+    cream = (0.96, 0.90, 0.76); navy = (0.10, 0.19, 0.36); red = (0.50, 0.16, 0.10); gold = (0.76, 0.58, 0.26)
+    # outer degree ring
+    ctx.set_source_rgba(*cream, 0.55); ctx.arc(cx, cy, R, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*INK, 1); ctx.set_line_width(2.6); ctx.arc(cx, cy, R, 0, 2 * math.pi); ctx.stroke()
+    ctx.set_line_width(1.1); ctx.arc(cx, cy, R * 0.90, 0, 2 * math.pi); ctx.stroke(); ctx.arc(cx, cy, R * 0.87, 0, 2 * math.pi); ctx.stroke()
+    for dgr in range(0, 360, 5):
+        an = math.radians(dgr); r0 = R * (0.90 if dgr % 10 == 0 else 0.945)
+        ctx.move_to(cx + math.cos(an) * r0, cy + math.sin(an) * r0); ctx.line_to(cx + math.cos(an) * R, cy + math.sin(an) * R)
+    ctx.set_line_width(1.0); ctx.stroke()
+    # inner decorative rings
+    ctx.set_line_width(1.0); ctx.arc(cx, cy, R * 0.42, 0, 2 * math.pi); ctx.stroke()
+    ctx.set_dash([2, 4]); ctx.arc(cx, cy, R * 0.47, 0, 2 * math.pi); ctx.stroke(); ctx.set_dash([])
+    def point(an_deg, L, w, light, dark):
+        an = math.radians(an_deg - 90)
+        tx, ty = cx + math.cos(an) * L, cy + math.sin(an) * L
+        lx, ly = cx + math.cos(an - math.pi / 2) * w, cy + math.sin(an - math.pi / 2) * w
+        rx, ry = cx + math.cos(an + math.pi / 2) * w, cy + math.sin(an + math.pi / 2) * w
+        for (bx, by), col in (((lx, ly), light), ((rx, ry), dark)):
+            ctx.move_to(cx, cy); ctx.line_to(tx, ty); ctx.line_to(bx, by); ctx.close_path()
+            ctx.set_source_rgba(*col, 1); ctx.fill_preserve(); ctx.set_source_rgba(*INK, 1); ctx.set_line_width(0.9); ctx.stroke()
+    for k in range(16): point(11.25 + 22.5 * k, R * 0.58, R * 0.045, cream, gold)
+    for k in range(8): point(22.5 + 45 * k, R * 0.70, R * 0.065, cream, INK)
+    for k in range(4): point(45 + 90 * k, R * 0.82, R * 0.095, cream, red)
+    for k in range(4): point(90 * k, R * (1.0 if k else 1.04), R * 0.125, cream, navy)
+    ctx.set_source_rgba(*cream, 1); ctx.arc(cx, cy, R * 0.07, 0, 2 * math.pi); ctx.fill_preserve()
+    ctx.set_source_rgba(*INK, 1); ctx.set_line_width(1.2); ctx.stroke(); ctx.arc(cx, cy, R * 0.025, 0, 2 * math.pi); ctx.fill()
+    # fleur-de-lis on north, letters on the other cardinals
+    fleur(ctx, cx, cy - R * 1.06, R * 0.36); ctx.set_source_rgba(*navy, 1); ctx.fill_preserve(); ctx.set_source_rgba(*INK, 1); ctx.set_line_width(1); ctx.stroke()
+    for lt, an in (('L', 90), ('S', 180), ('O', 270)):
+        a_ = math.radians(an - 90); text_at(ctx, lt, cx + math.cos(a_) * R * 1.13, cy + math.sin(a_) * R * 1.13 + 11, 30, 1, SERIF, INK)
+
+def make_panel_bg():
+    img = make_oldmap()
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, OW, OH); c = cairo.Context(surf)
+    RX, RY, RR = 235, 275, 128
+    # rhumb lines (portolan style) from the rose and from two secondary centres
+    for (ox, oy, al) in ((RX, RY, 0.20), (1650, 560, 0.10), (700, 980, 0.08)):
+        for k in range(32):
+            an = math.radians(11.25 * k)
+            c.move_to(ox, oy); c.line_to(ox + math.cos(an) * 2600, oy + math.sin(an) * 2600)
+            c.set_source_rgba(*((0.50, 0.16, 0.10) if k % 8 == 4 else INK), al * (1.6 if k % 4 == 0 else 1)); c.set_line_width(1.1 if k % 4 == 0 else 0.7); c.stroke()
+    # neat-line border with alternating degree scale
+    for ins, lw in ((34, 3.0), (52, 1.2)):
+        c.rectangle(ins, ins, OW - 2 * ins, OH - 2 * ins); c.set_source_rgba(*INK, 0.9); c.set_line_width(lw); c.stroke()
+    seg = 64; k = 0
+    for x in range(40, OW - 40, seg):
+        if k % 2 == 0:
+            c.rectangle(x, 38, min(seg, OW - 40 - x), 10); c.rectangle(x, OH - 48, min(seg, OW - 40 - x), 10)
+        k += 1
+    k = 0
+    for y in range(40, OH - 40, seg):
+        if k % 2 == 0:
+            c.rectangle(38, y, 10, min(seg, OH - 40 - y)); c.rectangle(OW - 48, y, 10, min(seg, OH - 40 - y))
+        k += 1
+    c.set_source_rgba(*INK, 0.75); c.fill()
+    compass_rose(c, RX, RY, RR)
+    # scale bar (true scale of the equal-area panel)
+    sx, sy = 90, 985; u = 500 * EA_K
+    for i in range(4):
+        c.rectangle(sx + i * u, sy, u, 10); c.set_source_rgba(*(INK if i % 2 == 0 else (0.96, 0.90, 0.76)), 1); c.fill_preserve(); c.set_source_rgba(*INK, 1); c.set_line_width(1); c.stroke()
+    for i, lab in ((0, '0'), (2, '1.000'), (4, '2.000 KM')):
+        text_at(c, lab, sx + i * u, sy - 8, 15, 1, SERIF, INK, 'c' if i < 4 else 'l')
+    text_at(c, 'PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA', OW - 80, 92, 17, 0.9, SERIF, INK, 'r', spacing=0.04)
+    col, al = arr(surf, OW, OH)
+    img = img * (1 - al[..., None]) + col
+    tex = img.mean(axis=2) / 0.80
+    return img.astype(np.float32), np.clip(tex, 0.55, 1.08).astype(np.float32)
+
+def cartouche(ctx, cx, cy, w, h, a):
+    x, y = cx - w / 2, cy - h / 2
+    ctx.set_source_rgba(0.96, 0.90, 0.76, 0.92 * a); rrect(ctx, x, y, w, h, 6); ctx.fill()
+    ctx.set_source_rgba(*INK, a); ctx.set_line_width(2.4); rrect(ctx, x, y, w, h, 6); ctx.stroke()
+    ctx.set_line_width(1); rrect(ctx, x + 7, y + 7, w - 14, h - 14, 4); ctx.stroke()
+    for (px_, py_) in ((x, y), (x + w, y), (x, y + h), (x + w, y + h)):
+        ctx.save(); ctx.translate(px_, py_); ctx.rotate(math.pi / 4)
+        ctx.rectangle(-7, -7, 14, 14); ctx.set_source_rgba(0.96, 0.90, 0.76, a); ctx.fill_preserve(); ctx.set_source_rgba(*INK, a); ctx.set_line_width(1.6); ctx.stroke(); ctx.restore()
 
 # ---------------- drawing helpers ----------------
 def rrect(ctx, x, y, w, h, r):
@@ -340,6 +454,8 @@ def sample(img, x0, y0, x1, y1, size, rs=Image.BILINEAR): return img.resize(size
 def arr(surf, w, h):
     a = np.ndarray((h, w, 4), np.uint8, surf.get_data()).astype(np.float32) / 255
     return a[..., [2, 1, 0]], a[..., 3]
+
+PARCH, PTEX = make_panel_bg()
 
 OCEANS = [('OCEANO ÁRTICO', 72, 77.0, 60, 400, 34), ('OCEANO PACÍFICO', 170, 43, 60, 400, 34), ('OCEANO ATLÂNTICO', -36, 30, 150, 400, 34),
           ('MAR NEGRO', 34.5, 43.3, 6, 75, 28), ('MAR CÁSPIO', 50.8, 41.6, 6, 75, 26), ('MAR BÁLTICO', 19.6, 58.0, 8, 75, 26),
@@ -532,35 +648,33 @@ def render(t):
     if panel > 0:
         ps = cairo.ImageSurface(cairo.FORMAT_ARGB32, OW, OH); pc = cairo.Context(ps)
         sib = win(t, 27.7, 32.0, 0.5, 0.5)
-        # compass rose
-        cxr, cyr = 140, 150
-        pc.set_source_rgba(*BROWN, .5); pc.set_line_width(2); pc.arc(cxr, cyr, 70, 0, 2 * math.pi); pc.stroke()
-        for kk in range(8):
-            an = math.radians(45 * kk); L1 = 95 if kk % 2 == 0 else 55
-            pc.move_to(cxr, cyr); pc.line_to(cxr + math.cos(an) * L1, cyr + math.sin(an) * L1)
-        pc.stroke(); text_at(pc, 'N', cxr, cyr - 104, 26, .7, SERIF, BROWN)
-        ea_draw(pc, EA_RUS); pc.set_source_rgba(*RUSC, (0.85 - 0.55 * sib)); pc.fill_preserve(); pc.set_source_rgba(*BROWN, .9); pc.set_line_width(2.5); pc.stroke()
+        def edge_wash(rs, dx, dy, col, al):
+            pc.save(); ea_draw(pc, rs, dx, dy); pc.clip(); ea_draw(pc, rs, dx, dy); pc.set_source_rgba(*col, al); pc.set_line_width(16); pc.stroke(); pc.restore()
+        rc_ = tuple(lerp(c1, c2, sib) for c1, c2 in zip(RUSC, (0.74, 0.62, 0.44)))
+        ea_draw(pc, EA_RUS); pc.set_source_rgba(*rc_, (0.82 - 0.40 * sib)); pc.fill()
+        edge_wash(EA_RUS, 0, 0, (0.08, 0.20, 0.55) if sib < 0.5 else (0.45, 0.32, 0.18), 0.45 - 0.25 * sib)
+        ea_draw(pc, EA_RUS); pc.set_source_rgba(*INK, .95); pc.set_line_width(2.5); pc.stroke()
         if sib > 0:
-            ea_draw(pc, EA_SIB); pc.set_source_rgba(*RUSC, 0.9 * sib); pc.fill()
+            ea_draw(pc, EA_SIB); pc.set_source_rgba(*RUSC, 0.85 * sib); pc.fill(); edge_wash(EA_SIB, 0, 0, (0.08, 0.20, 0.55), 0.45 * sib)
             g = ramp(t, 28.6, 29.8)
-            ea_draw(pc, EA_BRA, 1500, -150); pc.set_source_rgba(*GREEN, 0.75 * g); pc.fill_preserve(); pc.set_source_rgba(1, 1, 1, g); pc.set_line_width(2.5); pc.stroke()
+            ea_draw(pc, EA_BRA, 1500, -150); pc.set_source_rgba(*GREEN, 0.74 * g); pc.fill(); edge_wash(EA_BRA, 1500, -150, (0.05, 0.38, 0.15), 0.5 * g); ea_draw(pc, EA_BRA, 1500, -150); pc.set_source_rgba(0.98, 0.94, 0.84, g); pc.set_line_width(2.5); pc.stroke()
             for txt, x_, y_, a0 in (('SIBÉRIA: 13,1 MI KM²', 1290, 150, 28.0), ('BRASIL: 8,5 MI KM²', 1290, 980, 29.4)):
                 aa = ramp(t, a0, a0 + .5)
                 font(pc, SERIF, 30); xb, yb, tw, th, _, _ = pc.text_extents(txt)
-                pc.set_source_rgba(*PARCH_BOX, aa); rrect(pc, x_ - tw / 2 - 24, y_ - 30, tw + 48, 56, 8); pc.fill_preserve(); pc.set_source_rgba(*BROWN, aa); pc.set_line_width(2); pc.stroke()
-                text_at(pc, txt, x_, y_ + 10, 30, aa, SERIF, BROWN)
+                cartouche(pc, x_, y_, tw + 70, 66, aa)
+                text_at(pc, txt, x_, y_ + 11, 30, aa, SERIF, INK)
         else:
             for (ta0, tb0, dx, dy) in ((8.5, 10.3, -1650, 150), (10.9, 12.6, 900, -900)):
                 if t < ta0: continue
                 u = ramp(t, ta0, tb0); ddx = lerp(-9000 if dx < 0 else 9000, dx, u)
-                ea_draw(pc, EA_BRA, ddx, dy); pc.set_source_rgba(*GREEN, 0.72); pc.fill_preserve(); pc.set_source_rgba(1, 1, 1, 1); pc.set_line_width(2.5); pc.stroke()
+                ea_draw(pc, EA_BRA, ddx, dy); pc.set_source_rgba(*GREEN, 0.72); pc.fill(); edge_wash(EA_BRA, ddx, dy, (0.05, 0.38, 0.15), 0.5); ea_draw(pc, EA_BRA, ddx, dy); pc.set_source_rgba(0.98, 0.94, 0.84, 1); pc.set_line_width(2.5); pc.stroke()
             aa = win(t, 12.6, 15.4, .3, .6)
             if aa > 0:
-                text_at(pc, '2 × BRASIL', 1590, 930, 64, aa, SERIF, BROWN, shadow=0)
-                text_at(pc, '8,5 + 8,5 ≈ 17 MILHÕES DE KM² · EM ÁREA', 1590, 975, 22, aa, SANS, BROWN)
-        text_at(pc, 'PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA', OW - 40, 52, 18, .8, SANS, BROWN, 'r')
+                cartouche(pc, 1580, 935, 520, 140, aa)
+                text_at(pc, '2 × BRASIL', 1580, 935, 62, aa, SERIF, INK, shadow=0)
+                text_at(pc, '8,5 + 8,5 ≈ 17 MILHÕES DE KM² · EM ÁREA', 1580, 978, 19, aa, SANS, INK)
         pcol, pal = arr(ps, OW, OH)
-        bgp = PARCH * (1 - pal[..., None]) + pcol
+        bgp = PARCH * (1 - pal[..., None]) + pcol * PTEX[..., None]
         out = out * (1 - panel) + bgp * panel
 
     # ---- screen UI ----

@@ -30,7 +30,7 @@ Tudo abaixo vale para **todos** os vídeos do canal. A v3 adota a linguagem de "
 | **Régua de anos** | Fileira de 7 caixas no rodapé; o ano atual fica em azul-celeste e os vizinhos em branco |
 | **Personagens** | **Moldura metálica prateada** com losangos no topo e na base; retrato (ou monograma provisório), nome em Cinzel e anos. Entra deslizando pela esquerda. |
 | **Viagem no tempo** | Mergulho em **nuvens** com o **ano gigante em 3D** (face gelo-azulada, laterais azul-marinho) |
-| **Comparações de tamanho** | **Painel de pergaminho** com rosa dos ventos, sempre em **projeção de área igual** ("PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA"), nunca no Mercator |
+| **Comparações de tamanho** | **Painel de mapa antigo**: papel envelhecido com manchas, dobras e bordas gastas; moldura com escala de graus; linhas de rumo; rosa dos ventos de 32 pontas com flor-de-lis no norte; escala gráfica em km; textos em cartuchos. Sempre sempre em **projeção de área igual** ("PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA"), nunca no Mercator |
 | **Pinturas e documentos** | Na mesma moldura metálica, com crédito `AUTOR, ANO · DOMÍNIO PÚBLICO` |
 | **Reconstruções** | Tela cheia, levemente esfriadas (tom azul), vinheta, selo **`RECONSTRUÇÃO POR IA`** no canto inferior esquerdo |
 | **Fronteiras atuais** | As reconhecidas internacionalmente (ex.: Crimeia como Ucrânia nos mapas atuais) |
