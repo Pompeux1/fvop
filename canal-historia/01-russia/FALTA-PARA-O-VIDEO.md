@@ -1,5 +1,7 @@
 # O que falta para fechar o vídeo 01: "Como a Rússia ficou tão GRANDE?"
 
+> **Status (09/12/2026):** recebidos 19 pinturas, 12 de 13 miniaturas (falta o Kremlin de madeira de 1300), 8 reconstruções, 5 trilhas, 10 efeitos e as fronteiras de 1000 a 1920. Miniaturas já recortadas (fundo transparente). Pendências: narração, Kremlin 1300 e licenças das trilhas.
+
 Vídeo completo: cerca de 23 min. Hoje só o gancho (0:00–1:25) está pronto, como prévia.
 
 Legenda:
@@ -25,7 +27,7 @@ Marque `[x]` no que já conseguiu. Os nomes de arquivo já estão no padrão: o 
 ## 2. 🟥 Narração completa (ElevenLabs)
 
 - [ ] **Seu ok para gerar.** São cerca de 3.100 palavras, aproximadamente **19 mil créditos** por versão. Faço uma versão só, mesma voz da prévia (Nassif).
-- [ ] **Conferir antes de gerar:** a altura de Pedro I (2,03 m é o valor tradicional). Se preferir, eu troco por "passava dos dois metros", que já está no texto falado.
+- [x] Altura de Pedro I: resolvido. Na tela vai `MAIS DE 2 M`, igual ao que a narração já diz.
 - [ ] Alternativa: gravar com a sua própria voz. É o mais seguro para as regras de conteúdo do YouTube. Nesse caso, mande um WAV por capítulo (`voz-00.wav` … `voz-10.wav`).
 
 ---
@@ -36,18 +38,18 @@ A forma mais rápida é baixar os arquivos do projeto aberto **historical-basema
 
 Anos de que preciso (se algum não existir, mande o mais próximo):
 
-- [ ] `world_1000.geojson`: Rus de Kiev no auge (cap. 1)
-- [ ] `world_1200.geojson`: principados divididos (cap. 1)
-- [ ] `world_1279.geojson` e `world_1300.geojson`: Horda Dourada (gancho e cap. 1)
-- [ ] `world_1400.geojson`: Moscou depois de Kulikovo (cap. 2)
-- [ ] `world_1492.geojson` e `world_1500.geojson`: Novgorod, Ugra, canatos (cap. 2)
-- [ ] `world_1530.geojson`: antes de Ivan, o Terrível (cap. 3)
-- [ ] `world_1600.geojson` e `world_1650.geojson`: Sibéria e Tempo de Dificuldades (cap. 4–5)
-- [ ] `world_1700.geojson` e `world_1715.geojson`: Suécia no Báltico, Pedro (cap. 6)
-- [ ] `world_1783.geojson` e `world_1800.geojson`: Crimeia, partilhas da Polônia (cap. 7)
-- [ ] `world_1815.geojson` e `world_1880.geojson`: Cáucaso, Ásia Central, Amur (cap. 8)
-- [ ] `world_1900.geojson` e `world_1914.geojson`: auge do império (cap. 8–9)
-- [ ] `world_1920.geojson`: 1917 e as independências (cap. 10)
+- [x] `world_1000.geojson`: Rus de Kiev no auge (cap. 1)
+- [x] `world_1200.geojson`: principados divididos (cap. 1)
+- [x] `world_1279.geojson` e `world_1300.geojson`: Horda Dourada (gancho e cap. 1)
+- [x] `world_1400.geojson`: Moscou depois de Kulikovo (cap. 2)
+- [x] `world_1492.geojson` e `world_1500.geojson`: Novgorod, Ugra, canatos (cap. 2)
+- [x] `world_1530.geojson`: antes de Ivan, o Terrível (cap. 3)
+- [x] `world_1600.geojson` e `world_1650.geojson`: Sibéria e Tempo de Dificuldades (cap. 4–5)
+- [x] `world_1700.geojson` e `world_1715.geojson`: Suécia no Báltico, Pedro (cap. 6)
+- [x] `world_1783.geojson` e `world_1800.geojson`: Crimeia, partilhas da Polônia (cap. 7)
+- [x] `world_1815.geojson` e `world_1880.geojson`: Cáucaso, Ásia Central, Amur (cap. 8)
+- [x] `world_1900.geojson` e `world_1914.geojson`: auge do império (cap. 8–9)
+- [x] `world_1920.geojson`: 1917 e as independências (cap. 10)
 
 Se não conseguir, eu desenho tudo à mão, como fiz com a Horda Dourada. Funciona, mas fica menos preciso e leva mais tempo.
 
@@ -59,25 +61,25 @@ Daqui eu não consigo baixar do Wikimedia Commons (a rede bloqueia), então prec
 
 | ✓ | Arquivo | Obra | Cena |
 |---|---|---|---|
-| [ ] | `00-mapa-alasca-antigo.jpg` | Qualquer mapa antigo do Alasca russo (séc. XVIII–XIX) | Gancho |
-| [ ] | `01-batismo-kiev.jpg` | *Batismo dos kievanos*, Klavdy Lebedev (ou V. Vasnetsov) | 988 |
-| [ ] | `02-kremlin-kalita-vasnetsov.jpg` | *Kremlin de Moscou no tempo de Ivan Kalitá*, Apollinary Vasnetsov | 1325 |
-| [ ] | `02-kulikovo-yvon-1850.jpg` | *Batalha de Kulikovo*, Adolphe Yvon | 1380 |
-| [ ] | `02-ivan-iii-retrato.jpg` | Retrato/gravura de Ivan III | 1462–1505 |
-| [ ] | `02-ivan-iii-sofia.jpg` | Casamento de Ivan III e Sofia **ou** a águia bicéfala | Terceira Roma |
-| [ ] | `03-ivan-terrivel-vasnetsov-1897.jpg` | *Czar Ivan, o Terrível*, Viktor Vasnetsov | 1547 |
-| [ ] | `03-stroganov.jpg` | Retrato de um Stroganov ou ícone/gravura do comércio de peles | Stroganov |
-| [ ] | `03-yermak-surikov-1895.jpg` | *A conquista da Sibéria por Yermak*, Vasily Surikov | 1582 (**prioridade**) |
-| [ ] | `04-expulsao-poloneses-lissner-1908.jpg` | *Expulsão dos poloneses do Kremlin*, Ernest Lissner | 1612 |
-| [ ] | `04-mikhail-romanov.jpg` | Retrato de Mikhail Romanov | 1613 |
-| [ ] | `06-pedro-serov-1907.jpg` | *Pedro I*, Valentin Serov | Pedro (**prioridade**) |
-| [ ] | `06-poltava.jpg` | *Batalha de Poltava*, Louis Caravaque ou Ivan Nikitin | 1709 |
-| [ ] | `07-catarina-ii.jpg` | Retrato de Catarina II, Rokotov ou Eriksen | Catarina (**prioridade**) |
-| [ ] | `08-gunib-roubaud.jpg` | *Tomada de Gunib*, Franz Roubaud | Cáucaso |
-| [ ] | `08-portas-tamerlao-vereshchagin-1872.jpg` | *As portas de Tamerlão*, Vasily Vereshchagin | Ásia Central |
-| [ ] | `08-tratado-alasca-leutze-1867.jpg` | *Assinatura do tratado do Alasca*, Emanuel Leutze | 1867 |
-| [ ] | `10-revolucao-1917.jpg` | Foto de domínio público de Petrogrado em 1917 | 1917 |
-| [ ] | `10-nicolau-ii.jpg` | Foto de Nicolau II | 1917 |
+| [x] | `00-mapa-alasca-antigo.jpg` | Qualquer mapa antigo do Alasca russo (séc. XVIII–XIX) | Gancho |
+| [x] | `01-batismo-kiev.jpg` | *Batismo dos kievanos*, Klavdy Lebedev (ou V. Vasnetsov) | 988 |
+| [x] | `02-kremlin-kalita-vasnetsov.jpg` | *Kremlin de Moscou no tempo de Ivan Kalitá*, Apollinary Vasnetsov | 1325 |
+| [x] | `02-kulikovo-yvon-1850.jpg` | *Batalha de Kulikovo*, Adolphe Yvon | 1380 |
+| [x] | `02-ivan-iii-retrato.jpg` | Retrato/gravura de Ivan III | 1462–1505 |
+| [x] | `02-ivan-iii-sofia.jpg` | Casamento de Ivan III e Sofia **ou** a águia bicéfala | Terceira Roma |
+| [x] | `03-ivan-terrivel-vasnetsov-1897.jpg` | *Czar Ivan, o Terrível*, Viktor Vasnetsov | 1547 |
+| [x] | `03-stroganov.jpg` | Retrato de um Stroganov ou ícone/gravura do comércio de peles | Stroganov |
+| [x] | `03-yermak-surikov-1895.jpg` | *A conquista da Sibéria por Yermak*, Vasily Surikov | 1582 (**prioridade**) |
+| [x] | `04-expulsao-poloneses-lissner-1908.jpg` | *Expulsão dos poloneses do Kremlin*, Ernest Lissner | 1612 |
+| [x] | `04-mikhail-romanov.jpg` | Retrato de Mikhail Romanov | 1613 |
+| [x] | `06-pedro-serov-1907.jpg` | *Pedro I*, Valentin Serov | Pedro (**prioridade**) |
+| [x] | `06-poltava.jpg` | *Batalha de Poltava*, Louis Caravaque ou Ivan Nikitin | 1709 |
+| [x] | `07-catarina-ii.jpg` | Retrato de Catarina II, Rokotov ou Eriksen | Catarina (**prioridade**) |
+| [x] | `08-gunib-roubaud.jpg` | *Tomada de Gunib*, Franz Roubaud | Cáucaso |
+| [x] | `08-portas-tamerlao-vereshchagin-1872.jpg` | *As portas de Tamerlão*, Vasily Vereshchagin | Ásia Central |
+| [x] | `08-tratado-alasca-leutze-1867.jpg` | *Assinatura do tratado do Alasca*, Emanuel Leutze | 1867 |
+| [x] | `10-revolucao-1917.jpg` | Foto de domínio público de Petrogrado em 1917 | 1917 |
+| [x] | `10-nicolau-ii.jpg` | Foto de Nicolau II | 1917 |
 
 As três marcadas como **prioridade** entram também no gancho. Quando chegarem, substituem os monogramas "Y", "P·I" e "C·II" das molduras.
 
@@ -94,18 +96,18 @@ Dica: gere todas na mesma sessão e com o mesmo *seed/style reference*, para par
 | ✓ | Arquivo | [LUGAR], [ÉPOCA] |
 |---|---|---|
 | [ ] | `00-02-kremlin-madeira-1300.png` | small wooden kremlin fortress on a hill by a river, Moscow, year 1300 (**usado no gancho e no cap. 2**) |
-| [ ] | `01-kiev-seculo-x.png` | Kiev on a hill above the Dnieper river, 10th century, wooden walls and church |
-| [ ] | `02-novgorod-santa-sofia.png` | medieval Novgorod with Saint Sophia cathedral, 15th century |
-| [ ] | `03-kazan-1552.png` | walled city of Kazan with towers, 1552 |
-| [ ] | `03-isker.png` | Isker, capital of the Siberian Khanate, wooden fort on a riverbank, 1582 |
-| [ ] | `05-ostrog-siberiano.png` | Russian wooden palisade fort (ostrog) on a Siberian river, 17th century |
-| [ ] | `05-iakutsk-1632.png` | Yakutsk wooden fortress, 1632, snow |
-| [ ] | `06-sao-petersburgo-1-pantano.png` | marshy river delta of the Neva, 1702, empty |
-| [ ] | `06-sao-petersburgo-2-fortaleza.png` | Peter and Paul Fortress under construction, 1703 |
-| [ ] | `06-sao-petersburgo-3-cidade.png` | early Saint Petersburg with canals and buildings, 1725 |
-| [ ] | `07-sebastopol-1783.png` | Sevastopol harbor with sailing warships, 1783 |
-| [ ] | `08-vladivostok-1860.png` | small Vladivostok military post on a Pacific bay, 1860 |
-| [ ] | `07-sitka-novo-arkhangelsk.png` | Novo-Arkhangelsk (Sitka), Russian America, wooden fort by the sea, 1800 |
+| [x] | `01-kiev-seculo-x.png` | Kiev on a hill above the Dnieper river, 10th century, wooden walls and church |
+| [x] | `02-novgorod-santa-sofia.png` | medieval Novgorod with Saint Sophia cathedral, 15th century |
+| [x] | `03-kazan-1552.png` | walled city of Kazan with towers, 1552 |
+| [x] | `03-isker.png` | Isker, capital of the Siberian Khanate, wooden fort on a riverbank, 1582 |
+| [x] | `05-ostrog-siberiano.png` | Russian wooden palisade fort (ostrog) on a Siberian river, 17th century |
+| [x] | `05-iakutsk-1632.png` | Yakutsk wooden fortress, 1632, snow |
+| [x] | `06-sao-petersburgo-1-pantano.png` | marshy river delta of the Neva, 1702, empty |
+| [x] | `06-sao-petersburgo-2-fortaleza.png` | Peter and Paul Fortress under construction, 1703 |
+| [x] | `06-sao-petersburgo-3-cidade.png` | early Saint Petersburg with canals and buildings, 1725 |
+| [x] | `07-sebastopol-1783.png` | Sevastopol harbor with sailing warships, 1783 |
+| [x] | `08-vladivostok-1860.png` | small Vladivostok military post on a Pacific bay, 1860 |
+| [x] | `07-sitka-novo-arkhangelsk.png` | Novo-Arkhangelsk (Sitka), Russian America, wooden fort by the sea, 1800 |
 
 ---
 
@@ -115,14 +117,14 @@ Imagem **1920×1080 ou maior** (ou vídeo MP4 1080p de 5–8 s). Estilo: cinemat
 
 | ✓ | Arquivo | Cena |
 |---|---|---|
-| [ ] | `01-cavaleiros-mongois-estepe.jpg` | Cavaleiros mongóis na estepe de inverno, fumaça no horizonte |
-| [ ] | `02-rio-ugra-1480.jpg` | Margem de rio congelando no outono, tropas imóveis dos dois lados |
-| [ ] | `03-cerco-kazan.jpg` | Muralhas de Kazan sob cerco, explosão de mina, fumaça de pólvora |
-| [ ] | `03-cossacos-arrastando-barcos.jpg` | Cossacos puxando barcos de madeira por terra entre pinheiros, outono |
-| [ ] | `05-zibelina-taiga.jpg` | Zibelina na neve; taiga infinita sob céu cinza |
-| [ ] | `05-povo-siberiano.jpg` | Assentamento siberiano com tendas de couro, família com roupas de pele (com respeito, sem estereótipo) |
-| [ ] | `06-estaleiro-holandes.jpg` | Estaleiro holandês do séc. XVII com um homem muito alto trabalhando, de costas ou de longe |
-| [ ] | `06-pantano-neva.jpg` | Milhares de trabalhadores drenando um pântano sob chuva |
+| [x] | `01-cavaleiros-mongois-estepe.jpg` | Cavaleiros mongóis na estepe de inverno, fumaça no horizonte |
+| [x] | `02-rio-ugra-1480.jpg` | Margem de rio congelando no outono, tropas imóveis dos dois lados |
+| [x] | `03-cerco-kazan.jpg` | Muralhas de Kazan sob cerco, explosão de mina, fumaça de pólvora |
+| [x] | `03-cossacos-arrastando-barcos.jpg` | Cossacos puxando barcos de madeira por terra entre pinheiros, outono |
+| [x] | `05-zibelina-taiga.jpg` | Zibelina na neve; taiga infinita sob céu cinza |
+| [x] | `05-povo-siberiano.jpg` | Assentamento siberiano com tendas de couro, família com roupas de pele (com respeito, sem estereótipo) |
+| [x] | `06-estaleiro-holandes.jpg` | Estaleiro holandês do séc. XVII com um homem muito alto trabalhando, de costas ou de longe |
+| [x] | `06-pantano-neva.jpg` | Milhares de trabalhadores drenando um pântano sob chuva |
 
 Se alguma faltar, a cena fica só com mapa e pintura. O vídeo funciona sem elas.
 
@@ -133,23 +135,23 @@ Se alguma faltar, a cena fica só com mapa e pintura. O vídeo funciona sem elas
 Use a **Biblioteca de Áudio do YouTube** (YouTube Studio → Biblioteca de áudio), que não gera reivindicação de Content ID, ou uma biblioteca paga. **Guarde a licença** junto de cada arquivo (print ou TXT).
 
 Músicas (instrumentais, sem voz):
-- [ ] `trilha-principal.mp3`: orquestral épico e contido, para o fio condutor do vídeo
-- [ ] `trilha-tensao.mp3`: tambores graves, para mongóis, cercos e guerras
-- [ ] `trilha-siberia.mp3`: ambiente frio e misterioso, para taiga e povos siberianos
-- [ ] `trilha-imperial.mp3`: mais grandiosa, para Pedro e Catarina
-- [ ] `trilha-final.mp3`: reflexiva, para os capítulos 9 e 10
+- [x] `trilha-principal.mp3`: orquestral épico e contido, para o fio condutor do vídeo
+- [x] `trilha-tensao.mp3`: tambores graves, para mongóis, cercos e guerras
+- [x] `trilha-siberia.mp3`: ambiente frio e misterioso, para taiga e povos siberianos
+- [x] `trilha-imperial.mp3`: mais grandiosa, para Pedro e Catarina
+- [x] `trilha-final.mp3`: reflexiva, para os capítulos 9 e 10
 
 Efeitos sonoros:
-- [ ] `sfx-whoosh.wav`: nuvens e transições
-- [ ] `sfx-pop.wav`: medalhões aparecendo
-- [ ] `sfx-tick.wav`: régua de anos
-- [ ] `sfx-tambores-cavalos.wav`: chegada dos mongóis
-- [ ] `sfx-canhao-polvora.wav`: Kazan, Poltava
-- [ ] `sfx-vento-neve.wav`: Sibéria e Ugra
-- [ ] `sfx-sino-igreja.wav`: 988 e Terceira Roma
-- [ ] `sfx-carimbo.wav`: anexação da Crimeia
-- [ ] `sfx-mar-ondas.wav`: Pacífico, Alasca, Sebastopol
-- [ ] `sfx-papel-rasgando.wav`: 1917
+- [x] `sfx-whoosh.wav`: nuvens e transições
+- [x] `sfx-pop.wav`: medalhões aparecendo
+- [x] `sfx-tick.wav`: régua de anos
+- [x] `sfx-tambores-cavalos.wav`: chegada dos mongóis
+- [x] `sfx-canhao-polvora.wav`: Kazan, Poltava
+- [x] `sfx-vento-neve.wav`: Sibéria e Ugra
+- [x] `sfx-sino-igreja.wav`: 988 e Terceira Roma
+- [x] `sfx-carimbo.wav`: anexação da Crimeia
+- [x] `sfx-mar-ondas.wav`: Pacífico, Alasca, Sebastopol
+- [x] `sfx-papel-rasgando.wav`: 1917
 
 ---
 

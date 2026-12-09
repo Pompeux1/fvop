@@ -328,7 +328,7 @@ NARRAÇÃO:
 *Antes dele, em 1654, os cossacos da Ucrânia, em guerra contra a Polônia, aceitaram a proteção do czar. Pouco depois, a própria Kiev — aquela cidade onde tudo começou — passou para o controle russo, o que foi confirmado num tratado com a Polônia em 1686. Esse episódio é interpretado de formas muito diferentes por russos e ucranianos até hoje.*
 
 **[PINTURA]** "Pedro I" — Valentin Serov (1907): Pedro caminhando contra o vento.
-**[TEXTO]** `PEDRO I · 2,03 M DE ALTURA` *(dado tradicional — conferir antes de gravar)*
+**[TEXTO]** `PEDRO I · MAIS DE 2 M DE ALTURA`
 
 *Pedro chegou ao poder ainda menino e governou sozinho a partir de 1696. Era um gigante — passava dos dois metros de altura — e tinha uma obsessão: transformar a Rússia numa potência moderna, à maneira europeia.*
 
