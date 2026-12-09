@@ -373,7 +373,8 @@ REG = _reg
 CAM9 = make_camera([ck(-3, 100, 54, 150), ck(8.0, 92, 54, 164), ck(28.0, 90, 54, 160), ck(30.0, 110, 58, 120), ck(42.5, 110, 58, 120),
                     ck(45.0, 92, 54, 164), ck(57.0, 92, 54, 164), ck(61.5, 78, 53, 168), ck(80, 78, 53, 162)])
 SFX9 = [(-2.6, 'sfx-whoosh.wav', -10), (8.0, 'sfx-pop.wav', -12), (28.4, 'sfx-pop.wav', -12), (36.7, 'sfx-pop.wav', -12), (42.6, 'sfx-pop.wav', -12),
-        (57.0, 'sfx-whoosh.wav', -14)] + [(r[4], 'sfx-tick.wav', -16) for r in REG]
+        (57.0, 'sfx-whoosh.wav', -14), (63.1, 'sfx-tick.wav', -16), (64.3, 'sfx-tick.wav', -16), (65.5, 'sfx-tick.wav', -16),
+        (66.5, 'sfx-tick.wav', -16), (67.4, 'sfx-tick.wav', -16), (68.1, 'sfx-tick.wav', -16)]
 FACTORS = [('1', 'GEOGRAFIA ABERTA', 8.0), ('2', 'OS RIOS', 28.4), ('3', 'AS PELES', 36.7), ('4', 'UM ESTADO CENTRALIZADO', 42.6)]
 
 def factor_list(ctx, t, a):
