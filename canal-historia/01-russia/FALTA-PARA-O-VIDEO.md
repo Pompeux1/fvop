@@ -1,6 +1,6 @@
 # O que falta para fechar o vídeo 01: "Como a Rússia ficou tão GRANDE?"
 
-> **Status (09/12/2026):** narração pronta dos caps. 1, 2, 4 e 9 (créditos do mês esgotados). Caps. 1, 2, 4 e 9 já montados no motor (mapa, pinturas, miniaturas, reconstruções, trilhas e efeitos). Faltam: narração dos caps. 3, 5, 6, 7, 8 e 10 (após a renovação dos créditos em 06/01 ou um upgrade), miniatura do Kremlin de 1300, nome/licença das trilhas da Biblioteca do YouTube e o tema do próximo vídeo (cap. 10).
+> **Status (09/12/2026):** narração pronta dos caps. 1, 2, 4 e 9 (créditos do mês esgotados). Caps. 1, 2, 4 e 9 já montados no motor (mapa, pinturas, miniaturas, reconstruções, trilhas e efeitos). Faltam: narração dos caps. 3, 5, 6, 7, 8 e 10 (após a renovação dos créditos em 06/01 ou um upgrade), nome/licença das trilhas da Biblioteca do YouTube e o tema do próximo vídeo (cap. 10).
 
 Vídeo completo: cerca de 23 min. Prontos: gancho (0:00–1:25) e os caps. 1, 2, 4 e 9.
 
@@ -96,7 +96,7 @@ Dica: gere todas na mesma sessão e com o mesmo *seed/style reference*, para par
 
 | ✓ | Arquivo | [LUGAR], [ÉPOCA] |
 |---|---|---|
-| [ ] | `00-02-kremlin-madeira-1300.png` | small wooden kremlin fortress on a hill by a river, Moscow, year 1300 (**usado no gancho e no cap. 2**) |
+| [x] | `02-kremlin-madeira-1300.png` | small wooden kremlin fortress on a hill by a river, Moscow, year 1300 (**usado no gancho e no cap. 2**) |
 | [x] | `01-kiev-seculo-x.png` | Kiev on a hill above the Dnieper river, 10th century, wooden walls and church |
 | [x] | `02-novgorod-santa-sofia.png` | medieval Novgorod with Saint Sophia cathedral, 15th century |
 | [x] | `03-kazan-1552.png` | walled city of Kazan with towers, 1552 |

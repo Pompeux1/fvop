@@ -237,6 +237,7 @@ def cap2(n):
         us, ui = ui_layer()
         X, Y = M.scr(*MOSCOW)
         frame_card(ui, 80, 300, 260, 360, 'I·K', 'IVAN I · KALITÁ', 'c. 1288 – 1340', win(t, 9.4, 16.2, .45, .45), (1 - ease((t - 9.4) / .5)) * -60)
+        miniature(ui, 'miniaturas/02-kremlin-madeira-1300.png', X + 110, Y + 20, t, 9.8, 16.0, 420, 'KREMLIN DE MADEIRA · c. 1300')
         callout(ui, 'MOSCOU · A COBRADORA OFICIAL DA HORDA', OW / 2, 110, 38, win(t, 21.7, 25.4, .4, .5), 'c')
         Xs, Ys = M.scr(*SARAI); badge2(ui, 'coin', Xs, Ys - 60, t, 25.4, 29.6, 34)
         badge2(ui, 'coin', X - 70, Y - 50, t, 27.7, 35.6, 34)
