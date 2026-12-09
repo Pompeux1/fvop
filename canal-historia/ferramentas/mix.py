@@ -11,6 +11,10 @@ SPEC = {
            music=[('trilha-principal.mp3', 0, 0.0, 86.5, -10.5), ('trilha-tensao.mp3', 0, 86.0, 113.0, -20.0), ('trilha-principal.mp3', 90, 111.0, 143.4, -10.5)]),
  '2': dict(pre=2.6, dur=190.6, narr='cap02_a.mp3',
            music=[('trilha-principal.mp3', 150, 0.0, 99.0, -10.5), ('trilha-imperial.mp3', 0, 97.0, 193.2, -17.0)]),
+ '4': dict(pre=2.6, dur=54.2, narr='cap04_a.mp3',
+           music=[('trilha-tensao.mp3', 20, 0.0, 47.5, -21.0), ('trilha-siberia.mp3', 0, 46.0, 56.8, -18.5)]),
+ '9': dict(pre=2.6, dur=78.4, narr='cap09_a.mp3',
+           music=[('trilha-final.mp3', 0, 0.0, 81.0, -8.5)]),
 }[ch]
 src = open(os.path.join(os.path.dirname(__file__), 'caps.py')).read()
 ns = {}

@@ -1,8 +1,8 @@
 # O que falta para fechar o vídeo 01: "Como a Rússia ficou tão GRANDE?"
 
-> **Status (09/12/2026):** recebidos 19 pinturas, 12 de 13 miniaturas (falta o Kremlin de madeira de 1300), 8 reconstruções, 5 trilhas, 10 efeitos e as fronteiras de 1000 a 1920. Miniaturas já recortadas (fundo transparente). Pendências: narração, Kremlin 1300 e licenças das trilhas.
+> **Status (09/12/2026):** narração pronta dos caps. 1, 2, 4 e 9 (créditos do mês esgotados). Caps. 1, 2, 4 e 9 já montados no motor (mapa, pinturas, miniaturas, reconstruções, trilhas e efeitos). Faltam: narração dos caps. 3, 5, 6, 7, 8 e 10 (após a renovação dos créditos em 06/01 ou um upgrade), miniatura do Kremlin de 1300, nome/licença das trilhas da Biblioteca do YouTube e o tema do próximo vídeo (cap. 10).
 
-Vídeo completo: cerca de 23 min. Hoje só o gancho (0:00–1:25) está pronto, como prévia.
+Vídeo completo: cerca de 23 min. Prontos: gancho (0:00–1:25) e os caps. 1, 2, 4 e 9.
 
 Legenda:
 - 🟥 **Essencial**: sem isso o vídeo não sai.
@@ -26,7 +26,8 @@ Marque `[x]` no que já conseguiu. Os nomes de arquivo já estão no padrão: o 
 
 ## 2. 🟥 Narração completa (ElevenLabs)
 
-- [ ] **Seu ok para gerar.** São cerca de 3.100 palavras, aproximadamente **19 mil créditos** por versão. Faço uma versão só, mesma voz da prévia (Nassif).
+- [x] **Seu ok para gerar.** Feito até onde os créditos deram: caps. 1, 2, 4 e 9 (dois takes cada, pasta `narracao/`).
+- [ ] Caps. 3, 5, 6, 7, 8 e 10: cerca de 9.800 caracteres, aproximadamente **20 mil créditos** com dois takes (ou 10 mil com um take). Gero assim que os créditos renovarem (06/01) ou se você fizer upgrade do plano.
 - [x] Altura de Pedro I: resolvido. Na tela vai `MAIS DE 2 M`, igual ao que a narração já diz.
 - [ ] Alternativa: gravar com a sua própria voz. É o mais seguro para as regras de conteúdo do YouTube. Nesse caso, mande um WAV por capítulo (`voz-00.wav` … `voz-10.wav`).
 
