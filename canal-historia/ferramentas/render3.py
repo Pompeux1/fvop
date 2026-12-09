@@ -244,7 +244,7 @@ def compass_rose(ctx, cx, cy, R):
     for lt, an in (('L', 90), ('S', 180), ('O', 270)):
         a_ = math.radians(an - 90); text_at(ctx, lt, cx + math.cos(a_) * R * 1.13, cy + math.sin(a_) * R * 1.13 + 11, 30, 1, SERIF, INK)
 
-def make_panel_bg():
+def make_panel_bg(info=True):
     img = make_oldmap()
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, OW, OH); c = cairo.Context(surf)
     RX, RY, RR = 235, 275, 128
@@ -271,11 +271,11 @@ def make_panel_bg():
     compass_rose(c, RX, RY, RR)
     # scale bar (true scale of the equal-area panel)
     sx, sy = 90, 985; u = 500 * EA_K
-    for i in range(4):
+    for i in (range(4) if info else ()):
         c.rectangle(sx + i * u, sy, u, 10); c.set_source_rgba(*(INK if i % 2 == 0 else (0.96, 0.90, 0.76)), 1); c.fill_preserve(); c.set_source_rgba(*INK, 1); c.set_line_width(1); c.stroke()
-    for i, lab in ((0, '0'), (2, '1.000'), (4, '2.000 KM')):
+    for i, lab in (((0, '0'), (2, '1.000'), (4, '2.000 KM')) if info else ()):
         text_at(c, lab, sx + i * u, sy - 8, 15, 1, SERIF, INK, 'c' if i < 4 else 'l')
-    text_at(c, 'PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA', OW - 80, 92, 17, 0.9, SERIF, INK, 'r', spacing=0.04)
+    if info: text_at(c, 'PROJEÇÃO DE ÁREA IGUAL · MESMA ESCALA', OW - 80, 92, 17, 0.9, SERIF, INK, 'r', spacing=0.04)
     col, al = arr(surf, OW, OH)
     img = img * (1 - al[..., None]) + col
     tex = img.mean(axis=2) / 0.80

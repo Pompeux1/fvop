@@ -168,7 +168,7 @@ NARRAÇÃO:
 
 **[MAPA]** O território de Moscou passa para a cor **azul-royal** pela primeira vez e cresce em pequenas "mordidas" sobre os vizinhos (anima 1325 → 1380).
 
-*A partir daqui, a cor azul-royal no mapa é Moscou. E repara como ela vai crescendo, pedaço por pedaço.*
+*A partir daqui, a cor azul no mapa é Moscou. E repara como ela vai crescendo, pedaço por pedaço.*
 
 **[PINTURA]** "Batalha de Kulikovo" — Adolphe Yvon (1850).
 **[MAPA]** Régua de anos `1380`. Marcador de batalha (dois sabres cruzados) ao sul de Moscou: `KULIKOVO`.
@@ -553,6 +553,13 @@ Estilo: cinematográfico, luz natural, cores dessaturadas, sem rostos de persona
 > – Geoffrey Hosking, *Russia: People and Empire, 1552–1917*
 >
 > Fronteiras históricas aproximadas. Pinturas em domínio público (créditos na tela). Algumas cenas são reconstruções feitas com IA e estão identificadas no vídeo.
+>
+> Créditos:
+> – Fronteiras históricas: André Ourednik, *historical-basemaps* (GitHub, licença GPL-3.0), com ajustes manuais.
+> – Mapa-base: Natural Earth (domínio público).
+> – Música: "Intense Suspense" — Audionautix (audionautix.com), licença Creative Commons Attribution 4.0 (CC BY 4.0). *(Conferir título exato e o ano no site antes de publicar.)*
+> – Demais trilhas e efeitos: Biblioteca de Áudio do YouTube. *(Se alguma faixa pedir atribuição, incluir aqui o texto exato que a Biblioteca mostra.)*
+> – Narração gerada com voz sintética (ElevenLabs).
 
 **Checklist de diretrizes do YouTube:**
 - [ ] Marcar "Conteúdo alterado ou sintético = SIM" no YouTube Studio se houver cenas realistas geradas por IA (as reconstruções). Mapas e miniaturas estilizadas não precisam.
