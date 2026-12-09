@@ -449,7 +449,7 @@ NARRAÇÃO:
 
 ---
 
-### 10. FECHAMENTO E GANCHO PARA O PRÓXIMO VÍDEO (22:45 – 23:45)
+### 10. FECHAMENTO (22:45 – 23:45)
 
 **[MAPA]** Régua de anos `1917`. O mapa treme; o azul-royal se rasga em várias cores (Finlândia, Polônia, Bálticos se separam). Depois, do caos, surge uma cor vermelha nova.
 **[PINTURA/FOTO]** Foto de domínio público da Revolução de 1917 (cartão).
@@ -457,13 +457,13 @@ NARRAÇÃO:
 NARRAÇÃO:
 *Em 1917, no meio da Primeira Guerra Mundial, o Império Russo desmoronou. O último czar, Nicolau II, foi derrubado. Finlândia, Polônia e os países bálticos se tornaram independentes. Mas, poucos anos depois, quase todo o resto foi reunido de novo, sob uma bandeira nova, vermelha: a União Soviética.*
 
-**[MAPA]** Fade para a Rússia atual em azul-royal, com o Brasil (tamanho real) ao lado — o mesmo enquadramento do início.
+**[MAPA]** Fade para a Rússia atual em azul-royal; Moscou c. 1300 pisca em dourado.
 
 *E é por isso que, quando você olha o mapa hoje, vê esse país gigantesco, do Báltico ao Pacífico. Ele é o resultado de mais de quinhentos anos de expansão — começando por um principado pequeno que pagava impostos aos mongóis.*
 
-**[TEXTO]** Tela final: miniatura do próximo vídeo + botão de inscrição.
+**[TEXTO]** Tela final (cerca de 20 s, com espaço livre no meio para os elementos de tela final do YouTube): "OBRIGADO POR ASSISTIR", "QUAL IMPÉRIO VOCÊ QUER VER NO MAPA?", "INSCREVA-SE". Sem prometer tema do próximo vídeo.
 
-*Se você quer saber como a União Soviética se formou e por que ela se desfez em quinze países, esse vai ser um dos próximos vídeos. Se inscreve no canal, deixa nos comentários qual império você quer ver no mapa, e até a próxima.*
+*Se você curtiu essa história, se inscreve no canal e deixa nos comentários qual império você quer ver no mapa no próximo vídeo. Até a próxima.*
 
 ---
 

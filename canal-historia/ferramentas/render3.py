@@ -406,6 +406,29 @@ def frame_card(ctx, x, y, w, h, mono, name, yrs, a, slide=0):
         ctx.set_source_rgba(.92, .95, 1, a); ctx.rectangle(-9, -9, 18, 18); ctx.fill()
         ctx.set_source_rgba(.4, .45, .55, a); ctx.set_line_width(2); ctx.rectangle(-9, -9, 18, 18); ctx.stroke(); ctx.restore()
 
+_RC = {}
+def real_card(ctx, rel, fx, x, y, w, h, name, yrs, a, slide=0):
+    if a <= 0.01: return
+    x += slide; iw, ih = int(w - 20), int(h - 20)
+    key = (rel, iw, ih)
+    if key not in _RC:
+        im = Image.open('/home/user/fvop/canal-historia/01-russia/assets/' + rel).convert('RGB'); W_, H_ = im.size
+        sc = max(iw / W_, ih / H_); nw, nh = int(W_ * sc) + 1, int(H_ * sc) + 1
+        im = im.resize((nw, nh), Image.LANCZOS); x0 = int((nw - iw) * fx); y0 = int((nh - ih) * 0.3)
+        im = im.crop((x0, y0, x0 + iw, y0 + ih)).convert('RGBA')
+        b = np.asarray(im)[..., [2, 1, 0, 3]].copy(order='C')
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, iw, ih); np.ndarray((ih, iw, 4), np.uint8, surf.get_data())[:] = b; surf.mark_dirty()
+        _RC[key] = surf
+    ctx.set_source_rgba(0, 0, 0, .45 * a); rrect(ctx, x + 6, y + 8, w, h, 14); ctx.fill()
+    g = cairo.LinearGradient(x, y, x + w, y + h)
+    for st, c in ((0, (.80, .84, .90)), (.3, (.45, .50, .58)), (.55, (.92, .95, 1)), (.8, (.42, .47, .55)), (1, (.75, .80, .88))): g.add_color_stop_rgba(st, *c, a)
+    ctx.set_source(g); rrect(ctx, x, y, w, h, 14); ctx.fill()
+    ix, iy = int(x + 10), int(y + 10)
+    ctx.save(); rrect(ctx, ix, iy, iw, ih, 8); ctx.clip(); ctx.set_source_surface(_RC[key], ix, iy); ctx.paint_with_alpha(a); ctx.restore()
+    ctx.set_source_rgba(0, 0, 0, .62 * a); ctx.rectangle(ix, iy + ih - 74, iw, 74); ctx.fill()
+    text_at(ctx, name, x + w / 2, iy + ih - 40, 22 if len(name) < 16 else 19, a, SERIF, OFFW)
+    text_at(ctx, yrs, x + w / 2, iy + ih - 14, 17, a, SANS, ACCENT_HI)
+
 # --- year ruler (bottom) ---
 def ruler(ctx, year, a):
     if a <= 0.01: return
@@ -702,9 +725,10 @@ def render(t):
     X, Y = scr(68.4, 58.15); badge(ui, 'swords', X, Y - 50, t, 65.6, 68.2)
     X, Y = scr(30.3, 59.94); badge(ui, 'city', X, Y - 55, t, 68.6, 71.8); callout(ui, 'SÃO PETERSBURGO · 1703', X + 46, Y - 55, 28, win(t, 68.8, 71.8, .4, .5))
     X, Y = scr(34.2, 45.3); badge(ui, 'crown', X, Y - 120, t, 72.1, 76.4)
-    for (mono, nm, yrs, a0, a1) in (('Y', 'YERMAK', 'c. 1532 – 1585', 63.7, 68.2), ('P·I', 'PEDRO, O GRANDE', '1672 – 1725', 68.5, 71.6), ('C·II', 'CATARINA II', '1729 – 1796', 71.9, 76.5)):
+    for (img, fx, nm, yrs, a0, a1) in (('pinturas/03-yermak-surikov-1895.jpg', 0.30, 'YERMAK', 'c. 1532 – 1585', 63.7, 68.2), ('pinturas/06-pedro-serov-1907.jpg', 0.40, 'PEDRO, O GRANDE', '1672 – 1725', 68.5, 71.6),
+                                       ('pinturas/07-catarina-ii.jpg', 0.5, 'CATARINA II', '1729 – 1796', 71.9, 76.5)):
         ca = win(t, a0, a1, .45, .45)
-        frame_card(ui, 80, 300, 260, 360, mono, nm, yrs, ca, (1 - ease((t - a0) / .5)) * -60)
+        real_card(ui, img, fx, 80, 300, 260, 360, nm, yrs, ca, (1 - ease((t - a0) / .5)) * -60)
     # final title
     fa = win(t, 79.3, 81.3, .4, .5)
     if fa > 0:
@@ -714,7 +738,6 @@ def render(t):
         text_at(ui, 'COMO A RÚSSIA FICOU', 960, 500, 76, fa, SERIF, (1, 1, 1), spacing=.06, shadow=.8)
         text_at(ui, 'TÃO GRANDE?', 960, 600, 96, fa, SERIF, (1, 1, 1), spacing=.06, shadow=.8)
         ui.set_source_rgba(*ACCENT, fa); ui.rectangle(960 - 220 * fa, 630, 440 * fa, 6); ui.fill()
-    text_at(ui, 'PRÉVIA v3 · NARRAÇÃO E IMAGENS PROVISÓRIAS', 40, 40, 15, .6, SANS, OFFW, 'l', shadow=.6)
     ucol, ua = arr(us, OW, OH); out = out * (1 - ua[..., None]) + ucol
     out = out * VIG[..., None]
     # clouds: intro reveal and the jump back to 1300

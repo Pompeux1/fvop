@@ -1,8 +1,8 @@
 # O que falta para fechar o vídeo 01: "Como a Rússia ficou tão GRANDE?"
 
-> **Status (09/12/2026):** narração pronta dos caps. 1, 2, 4 e 9 (créditos do mês esgotados). Caps. 1, 2, 4 e 9 já montados no motor (mapa, pinturas, miniaturas, reconstruções, trilhas e efeitos). Faltam: narração dos caps. 3, 5, 6, 7, 8 e 10 (após a renovação dos créditos em 06/01 ou um upgrade), nome/licença das trilhas da Biblioteca do YouTube e o tema do próximo vídeo (cap. 10).
+> **Status (09/12/2026):** narração completa (todos os capítulos, conta nova de 40 mil créditos). Todos os capítulos montados no motor, gancho sem a marca "PRÉVIA" e vídeo completo exportado em `video-01-russia-completo.mp4` (não vai para o git por ser mp4). Faltam só: conferir nome/licença das trilhas da Biblioteca do YouTube na descrição e escolher a miniatura (thumbnail).
 
-Vídeo completo: cerca de 23 min. Prontos: gancho (0:00–1:25) e os caps. 1, 2, 4 e 9.
+Vídeo completo: cerca de 23 min.
 
 Legenda:
 - 🟥 **Essencial**: sem isso o vídeo não sai.
@@ -27,7 +27,7 @@ Marque `[x]` no que já conseguiu. Os nomes de arquivo já estão no padrão: o 
 ## 2. 🟥 Narração completa (ElevenLabs)
 
 - [x] **Seu ok para gerar.** Feito até onde os créditos deram: caps. 1, 2, 4 e 9 (dois takes cada, pasta `narracao/`).
-- [ ] Caps. 3, 5, 6, 7, 8 e 10: cerca de 9.800 caracteres, aproximadamente **20 mil créditos** com dois takes (ou 10 mil com um take). Gero assim que os créditos renovarem (06/01) ou se você fizer upgrade do plano.
+- [x] Caps. 3, 5, 6, 7, 8 e 10: gerados com a conta nova (dois takes cada; o vídeo usa o take `a`).
 - [x] Altura de Pedro I: resolvido. Na tela vai `MAIS DE 2 M`, igual ao que a narração já diz.
 - [ ] Alternativa: gravar com a sua própria voz. É o mais seguro para as regras de conteúdo do YouTube. Nesse caso, mande um WAV por capítulo (`voz-00.wav` … `voz-10.wav`).
 
@@ -158,8 +158,8 @@ Efeitos sonoros:
 
 ## 8. Decisões que só você pode tomar
 
-- [ ] Aprovar os ~19 mil créditos da narração, ou gravar com a própria voz.
-- [ ] Tema do próximo vídeo para a tela final. O roteiro sugere *"Como a União Soviética se formou e se desfez"*.
+- [x] Narração: gerada com a voz sintética (ElevenLabs). Declarar o uso de conteúdo sintético no envio ao YouTube.
+- [x] Tela final sem tema fixo: pede nos comentários qual império o público quer ver.
 - [ ] Miniatura (thumbnail) para o teste A/B: conceitos 1 ("CABE 2 BRASIS") e 2 ("1300 → HOJE"). Eu faço as duas com o motor do canal.
 
 ---

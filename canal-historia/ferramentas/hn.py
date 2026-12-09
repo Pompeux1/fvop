@@ -150,6 +150,8 @@ def full_image(out, t, spec):
     ca = win(t, t0 + 0.6, t1 - 0.2, 0.5, 0.5)
     if spec.get('title'): credit_bar(ui, spec['title'], spec['sub'], ca)
     if spec.get('ai'): ai_stamp(ui, ca)
+    for (s_, tx, ty, sz, a0, a1) in spec.get('extra', []):
+        callout(ui, s_, tx, ty, sz, win(t, a0, a1, .4, .5), 'c')
     if spec.get('text'):
         tx, ty = spec.get('text_pos', (OW / 2, 120))
         callout(ui, spec['text'], tx, ty, 44, win(t, t0 + 0.8, t1 - 0.3, .4, .4), 'c')
@@ -312,7 +314,7 @@ class Map:
     def city(self, nm, lon, lat, a, size=30, dead=0.0, side='r'):
         if a <= 0.01: return
         size = size * 1.35
-        X, Y = self.fl(lon, lat); c = self.lc
+        X, Y = self.fl(lon, lat); c = self.lc; c.new_path()
         col = (lerp(1, .55, dead), lerp(1, .12, dead), lerp(1, .1, dead))
         c.set_source_rgba(0, 0, 0, .5 * a); c.arc(X + 2, Y + 2, 10, 0, 2 * math.pi); c.fill()
         c.set_source_rgba(*col, a); c.arc(X, Y, 9, 0, 2 * math.pi); c.fill()
@@ -323,7 +325,7 @@ class Map:
     def ripple(self, lon, lat, t, t0, t1, col=(1, .8, .55), rmax=330):
         rp = win(t, t0, t1, 0.3, 0.6)
         if rp <= 0: return
-        X, Y = self.fl(lon, lat)
+        X, Y = self.fl(lon, lat); self.lc.new_path()
         for k in range(3):
             u = ((t - t0) * 0.55 + k / 3) % 1
             self.lc.set_source_rgba(*col, rp * 0.55 * (1 - u)); self.lc.set_line_width(22 * (1 - u) + 4); self.lc.arc(X, Y, 30 + rmax * u, 0, 2 * math.pi); self.lc.stroke()
