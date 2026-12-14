@@ -527,21 +527,22 @@ Estilo: cinematográfico, luz natural, cores dessaturadas, sem rostos de persona
 2. Lado a lado: pontinho de Moscou em 1300 (pequeno, com seta) × Rússia gigante hoje. Texto: **"1300 → HOJE"**.
 3. Retrato de Pedro, o Grande (hexágono) sobre o mapa, olhando para o leste. Texto: **"COMO?"**
 → Fazer o teste A/B nativo do YouTube com os conceitos 1 e 2.
+→ **Prontas** em `miniaturas/` (1280×720, PNG e JPG): `miniatura-a-2-brasis` (conceito 1, comparação lado a lado na mesma escala de área, porque um Brasil inteiro não cabe dentro do contorno da Rússia, só a área bate), `miniatura-b-1300-hoje` (conceito 2) e `miniatura-c-pedro-como` (conceito 3, com a pintura de Serov, 1907, domínio público). Subir as 3 no "Testar e comparar" do YouTube Studio.
 
 **Descrição (rascunho):**
 > Como um pequeno principado que pagava impostos aos mongóis se tornou o maior país do planeta? Neste vídeo, contamos no mapa 600 anos de história da Rússia: da Rus de Kiev à Horda Dourada, de Ivan, o Terrível, a Pedro, o Grande, da corrida pela Sibéria até a venda do Alasca.
 >
 > 00:00 O tamanho da Rússia
-> 01:15 Rus de Kiev e os mongóis
-> 03:30 Moscou, a "Terceira Roma"
-> 06:30 Ivan, o Terrível e Yermak
-> 09:30 O Tempo de Dificuldades
-> 10:30 A corrida pela Sibéria
-> 13:45 Pedro, o Grande
-> 16:30 Catarina, a Grande
-> 18:45 O século XIX e a venda do Alasca
-> 21:15 Por que deu certo?
-> 22:45 1917 e o que veio depois
+> 01:25 Rus de Kiev e a chegada dos mongóis
+> 03:48 Moscou: de cobradora à "Terceira Roma"
+> 07:01 Ivan, o Terrível, e a porta da Sibéria
+> 09:54 O Tempo de Dificuldades
+> 10:51 O "ouro macio" e a corrida ao Pacífico
+> 13:43 Pedro, o Grande
+> 16:03 Catarina, a Grande
+> 17:40 O século XIX e a venda do Alasca
+> 19:51 Por que deu certo?
+> 21:12 Do Império à Rússia de hoje
 >
 > Fontes principais:
 > – Janet Martin, *Medieval Russia, 980–1584* (Cambridge University Press)
@@ -557,7 +558,7 @@ Estilo: cinematográfico, luz natural, cores dessaturadas, sem rostos de persona
 > Créditos:
 > – Fronteiras históricas: André Ourednik, *historical-basemaps* (GitHub, licença GPL-3.0), com ajustes manuais.
 > – Mapa-base: Natural Earth (domínio público).
-> – Música: "Intense Suspense" — Audionautix (audionautix.com), licença Creative Commons Attribution 4.0 (CC BY 4.0). *(Conferir título exato e o ano no site antes de publicar.)*
+> – Música: "Intense Suspense" de Audionautix, licenciada sob Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Artista: http://audionautix.com/
 > – Demais trilhas e efeitos: Biblioteca de Áudio do YouTube. *(Se alguma faixa pedir atribuição, incluir aqui o texto exato que a Biblioteca mostra.)*
 > – Narração gerada com voz sintética (ElevenLabs).
 

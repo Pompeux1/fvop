@@ -1,6 +1,6 @@
 # O que falta para fechar o vídeo 01: "Como a Rússia ficou tão GRANDE?"
 
-> **Status (09/12/2026):** narração completa (todos os capítulos, conta nova de 40 mil créditos). Todos os capítulos montados no motor, gancho sem a marca "PRÉVIA" e vídeo completo exportado em `video-01-russia-completo.mp4` (não vai para o git por ser mp4). Faltam só: conferir nome/licença das trilhas da Biblioteca do YouTube na descrição e escolher a miniatura (thumbnail).
+> **Status (09/12/2026):** narração completa (todos os capítulos, conta nova de 40 mil créditos). Todos os capítulos montados no motor, gancho sem a marca "PRÉVIA" e vídeo completo exportado em `video-01-russia-completo.mp4` (não vai para o git por ser mp4). Miniaturas prontas em `miniaturas/` (3 versões para o teste A/B) e crédito da Audionautix ("Intense Suspense") confirmado na descrição. Falta só: conferir se alguma trilha da Biblioteca do YouTube pede atribuição.
 
 Vídeo completo: cerca de 23 min.
 
@@ -160,7 +160,7 @@ Efeitos sonoros:
 
 - [x] Narração: gerada com a voz sintética (ElevenLabs). Declarar o uso de conteúdo sintético no envio ao YouTube.
 - [x] Tela final sem tema fixo: pede nos comentários qual império o público quer ver.
-- [ ] Miniatura (thumbnail) para o teste A/B: conceitos 1 ("CABE 2 BRASIS") e 2 ("1300 → HOJE"). Eu faço as duas com o motor do canal.
+- [x] Miniatura (thumbnail) para o teste A/B: conceitos 1 ("CABE 2 BRASIS") e 2 ("1300 → HOJE"). Eu faço as duas com o motor do canal.
 
 ---
 
