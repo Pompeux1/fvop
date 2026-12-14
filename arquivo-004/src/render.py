@@ -11,7 +11,7 @@ import tl
 
 ROOT = tl.ROOT
 W, H, FPS = look.W, look.H, look.FPS
-MOD = {"pov": "pov", "cls": "cls"}
+MOD = {"pov": "pov", "cls": "cls", "full": "full"}
 _S = {}
 
 
@@ -38,7 +38,7 @@ def render_range(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["pov", "cls"])
+    ap.add_argument("kind", choices=["pov", "cls", "full"])
     ap.add_argument("--start", type=float, default=0.0)
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--workers", type=int, default=4)

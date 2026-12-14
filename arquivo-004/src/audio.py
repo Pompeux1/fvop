@@ -256,6 +256,25 @@ def sting(dur=2.2):
     return norm(x * np.interp(t, [0, 0.05, dur * 0.3, dur], [0, 1, 0.7, 0]))
 
 
+def scrape(dur=0.45):
+    """A key dragged through wallpaper: gritty, stuttering noise."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = band(rng.normal(0, 1, n).astype(np.float32), 1800, 7000)
+    grain = (np.sin(2 * np.pi * 38 * t + 3 * np.sin(2 * np.pi * 7 * t)) > 0.2).astype(np.float32) * 0.7 + 0.3
+    return norm(x * grain * np.interp(t, [0, 0.03, dur * 0.8, dur], [0, 1, 0.8, 0]))
+
+
+def lowbatt():
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n, np.float32)
+    for t0 in (0.0, 0.22):
+        m = (t >= t0) & (t < t0 + 0.09)
+        x[m] += np.sin(2 * np.pi * 1320 * (t[m] - t0)) * np.exp(-(t[m] - t0) / 0.05)
+    return norm(x)
+
+
 def tick():
     n = int(0.12 * SR)
     t = np.arange(n) / SR
@@ -314,6 +333,34 @@ def cues(kind):
             title=M.T_TITLE, glimpse=M.T_LOOK + 0.7, flick=(w(29), w(30) + 0.6), clunks=clunks,
             ent=M.T_ENT - 0.3, ent_run=(w(110), M.T_RUN1 + 0.2), run=(M.T_RUN0 + 0.3, M.T_RUN1), junction=(M.T_RUN1, M.T_CARD),
             card=M.T_CARD, music=(M.T_WAKE + 1.5, M.T_TURN + 1.0), landing=None, lamp=None)
+    if kind == "full":
+        import full as M
+        T = M.T
+        offs = M.light_off_times()
+        lv = M.lvl()
+        clunks = []
+        for (lx, ly), to in zip(lv.lights, offs):
+            if abs(ly - 24.5) < 0.6 and lx < 40 and to < 1e8:
+                cam = M.camera(to)[1]
+                d = abs(lx - (cam["x"] if cam else 22.6))
+                clunks.append((float(to), -6 - 1.6 * d))
+        hclunks = []
+        for (lx, ly), to in zip(lv.lights, M.hook_off_times()):
+            if abs(ly - 24.5) < 0.6 and to < 1e8:
+                hclunks.append((float(to), -8 - 1.0 * abs(lx - 30.4)))
+        X = M
+        return dict(
+            T=T, full=True, stock=(X.T_STOCK, X.T_BLACK), give=X.T_FALL, black=(X.T_BLACK, X.T_WAKE), wake=X.T_WAKE,
+            stock_walk=(X.T_STOCK + 0.3, X.T_LEAN - 0.3),
+            walks=[(X.T_WALK1, X.T_X - 0.3), (X.T_SEGUE + 0.3, X.T_SEGUE + 1.0), (X.T_LEGEND, T.w(68, "full_b")),
+                   (X.T_MONT, X.T_XAGAIN - 0.05), (X.T_XAGAIN, T.w(102, "full_b")), (T.w(15, "full_c"), X.T_TURN)],
+            echo_walk=(X.T_ECHO, X.T_STOP), echo_step=X.T_ECHOSTEP,
+            title=X.T_TITLE, glimpse=X.T_LOOK + 0.7, flick=(T.w(92, "full_a"), T.w(93, "full_a") + 0.6), clunks=clunks,
+            ent=X.T_ENT - 0.3, ent_run=(T.w(35, "full_c"), X.T_RUN1 + 0.2), run=(X.T_RUN0 + 0.3, X.T_RUN1),
+            junction=(X.T_RUN1, X.T_CARD), card=X.T_CARD, music=(X.T_WAKE + 1.5, X.T_TURN + 1.0), landing=None, lamp=None,
+            hook=dict(whip=X.H_WHIP, dark=X.H_DARK, door=X.H_DOOR, title=X.H_TITLE, clunks=hclunks),
+            scratches=[X.T_XS1, X.T_XS2], two=X.T_TWO + 0.4, batt=X.T_BATT + 0.6, sua=X.T_SUA,
+            grito_echo=X.Se(8) + 0.35, phone=X.T_PHONE + 0.25)
     import cls as M
     T = M.T
     w = T.w
@@ -329,6 +376,59 @@ def cues(kind):
         card=M.T_CARD, music=(T.segs[2]["t"] + 1.0, w(120)), landing=T.segs[2]["t"] - 0.35, lamp=(w(30) - 0.1, w(42) - 0.3))
 
 
+def design_full(amb, n, dur, C, carpet):
+    T = C["T"]
+    hk = C["hook"]
+    # the hook: an unsteady hum from the first frame, the whip, lights dying behind, the dark, three knocks, the title
+    hd = hk["title"] + 0.4
+    hm = loop(stereo(hum(min(hd, 8.0))), hd, 0.5)
+    stut = env(hm.shape[0], [(0, 0), (0.8, 1), (hd - 0.5, 1), (hd, 0)])
+    tt = np.arange(hm.shape[0]) / SR
+    stut *= (0.75 + 0.25 * (np.sin(tt * 37) > -0.6)).astype(np.float32)
+    place(amb, hm * stut[:, None], 0, db(-27))
+    place(amb, stereo(sting(1.8)), hk["whip"] + 0.3, db(-24))
+    place(amb, stereo(sub_hit(1.2, 40)), hk["whip"] + 0.25, db(-17))
+    for to, g in hk["clunks"]:
+        place(amb, stereo(clunk(), rng.uniform(-0.3, 0.3)), to, db(max(-40, g)))
+    place(amb, stereo(cluster(hk["door"] - hk["dark"] + 0.6, (41.2, 43.6, 61.7))), hk["dark"], db(-28))
+    for i, dt in enumerate((0.15, 0.33, 0.51)):
+        place(amb, stereo(band(knock(), None, 900), 0.2), hk["door"] + dt, db(-19))
+    place(amb, stereo(riser(1.3, 150, 6000)), hk["title"] - 1.3, db(-24))
+    place(amb, stereo(sub_hit(2.4, 32)), hk["title"], db(-13))
+    place(amb, stereo(cluster(C["stock"][0] - hk["title"] + 1.2, (41.2, 43.6, 61.7))), hk["title"] + 0.3, db(-27))
+    for i, name in enumerate(("glitch_002", "glitch_004")):
+        place(amb, decode(os.path.join(LIB, "kenney-interface/%s.ogg" % name)), hk["title"] + i * 0.25, db(-24))
+    # the phone comes out: a soft click
+    place(amb, stereo(band(click(0.03), 1500, 7000)), C["phone"], db(-30))
+    # your shout comes back... much too late, and from too far
+    g = decode(os.path.join(ROOT, "audio/narracao", tl.TAKES["grito"]["file"]), "highpass=f=200,lowpass=f=2600")
+    g = echo(g, (0.21, 0.47, 0.83), (0.45, 0.28, 0.16), 1800)
+    place(amb, g * np.array([0.7, 1.0], np.float32), C["grito_echo"], db(-14))
+    # the key in the wallpaper
+    for t0 in C["scratches"]:
+        place(amb, stereo(scrape(0.45), 0.25), t0, db(-22))
+    # your steps have an echo... and the echo takes one more
+    e0, e1 = C["echo_walk"]
+    ts = e0
+    i = 0
+    while ts < e1:
+        place(amb, carpet[i % 4], ts, db(-27))
+        place(amb, band(carpet[(i + 1) % 4], None, 1200) * np.array([1.0, 0.6], np.float32), ts + 0.31, db(-33))
+        ts += 0.56
+        i += 1
+    place(amb, band(carpet[2], None, 1400) * np.array([1.0, 0.55], np.float32), C["echo_step"], db(-26))
+    place(amb, stereo(sting(2.0), -0.3), C["echo_step"] + 0.6, db(-31))
+    # the second X: a hit and a slow heartbeat until the battery
+    place(amb, stereo(sub_hit(2.0, 36)), C["two"], db(-15))
+    place(amb, stereo(sting(2.6)), C["two"], db(-27))
+    hb = heartbeat(int((C["batt"] - C["two"]) / 0.9), 0.9)
+    place(amb, stereo(hb), C["two"] + 0.8, db(-24))
+    place(amb, stereo(lowbatt()), C["batt"], db(-24))
+    # "É a sua."
+    place(amb, stereo(sub_hit(1.6, 34)), C["sua"], db(-15))
+    place(amb, decode(os.path.join(LIB, "kenney-interface/glitch_001.ogg")), C["sua"], db(-24))
+
+
 def design(amb, n, dur, C):
     T = C["T"]
     s0, s1 = C["stock"]
@@ -342,7 +442,13 @@ def design(amb, n, dur, C):
     carpet = [decode(os.path.join(NAT, "Footstep/FootstepGrass0%d.wav" % i), "lowpass=f=1600,highpass=f=60") for i in (1, 2, 3, 4)]
     heavy = [decode(os.path.join(NAT, "Footstep/FootstepGrass0%d.wav" % i), "asetrate=33000,aresample=48000,lowpass=f=700") for i in (1, 2, 3, 4)]
     if C["stock_walk"]:
-        steps_track(amb, steps, C["stock_walk"][0], C["stock_walk"][1], 0.55, -30)
+        steps_track(amb, steps, C["stock_walk"][0], C["stock_walk"][1], 0.6 if C.get("full") else 0.55, -30)
+    if C.get("full"):
+        t = s0
+        while t < s1 - 0.3:                     # the back light that never stops blinking
+            place(amb, stereo(tink(), 0.3), t, db(-31))
+            t += rng.uniform(0.12, 0.5)
+        design_full(amb, n, dur, C, carpet)
     # ---- the wall gives way: glitch, riser, whoosh, then nothing
     g = C["give"]
     place(amb, stereo(riser(1.4, 200, 6000)), g - 1.4, db(-24))
@@ -436,22 +542,29 @@ def main(kind, out_path):
     voice = np.zeros((n, 2), dtype=np.float32)
     comp = "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120"
     nd = os.path.join(ROOT, "audio/narracao")
-    main_file = os.path.join(nd, tl.TAKES[kind]["file"])
+    main_file = os.path.join(nd, tl.TAKES[tl.MAIN.get(kind, kind)]["file"])
     ref = decode(main_file, "highpass=f=75,lowpass=f=9500," + comp)
     NARR = lufs(ref)
+    TG = {}
     for sg in T.segs:
         path = os.path.join(nd, tl.TAKES[sg["take"]]["file"])
         trim = "atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04," % (
             sg["a"], sg["b"], max(0, sg["b"] - sg["a"] - 0.04))
         tempo = "atempo=%.4f," % sg["tempo"] if abs(sg["tempo"] - 1) > 1e-3 else ""
-        if sg["take"].startswith("porta"):
+        if sg["take"] == "grito":
+            v = decode(path, trim + "highpass=f=120,lowpass=f=8000," + comp)
+            v = echo(v, (0.07, 0.15, 0.26, 0.4), (0.32, 0.2, 0.12, 0.07), 3500)
+            place(voice, level(v, NARR - 0.5), sg["t"])
+        elif sg["take"].startswith("porta"):
             v = decode(path, trim + tempo + "highpass=f=180,lowpass=f=2400," + comp)
             v = echo(v, (0.09, 0.19, 0.31), (0.25, 0.14, 0.07), 1800)
             v = v * np.array([0.85, 1.15], np.float32)
             place(voice, level(v, NARR - 2.5), sg["t"])
         else:
+            if sg["take"] not in TG:
+                TG[sg["take"]] = NARR - lufs(decode(path, "highpass=f=75,lowpass=f=9500," + comp))
             v = decode(path, trim + tempo + "highpass=f=75,lowpass=f=9500," + comp)
-            place(voice, v * db(0), sg["t"])
+            place(voice, v * db(TG[sg["take"]]), sg["t"])
     design(amb, n, dur, C)
     vrms = np.sqrt(np.convolve((voice[:, 0] ** 2 + voice[:, 1] ** 2) / 2, np.ones(2400) / 2400, mode="same"))
     duck = 1.0 - 0.45 * np.clip(vrms / (vrms.max() * 0.25 + 1e-9), 0, 1)

@@ -24,15 +24,31 @@ SEGS = {
     "cls": [("cls", 0, 4, PRE), ("cls", 5, 23, 0.45), ("cls", 24, 54, 1.6), ("cls", 55, 100, 0.9),
             ("cls", 101, 119, 1.1), ("cls", 120, 135, 0.45), ("cls", 136, 163, 1.4), ("porta_cls", 0, 6, 0.35),
             ("cls", 164, 183, 0.5)],
+    # the complete episode (POV): hook, stockroom, the fall, the phone, the shout, the X, the legend, the echo,
+    # the second X, the battery, the footprints, the lights, the run, the junction, the voice, the choice
+    "full": [("full_a", 0, 10, PRE), ("full_a", 11, 29, 0.5), ("full_a", 30, 47, 2.6), ("full_a", 48, 69, 0.5),
+             ("full_a", 70, 76, 0.6), ("full_a", 77, 93, 1.9), ("full_a", 94, 107, 0.9), ("grito", 0, 3, 1.3),
+             ("full_b", 0, 9, 1.4), ("full_b", 10, 17, 1.6), ("full_b", 18, 32, 0.6), ("full_b", 33, 47, 1.0),
+             ("full_b", 48, 79, 0.5), ("full_b", 80, 88, 1.2), ("full_b", 89, 95, 1.3), ("full_b", 96, 102, 2.0),
+             ("full_b", 103, 112, 0.6), ("full_b", 113, 120, 0.5), ("full_c", 0, 6, 1.6), ("full_c", 7, 20, 0.6),
+             ("full_c", 21, 37, 1.1), ("full_c", 38, 38, 0.3), ("full_c", 39, 63, 1.4), ("porta_pov", 0, 6, 0.35),
+             ("full_c", 64, 70, 1.0), ("full_c", 71, 91, 0.9)],
 }
-TEMPO = {"pov": 1.04, "cls": 1.04, "porta_pov": 1.0, "porta_cls": 1.0}
+TEMPO = {"pov": 1.04, "cls": 1.04, "porta_pov": 1.0, "porta_cls": 1.0, "full_a": 1.04, "full_b": 1.04, "full_c": 1.04,
+         "grito": 1.0}
+MAIN = {"full": "full_a"}
+DOOR = {"pov": "porta_pov", "cls": "porta_cls", "full": "porta_pov"}
+
+
+def is_char(take):
+    return take.startswith("porta") or take == "grito"
 _cf = ImageFont.truetype(CAP_FONT, CAP_SIZE)
 
 
 class Timeline:
     def __init__(self, kind):
         self.kind = kind
-        self.main = kind
+        self.main = MAIN.get(kind, kind)
         self.segs = []          # dicts: take, a (audio start s), b (audio end s), t (placement), tempo
         self.W = {}             # (take, i) -> (start, end) absolute
         t = 0.0
@@ -45,7 +61,7 @@ class Timeline:
                 b = min(b, ws[i1 + 1]["start"] - 0.02)
             t += gap
             self.segs.append({"take": take, "a": a, "b": b, "t": t, "tempo": tempo, "i0": i0, "i1": i1,
-                              "kind": "door" if take.startswith("porta") else "narr"})
+                              "kind": "door" if is_char(take) else "narr"})
             for i in range(i0, i1 + 1):
                 self.W[(take, i)] = (t + (ws[i]["start"] - a) / tempo, t + (ws[i]["end"] - a) / tempo)
             t += (b - a) / tempo
@@ -60,7 +76,7 @@ class Timeline:
         return self.W[(take or self.main, i)][1]
 
     def door(self, i):
-        return self.W[("porta_" + self.kind, i)][0]
+        return self.W[(DOOR[self.kind], i)][0]
 
     # ---- captions
     def _chunks(self):
@@ -119,7 +135,7 @@ class Timeline:
 
 
 if __name__ == "__main__":
-    for k in ("pov", "cls"):
+    for k in ("pov", "cls", "full"):
         T = Timeline(k)
         print(k, "duration", T.DURATION, "voice ends", round(T.end_voice, 2), "chunks", len(T.chunks))
         for sg in T.segs:
