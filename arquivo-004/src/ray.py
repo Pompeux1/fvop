@@ -161,8 +161,10 @@ def _sample_L(Lm, x, y):
     return Lm[yi, xi]
 
 
-def render(world, cam, inten, sprites=(), fogk=0.16, exposure=1.0):
-    """cam: dict x, y, ang (rad), z (eye height 0..1), pitch (px), fov (deg). Returns uint8 RH x RW x 3."""
+def render(world, cam, inten, sprites=(), fogk=0.16, exposure=1.0, torch=None):
+    """cam: dict x, y, ang (rad), z (eye height 0..1), pitch (px), fov (deg). Returns uint8 RH x RW x 3.
+    torch: optional hand-held light, dict k (strength), cx, cy (beam centre, fraction of the frame),
+    sig (beam width, fraction of the frame width), d0 (distance falloff), col (rgb tint)."""
     px, py, ang = cam["x"], cam["y"], cam["ang"]
     camz = cam.get("z", 0.6)
     fov = math.radians(cam.get("fov", 52))
@@ -240,6 +242,7 @@ def render(world, cam, inten, sprites=(), fogk=0.16, exposure=1.0):
     fcol = ft[tv, tu]
     dec = world.decal[np.clip((fy_ * DRES).astype(np.int32), 0, world.decal.shape[0] - 1),
                       np.clip((fx_ * DRES).astype(np.int32), 0, world.decal.shape[1] - 1)]
+    falb = fcol * dec[..., None]
     fl = world.amb + 0.95 * Lfc
     fcol = fcol * (fl * dec)[..., None] + ((1 - dec) * Lfc * 70)[..., None]      # wet = darker + a sheen
     # ceiling
@@ -247,7 +250,8 @@ def render(world, cam, inten, sprites=(), fogk=0.16, exposure=1.0):
     n = ct.shape[0]
     tu = ((fx_ * 2) % 1 * n).astype(np.int32) % n
     tv = ((fy_ * 2) % 1 * n).astype(np.int32) % n
-    ccol = ct[tv, tu] * (world.amb * 0.8 + 0.6 * Lfc)[..., None]
+    calb = ct[tv, tu] * 0.8
+    ccol = calb / 0.8 * (world.amb * 0.8 + 0.6 * Lfc)[..., None]
     # light panels (emissive): nearest light centre
     if len(world.lights):
         cx_ = np.floor(fx_) + 0.5
@@ -274,6 +278,7 @@ def render(world, cam, inten, sprites=(), fogk=0.16, exposure=1.0):
         ccol = np.where(inp[..., None], np.maximum(em, dead), ccol)
         ccol = np.where(frame[..., None], ccol * 0.55, ccol)
     out = np.where(below[..., None], fcol, np.where(above[..., None], ccol, 0))
+    alb = np.where(below[..., None], falb, np.where(above[..., None], calb, 0))
     dist_fc = dist
 
     # ---------------- walls over floor/ceiling
@@ -290,10 +295,23 @@ def render(world, cam, inten, sprites=(), fogk=0.16, exposure=1.0):
         samp = tx[tvv, tu[None, :]]
         wcol = np.where((inwall & m[None, :])[..., None], samp, wcol)
     shade = np.where(side == 0, 1.0, 0.8)[None, :]
+    alb = np.where(inwall[..., None], wcol * (1.05 - 0.1 * vv)[..., None] * shade[..., None], alb)
     wl = (world.amb + 1.2 * Lw[None, :] * (1.1 - 0.42 * vv)) * shade
     wcol = wcol * wl[..., None]
     out = np.where(inwall[..., None], wcol, out)
     depth = np.where(inwall, perp[None, :], dist_fc)
+    tk = None
+    if torch and torch.get("k", 0) > 0.001:
+        xs_ = np.arange(RW, dtype=np.float32)[None, :]
+        tcx, tcy = torch.get("cx", 0.5) * RW, torch.get("cy", 0.5) * RH
+        sig = torch.get("sig", 0.42) * RW
+        cone = np.exp(-((xs_ - tcx) ** 2 + (Y - tcy) ** 2) / (2 * sig * sig))
+        cone = 0.35 * cone + 0.65 * cone ** 1.6 + 0.04
+        d0 = torch.get("d0", 1.6)
+        tk = (torch["k"], tcx, tcy, sig, d0)
+        Tm = np.minimum(torch["k"] * cone / (1 + (depth / d0) ** 2), torch.get("cap", 1.15))
+        tcol = np.array(torch.get("col", (255, 246, 228)), np.float32) / 255.0
+        out = out + alb * Tm[..., None] * tcol
 
     # ---------------- fog
     fogf = np.exp(-depth * fogk)[..., None]
@@ -327,6 +345,9 @@ def render(world, cam, inten, sprites=(), fogk=0.16, exposure=1.0):
             vis = (perp[a_x0:a_x1] > ty_)[None, :]
             Ls = float(_sample_L(Lm, np.array([s["x"]]), np.array([s["y"]]))[0])
             lit = (world.amb + Ls) if not s.get("emissive") else 1.0
+            if tk and not s.get("emissive"):
+                cpx = math.exp(-((scr - tk[1]) ** 2 + (ybot - hpx * 0.6 - tk[2]) ** 2) / (2 * tk[3] ** 2))
+                lit += tk[0] * (0.25 * cpx + 0.75 * cpx ** 2.2 + 0.05) / (1 + (ty_ / tk[4]) ** 2)
             fg = math.exp(-ty_ * fogk)
             rgb = sub[..., :3] * lit * fg + world.fog_col * (1 - fg) * 0.5
             al = sub[..., 3:4] / 255.0 * vis[..., None] * s.get("alpha", 1.0)
@@ -403,4 +424,141 @@ def stockroom():
     lights = [(x + 0.5, 6.0) for x in range(3, 28, 3)]
     w = World(g, "stock", lights)
     w.amb = 0.14
+    return w
+
+
+# ============================================================================ PARTE 2: the dark corridor
+def tex_peeling(wall, seed=21, strips=4):
+    """Wet wallpaper coming off in strips: grey plaster underneath, water running down."""
+    n = wall.shape[0]
+    r = np.random.default_rng(seed)
+    t = wall.copy() * 0.82
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    plaster = np.array([92, 86, 72], np.float32) * (0.75 + 0.25 * _noise(n, 16, seed)[..., None])
+    M = np.zeros((n, n), np.float32)
+    L = np.zeros((n, n), np.float32)
+    for _ in range(strips):
+        u0 = r.uniform(0, n)
+        wd = r.uniform(10, 26)
+        top = r.uniform(0.0, 0.35) * n
+        bot = top + r.uniform(0.3, 0.7) * n
+        edge = u0 + 5 * np.sin(y / 11 + r.uniform(0, 6)) + 3 * np.sin(y / 3.7)
+        half = wd / 2 * (1 - 0.6 * np.clip((y - top) / (bot - top), 0, 1))     # strips taper as they tear down
+        M = np.maximum(M, ((np.abs(x - edge) < half) & (y > top + 6 * np.sin(x / 5)) & (y < bot)).astype(np.float32))
+        L = np.maximum(L, ((np.abs(x - edge - half - 2) < 2.5) & (y > top) & (y < bot)).astype(np.float32))
+    M = np.asarray(Image.fromarray((M * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32)[..., None] / 255
+    L = np.asarray(Image.fromarray((L * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), np.float32)[..., None] / 255
+    t = t * (1 - M) + plaster * M
+    t = t * (1 - 0.55 * L)
+    streak = np.zeros((n, n), np.float32)
+    for _ in range(9):
+        u0 = int(r.uniform(0, n))
+        y0 = int(r.uniform(0, 0.4 * n))
+        streak[y0:, max(0, u0 - 2):u0 + 2] += np.linspace(0.5, 0.1, n - y0)[:, None]
+    streak = np.asarray(Image.fromarray((np.clip(streak, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
+    t = t * (1 - 0.45 * streak[..., None])
+    damp = np.clip((y / n - 0.45) * 2.0, 0, 1)[..., None] * (0.6 + 0.4 * _noise(n, 24, seed + 1)[..., None])
+    t = t * (1 - 0.45 * damp)
+    return np.clip(t, 0, 255).astype(np.float32)
+
+
+def _scratch(d, cx, cy, r, w, rng, deep=False):
+    for (a, b) in (((cx - r, cy - r), (cx + r, cy + r)), ((cx + r, cy - r), (cx - r, cy + r))):
+        j = [(p[0] + rng.uniform(-1.5, 1.5), p[1] + rng.uniform(-1.5, 1.5)) for p in (a, b)]
+        d.line(j, fill=(52, 38, 14, 235), width=w)
+        d.line([(j[0][0] + 1, j[0][1] + 1), (j[1][0] + 1, j[1][1] + 1)], fill=(250, 232, 170, 110), width=max(1, w // 4))
+    if deep:
+        for _ in range(4):
+            x0 = cx + rng.uniform(-r, r)
+            y0 = cy + rng.uniform(-r * 0.3, r)
+            d.line([(x0, y0), (x0 + rng.uniform(-1, 1), y0 + rng.uniform(15, 55))], fill=(40, 24, 10, 200), width=max(2, w // 3))
+
+
+def tex_xs(wall, seed=31):
+    """Wallpaper covered in X's: all at the same height (your height), the same hand. Some dug deep."""
+    n = wall.shape[0]
+    r = np.random.default_rng(seed)
+    im = Image.fromarray(np.clip(tex_peeling(wall, seed, 1) * 1.05, 0, 255).astype(np.uint8)).convert("RGBA")
+    lay = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    v = 0.44 * n                      # the height of your first X: 0.56 above the floor
+    u = r.uniform(4, 20)
+    while u < n:
+        _scratch(d, u + r.uniform(-3, 3), v + r.uniform(-4, 4), 0.1 * n * r.uniform(0.9, 1.1), 8, r, deep=r.random() < 0.25)
+        u += r.uniform(0.17, 0.3) * n
+    for _ in range(r.integers(1, 4)):  # a few above and below, older
+        _scratch(d, r.uniform(20, n - 20), v + r.choice([-1, 1]) * r.uniform(0.2, 0.3) * n, 0.08 * n, 3, r)
+    lay = lay.filter(ImageFilter.GaussianBlur(0.8))
+    return np.asarray(Image.alpha_composite(im, lay).convert("RGB"), np.float32)
+
+
+def tex_message(wall, mirror=False):
+    """NÃO / ATENDE dug into the wallpaper, big, deep, with X's around it."""
+    from look import ANTON
+    from PIL import ImageFont
+    n = wall.shape[0]
+    base = Image.fromarray(np.clip(tex_peeling(wall, 41, 0), 0, 255).astype(np.uint8)).convert("RGBA")
+    lay = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    r = np.random.default_rng(5)
+    for word, y, size in (("NÃO", 0.27, 96), ("ATENDE", 0.56, 70)):
+        f = ImageFont.truetype(ANTON, size)
+        d.text((n / 2 + 3, y * n + 3), word, font=f, fill=(250, 232, 170, 120), anchor="mm")    # torn paper edge
+        d.text((n / 2, y * n), word, font=f, fill=(34, 20, 8, 245), anchor="mm")
+    for _ in range(14):        # it ran down from the letters
+        x0 = r.uniform(0.18, 0.82) * n
+        y0 = r.uniform(0.3, 0.6) * n
+        d.line([(x0, y0), (x0 + r.uniform(-2, 2), y0 + r.uniform(20, 80))], fill=(40, 22, 10, 190), width=3)
+    _scratch(d, 0.12 * n, 0.44 * n, 0.08 * n, 4, r)
+    _scratch(d, 0.88 * n, 0.44 * n, 0.08 * n, 4, r)
+    lay = lay.filter(ImageFilter.GaussianBlur(0.7))
+    out = Image.alpha_composite(base, lay).convert("RGB")
+    if mirror:
+        out = out.transpose(Image.FLIP_LEFT_RIGHT)
+    return np.asarray(out, np.float32)
+
+
+def level0_dark(door_open=False):
+    """Level 0 plus where the dark corridor really goes: north from the junction (x=42) to y=3, a wall with
+    a message at its end, and a long corridor west along y=3. No lights anywhere past the junction.
+    door_open: the door (42, 26) stands open on a lit cell behind it."""
+    w = level0()
+    g = w.grid.copy()
+    g[2:24, 41] = 1
+    g[2:24, 43] = 1
+    g[3:24, 42] = 0
+    g[2, 8:44] = 1
+    g[4, 8:42] = 1
+    g[3, 8:42] = 0
+    g[3, 7] = 1
+    g[1, :] = 1
+    if door_open:
+        g[26, 42] = 0
+        g[27, 42] = 0
+        g[28, 41:44] = 1
+        g[27, 41] = 1
+        g[27, 43] = 1
+    # textures: peeling along the corridor, X's near the end and around the corner, the message on the end wall
+    g[np.where(g[9:24, 41] == 1)[0] + 9, 41] = 5
+    g[np.where(g[9:24, 43] == 1)[0] + 9, 43] = 5
+    for yy in range(2, 9):
+        for xx in (41, 43):
+            if g[yy, xx]:
+                g[yy, xx] = 3
+    g[4, 26:41] = 3
+    g[2, 26:42] = 3
+    g[2, 42] = 4
+    g[4, 8:26] = 5
+    g[2, 8:26] = 5
+    w.grid = g
+    wp = w.tex[1]
+    w.tex[3] = tex_xs(wp)
+    w.tex[4] = tex_message(wp, mirror=True)
+    w.tex[5] = tex_peeling(wp)
+    lights = [tuple(l) for l in w.lights if not ((l[1] < 23.5 and l[0] > 35) or l[1] < 6)]
+    if door_open:
+        lights.append((42.5, 27.4))
+    w.lights = np.array(lights, np.float32).reshape(-1, 2)
+    w.dark = [(42.5, 24.5, 3.2, 40.5, 1.0, 44.5, 24.0), (42.0, 3.5, 3.0, 6.0, 1.0, 44.5, 6.0)]
+    w.amb = 0.03
     return w

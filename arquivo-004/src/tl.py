@@ -33,15 +33,25 @@ SEGS = {
              ("full_b", 103, 112, 0.6), ("full_b", 113, 120, 0.5), ("full_c", 0, 6, 1.6), ("full_c", 7, 20, 0.6),
              ("full_c", 21, 37, 1.1), ("full_c", 38, 38, 0.3), ("full_c", 39, 63, 1.4), ("porta_pov", 0, 6, 0.35),
              ("full_c", 64, 70, 1.0), ("full_c", 71, 91, 0.9)],
+    # PARTE 2 (the dark corridor won): the call (flash-forward), the vote, the run into the dark, the title,
+    # your voice begging you to come back, the door opening, the torch at 3%, the hum stops, the peeling walls,
+    # the steps that keep your rhythm, the figure in the doorway, the X's, NÃO ATENDE, 1%, black, the call, the choice
+    "p2": [("p2_a", 0, 16, PRE), ("p2_a", 17, 22, 0.7), ("p2_a", 23, 29, 0.6), ("p2_a", 30, 37, 3.6), ("volta", 0, 4, 0.3),
+           ("p2_a", 38, 39, 0.8), ("p2_a", 40, 45, 1.0), ("p2_a", 46, 50, 1.5), ("p2_a", 51, 59, 0.6), ("p2_a", 60, 70, 1.0),
+           ("p2_a", 71, 74, 1.5), ("p2_b", 0, 12, 1.2), ("p2_b", 13, 24, 0.8), ("p2_b", 25, 26, 0.8), ("p2_b", 27, 29, 1.1),
+           ("p2_b", 30, 35, 1.2), ("p2_b", 36, 52, 1.1), ("p2_b", 53, 60, 1.0), ("p2_b", 61, 66, 1.2), ("p2_b", 67, 73, 0.4),
+           ("p2_b", 74, 84, 0.5), ("p2_b", 85, 91, 1.0), ("p2_c", 0, 9, 1.4), ("p2_c", 10, 11, 0.6), ("p2_c", 12, 16, 1.4),
+           ("p2_c", 17, 20, 0.5), ("p2_c", 21, 22, 1.2), ("p2_c", 23, 37, 1.0), ("p2_c", 38, 41, 1.6), ("p2_c", 42, 50, 1.0),
+           ("p2_c", 51, 66, 1.4), ("p2_c", 67, 87, 1.0)],
 }
 TEMPO = {"pov": 1.04, "cls": 1.04, "porta_pov": 1.0, "porta_cls": 1.0, "full_a": 1.04, "full_b": 1.04, "full_c": 1.04,
-         "grito": 1.0}
-MAIN = {"full": "full_a"}
-DOOR = {"pov": "porta_pov", "cls": "porta_cls", "full": "porta_pov"}
+         "grito": 1.0, "p2_a": 1.0, "p2_b": 1.0, "p2_c": 1.0, "volta": 1.0}
+MAIN = {"full": "full_a", "p2": "p2_a"}
+DOOR = {"pov": "porta_pov", "cls": "porta_cls", "full": "porta_pov", "p2": "volta"}
 
 
 def is_char(take):
-    return take.startswith("porta") or take == "grito"
+    return take.startswith("porta") or take in ("grito", "volta")
 _cf = ImageFont.truetype(CAP_FONT, CAP_SIZE)
 
 
@@ -135,7 +145,7 @@ class Timeline:
 
 
 if __name__ == "__main__":
-    for k in ("pov", "cls", "full"):
+    for k in ("pov", "cls", "full", "p2"):
         T = Timeline(k)
         print(k, "duration", T.DURATION, "voice ends", round(T.end_voice, 2), "chunks", len(T.chunks))
         for sg in T.segs:

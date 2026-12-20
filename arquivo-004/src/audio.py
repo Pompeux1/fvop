@@ -275,6 +275,26 @@ def lowbatt():
     return norm(x)
 
 
+def buzz(dur):
+    """A phone vibrating in your hand: bursts of 0.5 s every second, a rough 170 Hz motor."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = np.sign(np.sin(2 * np.pi * 172 * t)) * 0.6 + np.sin(2 * np.pi * 344 * t) * 0.3
+    x = band(x.astype(np.float32), 80, 2500)
+    gate = ((t % 1.0) < 0.5).astype(np.float32)
+    gate = np.convolve(gate, np.ones(480) / 480, mode="same")
+    wob = 0.8 + 0.2 * np.sin(2 * np.pi * 23 * t)
+    return norm(x * gate * wob)
+
+
+def drip():
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    f = np.interp(t, [0, 0.03], [700, 1700])
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.025)
+    return norm(echo(np.stack([x, x], 1).astype(np.float32), (0.09, 0.2), (0.3, 0.15), 3000)[:, 0])
+
+
 def tick():
     n = int(0.12 * SR)
     t = np.arange(n) / SR
@@ -361,6 +381,9 @@ def cues(kind):
             hook=dict(whip=X.H_WHIP, dark=X.H_DARK, door=X.H_DOOR, title=X.H_TITLE, clunks=hclunks),
             scratches=[X.T_XS1, X.T_XS2], two=X.T_TWO + 0.4, batt=X.T_BATT + 0.6, sua=X.T_SUA,
             grito_echo=X.Se(8) + 0.35, phone=X.T_PHONE + 0.25)
+    if kind == "p2":
+        import p2 as M
+        return dict(T=M.T, M=M, black=(1e6, 1e6 + 1))
     import cls as M
     T = M.T
     w = T.w
@@ -533,6 +556,143 @@ def design(amb, n, dur, C):
     place(amb, stereo(sub_hit(1.6, 40)), t3 + 3, db(-15))
 
 
+def design_p2(amb, n, dur, C):
+    M = C["M"]
+    T = C["T"]
+    A, B, Cw = M.A, M.B, M.C
+    carpet = [decode(os.path.join(NAT, "Footstep/FootstepGrass0%d.wav" % i), "lowpass=f=1600,highpass=f=60") for i in (1, 2, 3, 4)]
+    behind = [band(s, None, 1100) * np.array([1.0, 0.62], np.float32) for s in carpet]
+    # ---- flash-forward: the phone vibrating in the dark, a low drone, your breath
+    place(amb, stereo(buzz(M.H_GLITCH - 0.3)), 0.3, db(-24))
+    place(amb, stereo(cluster(M.H_GLITCH + 0.6, (41.2, 43.6, 61.7))), 0.0, db(-29))
+    panting(amb, 0.4, M.H_GLITCH - 0.2, 1.6, -36)
+    place(amb, stereo(sub_hit(1.4, 36)), A(15), db(-19))
+    # ---- the rewind
+    g = M.H_GLITCH
+    place(amb, stereo(whoosh_down(1.0)[::-1].copy()), g - 0.2, db(-20))
+    for i, name in enumerate(("glitch_003", "glitch_001", "glitch_004")):
+        place(amb, decode(os.path.join(LIB, "kenney-interface/%s.ogg" % name)), g + i * 0.3, db(-21))
+    # ---- the vote
+    place(amb, stereo(sub_hit(1.6, 38)), M.T_VOTE, db(-17))
+    place(amb, stereo(cluster(M.T_TURN - M.T_VOTE + 0.4, (55.0, 58.3, 82.4))), M.T_VOTE, db(-30))
+    place(amb, stereo(knock()), A(24), db(-22))
+    # ---- the hum, from the junction until every light dies
+    h0, h1 = M.T_VOTE, M.T_HUMOFF
+    hl = loop(stereo(hum(min(h1 - h0, 12.0))), h1 - h0 + 0.1, 0.8)[: int((h1 - h0) * SR)]
+    he = env(hl.shape[0], [(0, 0), (0.4, 1), (M.T_TITLE - h0, 0.7), (M.T_DARK - h0, 0.5), (h1 - h0 - 0.02, 0.5), (h1 - h0, 0)])
+    place(amb, hl * he[:, None], h0, db(-27))
+    # ---- the run into the dark
+    place(amb, stereo(sting(1.4)), M.T_TURN, db(-27))
+    steps_track(amb, carpet, M.T_RUN0, M.T_TITLE - 0.3, 0.27, -20, jitter=0.01)
+    panting(amb, M.T_RUN0, M.T_DARK + 4.0, 0.8, -30)
+    place(amb, stereo(heartbeat(int((M.T_DARK + 6 - M.T_RUN0) / 0.55), 0.55)), M.T_RUN0, db(-22))
+    # ---- title
+    place(amb, stereo(riser(1.2, 150, 6000)), M.T_TITLE - 1.0, db(-24))
+    place(amb, stereo(sub_hit(2.4, 32)), M.T_TITLE, db(-13))
+    for i, name in enumerate(("glitch_002", "glitch_004")):
+        place(amb, decode(os.path.join(LIB, "kenney-interface/%s.ogg" % name)), M.T_TITLE + i * 0.25, db(-24))
+    # ---- the voice behind you: pounding first, then it begs
+    v0 = M.T_VOICE
+    for dt in (-0.75, -0.55, -0.35):
+        place(amb, stereo(band(knock(), None, 700), 0.3), v0 + dt, db(-19))
+    place(amb, stereo(rattle(0.5), 0.3), M.Se(4) + 0.1, db(-27))
+    # ---- the door opens: a long, slow creak behind you, far
+    cr = decode(os.path.join(LIB, "kenney-rpg/creak2.ogg"), "asetrate=30000,aresample=48000,lowpass=f=1800")
+    cr = echo(cr, (0.13, 0.29), (0.35, 0.18), 1500)
+    place(amb, cr * np.array([1.0, 0.7], np.float32), M.T_OPEN - 0.1, db(-19))
+    place(amb, stereo(cluster(5.0, (36.7, 38.9, 55.0))), M.T_OPEN, db(-29))
+    # ---- the torch
+    place(amb, stereo(band(click(0.03), 1500, 7000)), M.T_PHONE, db(-30))
+    place(amb, stereo(band(click(0.03), 900, 6000)), M.T_TORCH, db(-22))
+    place(amb, stereo(lowbatt()), A(57), db(-27))
+    # ---- every light dies at once; the hum stops
+    t0 = M.T_HUMOFF
+    for i in range(5):
+        place(amb, stereo(clunk(), rng.uniform(-0.4, 0.4)), t0 + rng.uniform(0, 0.08), db(-18 - 3 * i))
+    place(amb, stereo(sub_hit(1.8, 34)), t0, db(-16))
+    # the silence after: a faint low room, water dripping somewhere
+    rt = band(rng.normal(0, 1, int((M.T_CARD - t0) * SR)).astype(np.float32), 30, 140)
+    place(amb, stereo(norm(rt)), t0 + 0.6, db(-40))
+    td = t0 + 2.0
+    while td < M.T_CARD:
+        place(amb, stereo(drip(), rng.uniform(-0.7, 0.7)), td, db(rng.uniform(-36, -30)))
+        td += rng.uniform(1.6, 4.5)
+    # ---- the walls peel: a soft wet tear
+    place(amb, stereo(band(scrape(0.9), 300, 2500), 0.4), B(8), db(-27))
+    # ---- steps that keep your rhythm (and then one more)
+    def walk_pair(a_, b_, period):
+        ts = a_
+        i = 0
+        while ts < b_:
+            place(amb, carpet[i % 4], ts, db(-26))
+            place(amb, behind[(i + 2) % 4], ts + 0.035, db(-31))
+            ts += period
+            i += 1
+    walk_pair(M.T_HUMOFF + 0.6, M.T_WALLS, 0.6)
+    walk_pair(M.T_WALK, M.T_STOP, 0.6)
+    place(amb, behind[1], M.T_EXTRA, db(-24))
+    place(amb, stereo(sting(2.0), -0.3), M.T_EXTRA + 0.5, db(-31))
+    # ---- look back: the figure in the doorway
+    place(amb, stereo(whoosh_down(0.6), -0.2), M.T_BACK + 0.2, db(-30))
+    place(amb, stereo(cluster(M.T_FRONT - M.T_FIG + 1.0, (49.0, 51.9, 73.4, 77.8), trem=0.3)), M.T_FIG, db(-25))
+    place(amb, stereo(sting(2.6)), B(44), db(-28))
+    place(amb, stereo(sub_hit(1.4, 38)), B(51), db(-19))
+    # ---- faster; the X's
+    place(amb, stereo(sting(1.2)), M.T_FRONT, db(-28))
+    walk_pair(M.T_FRONT + 0.5, M.T_FIND + 0.6, 0.42)
+    for w_ in (68, 70, 72):
+        place(amb, stereo(sub_hit(0.8, 46)), B(w_), db(-22))
+    place(amb, stereo(sub_hit(2.0, 34)), M.T_CENT, db(-16))
+    place(amb, stereo(cluster(5.0, (55.0, 58.3, 82.4, 87.3), trem=0.5)), M.T_CENT, db(-26))
+    place(amb, stereo(sub_hit(1.8, 32)), M.T_SUA, db(-14))
+    place(amb, decode(os.path.join(LIB, "kenney-interface/glitch_001.ogg")), M.T_SUA, db(-23))
+    # ---- music bed, under the corridor
+    m0, m1 = M.T_HUMOFF + 3.0, M.T_OFF
+    mus = decode(os.path.join(LIB, "music/bgm-darkest-child.mp3"), "atrim=start=60,asetpts=PTS-STARTPTS")
+    mdur = m1 - m0 + 1.0
+    mus = mus[: int(mdur * SR)]
+    mus = level(mus, -39) * env(mus.shape[0], [(0, 0), (3.0, 1), (mdur - 1.5, 1), (mdur, 0)])[:, None]
+    place(amb, mus, m0)
+    # ---- the end wall, 1%, the screen dies
+    walk_pair(M.T_AGAIN + 1.0, M.T_MSG - 0.8, 0.6)
+    place(amb, stereo(sting(2.4)), M.T_MSG, db(-27))
+    place(amb, stereo(heartbeat(int((M.T_OFF - M.T_MSG) / 0.75), 0.75)), M.T_MSG, db(-25))
+    for dt in (0.0, 1.2):
+        place(amb, stereo(lowbatt()), M.T_BATT + 0.4 + dt, db(-23))
+    place(amb, stereo(band(click(0.03), 900, 6000)), M.T_OFF, db(-22))
+    place(amb, stereo(whoosh_down(0.5)), M.T_OFF, db(-28))
+    # ---- black: your breath; then another, behind you, in the same rhythm
+    b0 = M.T_OFF + 0.4
+    ts = b0
+    inh = True
+    other0, stop = Cw(29), M.T_REFL
+    while ts < M.T_CARD:
+        d_ = 1.7 * (0.42 if inh else 0.58)
+        br = breath(d_ * 1.1, inhale=inh)
+        place(amb, stereo(br, 0.05), ts, db(-31 + (0 if inh else 2)))
+        if other0 <= ts < stop:
+            o = band(br, 200, 1500)
+            place(amb, stereo(o, -0.75), ts + 0.02, db(-33 + (0 if inh else 2)))
+        ts += d_
+        inh = not inh
+    place(amb, stereo(heartbeat(int((M.T_WAKE - b0) / 0.8), 0.8)), b0 + 1.0, db(-23))
+    # ---- the call: it vibrates; the screen wakes by itself
+    place(amb, stereo(buzz(M.T_CARD - M.T_BUZZ + 0.4)), M.T_BUZZ, db(-24))
+    place(amb, stereo(sting(2.2)), M.T_WAKE, db(-25))
+    place(amb, stereo(sub_hit(1.6, 36)), M.T_WAKE, db(-17))
+    place(amb, stereo(sub_hit(1.4, 34)), M.T_REFL, db(-18))
+    place(amb, stereo(sting(1.6), -0.6), M.T_REFL + 0.1, db(-30))
+    # ---- the choice card
+    c0 = M.T_CARD
+    place(amb, stereo(sub_hit(2.0, 34)), c0, db(-14))
+    place(amb, stereo(cluster(dur - c0, (41.2, 43.6, 61.7))), c0, db(-30))
+    place(amb, stereo(buzz(dur - c0 - 0.5)), c0, db(-34))
+    t3 = T.end_voice + 0.2
+    for i in range(3):
+        place(amb, stereo(tick()), t3 + i, db(-18))
+    place(amb, stereo(sub_hit(1.6, 40)), t3 + 3, db(-15))
+
+
 def main(kind, out_path):
     C = cues(kind)
     T = C["T"]
@@ -555,6 +715,11 @@ def main(kind, out_path):
             v = decode(path, trim + "highpass=f=120,lowpass=f=8000," + comp)
             v = echo(v, (0.07, 0.15, 0.26, 0.4), (0.32, 0.2, 0.12, 0.07), 3500)
             place(voice, level(v, NARR - 0.5), sg["t"])
+        elif sg["take"] == "volta":
+            v = decode(path, trim + "highpass=f=220,lowpass=f=1900," + comp)
+            v = echo(v, (0.11, 0.23, 0.38, 0.6), (0.35, 0.22, 0.12, 0.07), 1500)
+            v = v * np.array([1.1, 0.8], np.float32)
+            place(voice, level(v, NARR - 3.0), sg["t"])
         elif sg["take"].startswith("porta"):
             v = decode(path, trim + tempo + "highpass=f=180,lowpass=f=2400," + comp)
             v = echo(v, (0.09, 0.19, 0.31), (0.25, 0.14, 0.07), 1800)
@@ -565,7 +730,10 @@ def main(kind, out_path):
                 TG[sg["take"]] = NARR - lufs(decode(path, "highpass=f=75,lowpass=f=9500," + comp))
             v = decode(path, trim + tempo + "highpass=f=75,lowpass=f=9500," + comp)
             place(voice, v * db(TG[sg["take"]]), sg["t"])
-    design(amb, n, dur, C)
+    if kind == "p2":
+        design_p2(amb, n, dur, C)
+    else:
+        design(amb, n, dur, C)
     vrms = np.sqrt(np.convolve((voice[:, 0] ** 2 + voice[:, 1] ** 2) / 2, np.ones(2400) / 2400, mode="same"))
     duck = 1.0 - 0.45 * np.clip(vrms / (vrms.max() * 0.25 + 1e-9), 0, 1)
     duck = np.convolve(duck, np.ones(4800) / 4800, mode="same").astype(np.float32)
