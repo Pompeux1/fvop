@@ -14,7 +14,20 @@ def run(ph,pos,yaw=0,lean=14,amp=1.,**k):
     o.update({a:np.array(b,float) for a,b in k.items()});return o
 # ======= jogada (tempo real tau; 0 = cruzamento)
 B0=np.array([-12.5,-27.,.13]);CR=dict(yaw=42)
+def mir(q):
+    o={k:v.copy() for k,v in q.items()}
+    for a in 'fhke':
+        for s,n in(('L','R'),('R','L')):o[a+s]=q[a+n]*np.array([1,-1,1])
+    o['tL'],o['tR']=q['tR'],q['tL']
+    for k in('yaw','roll','spin','side','twist','ht'):o[k]=-q[k]
+    return o
+YC=108
 def diego(t):
+    # conducao pela ponta (plano 1); depois corta para dentro e cruza de perna ESQUERDA
+    if t<-.63:return diegoR(t)
+    q=diegoR(t);r=lambda a:np.array([[math.cos(math.radians(a)),-math.sin(math.radians(a))],[math.sin(math.radians(a)),math.cos(math.radians(a))]])
+    P0=B0[:2]-r(42)@np.array([.46,-.12]);P1=B0[:2]-r(YC)@np.array([.46,.12]);d=r(42).T@(q['pos'][:2]-P0);o=mir(q);o['pos'][:2]=P1+r(YC)@np.array([d[0],-d[1]]);o['yaw']=YC-(q['yaw']-42);return o
+def diegoR(t):
     y=lambda f,l:np.array([math.cos(math.radians(42))*f-math.sin(math.radians(42))*l,math.sin(math.radians(42))*f+math.cos(math.radians(42))*l])
     P0=B0[:2]-y(.46,-.12)
     def P(dx,dy,z):return (P0[0]+dx,P0[1]+dy,z)
@@ -47,8 +60,8 @@ def akari(t):
      (0,CP),
      (.10,pose(**{**CP,'pos':np.array([-8.72,.52,1.12]),'yaw':-40,'pitch':0,'bend':10,'twist':26,'hL':(-.32,.40,.05),'hR':(-.10,-.48,.05),'hb':8})),
      (.26,pose(pos=(-8.30,.50,.90),yaw=-20,pitch=12,fL=(.20,.04,-.76),fR=(-.30,-.04,-.62),tR=45,hL=(-.15,.42,-.15),hR=(.15,-.34,-.15),twist=10,bend=8,hb=-6)),
-     (.42,pose(pos=(D[0]-.92,D[1]+.12,.86),yaw=-40,pitch=20,roll=26,spin=-18,fL=(-.22,.02,-.72),fR=(-.52,-.16,-.42),tL=40,tR=45,hL=(.28,.42,.10),hR=(-.34,-.38,.08),twist=26,bend=2,hb=-10,kR=(.8,-.6,0))),
-     (.55,pose(pos=D+np.array([-.38,.05,.02]),yaw=-34,pitch=14,roll=54,spin=-14,fL=(-.10,.02,-.70),fR=(-.42,-.30,-.30),tL=50,tR=48,hL=(.24,.46,.20),hR=(-.30,-.46,.05),twist=20,bend=4,hb=-4,kR=(.8,-1,.1))),
+     (.42,pose(pos=(D[0]-1.18,D[1]+.12,.86),yaw=-40,pitch=6,roll=26,spin=-18,fL=(-.22,.02,-.72),fR=(-.52,-.16,-.42),tL=40,tR=45,hL=(.28,.42,.10),hR=(-.34,-.38,.08),twist=26,bend=2,hb=-10,kR=(.8,-.6,0))),
+     (.55,pose(pos=D+np.array([-.52,.05,.02]),yaw=-34,pitch=14,roll=54,spin=-14,fL=(-.10,.02,-.70),fR=(-.42,-.30,-.30),tL=50,tR=48,hL=(.24,.46,.20),hR=(-.30,-.46,.05),twist=20,bend=4,hb=-4,kR=(.8,-1,.1))),
      (.66,pose(pos=D,**VP)),
      (.78,pose(pos=D+np.array([.22,.02,-.02]),yaw=2,roll=74,pitch=10,spin=48,twist=-46,bend=22,fR=(.66,.40,-.12),tR=44,fL=(-.40,.0,-.44),tL=50,hL=(.0,.44,.24),hR=(-.42,-.22,.05),hb=4,kR=(.4,-1,.2))),
      (1.05,pose(pos=(D[0]+.62,D[1]+.12,.42),yaw=10,roll=80,pitch=16,spin=40,twist=-20,bend=14,fR=(.50,.10,-.55),tR=35,fL=(-.10,0,-.70),tL=45,hL=(.32,.34,.10),hR=(.25,-.25,-.1),hb=-6)),
@@ -58,11 +71,11 @@ def akari(t):
 GP=np.array([.0,2.85,2.02]);TG=.30
 def ball(t):
     if t<0:
-        if t<-.45:
+        if t<-.63:
             f=(t+.45)%.75/.75;d=diego(t)['pos'];x=d[0]+.75+.9*math.sin(math.pi*f);return np.array([x,B0[1]-.28,.13]),x*1.2
-        x=B0[0]-.95*(-t/.45);return np.array([x,B0[1]-.28*(-t/.45),.13]),x*1.2
+        k=.95*(-t/.45);return np.array([B0[0]-k*.10,B0[1]-k,.13]),-k*1.2
     if t<TC:
-        u=t/TC;p=B0+(BC-B0)*u;p[2]+=4.9*TC*TC*u*(1-u)*.62;p[0]+=2.6*4*u*(1-u)*.55;return p,t*2.5
+        u=t/TC;p=B0+(BC-B0)*u;p[2]+=4.9*TC*TC*u*(1-u)*.62;p[0]-=3.2*u*(1-u);return p,t*2.5
     if t<TV:
         s=t-TC;h=TV-TC;u=s/h;p=BC+(V-BC)*u;vz=(V[2]-BC[2]+2.6*h*h)/h;p[2]=BC[2]+vz*s-2.6*s*s;return p,t*1.2
     u=(t-TV)/TG

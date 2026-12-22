@@ -156,7 +156,7 @@ def c2(u,d):
 def c3(u,d):
     t=.05+u*.72;p=akari(t)['pos'];x=u/d;c=Cam((p[0]+lerp(5.2,3.4,x),p[1]-lerp(2.6,1.5,x),lerp(.5,.8,x)),(p[0]+.2,p[1],.98),40,.05)
     im,_,_=scene(c,t,[actor('akari',akari(t),rim=.9,sway=(-.35,.05,.1)),actor('def',defender(0,t)),actor('def',{**defender(0,t+.21),'pos':defender(0,t+.21)['pos']+np.array([-1.6,-2.9,0])},num=3)],au=[(0,BLUE,.6)],bt=False,wallt=u+3)
-    im=speed(im,u,-.03,.35,3);return card(im,u-.2,'AKARI',9,'ATACANTE',BLUE) if u>.2 else im
+    im=speed(im,u,-.03,.35,3);return card(im,u-.2,'AKARI CHIBIAKA',9,'ATACANTE',BLUE) if u>.2 else im
 def warp(u,K):return float(np.interp(u,[k[0] for k in K],[k[1] for k in K]))
 def foottrail(who,t,n=14,d=.16,key='toeR',ink_='kR'):
     P,Q=[],[]
@@ -165,9 +165,9 @@ def foottrail(who,t,n=14,d=.16,key='toeR',ink_='kR'):
     return P,Q
 def c4(u,d):
     t=warp(u,[(0,-.62),(.35,-.26),(.95,-.035),(1.0,0),(1.08,.0),(1.2,.06),(1.45,.24),(1.75,.42)]);x=u/d;h=u-1.0;sh=shake(u,.05*math.exp(-h*6)) if h>0 else (0,0)
-    c=Cam((-10.0+sh[0]+.3*x,-25.5+.2*x+sh[1],lerp(.35,.55,x)),(-12.7+.2*x,-27.05,lerp(.78,.9,x)),46,.07);sq=(np.array([.2,1,.4]),1.35) if 0<=h<.1 else None
-    im,ids,_=scene(c,t,[actor('diego',diego(t),1 if h>-.1 else 0,rim=1.1)],au=[(0,PINK,.65+.5*ease(u/.95))],sq=sq,wallt=u,withgoal=False,lt=(.6,.3,.8))
-    if t>-.14:P,Q=foottrail(diego,t);im=screen(im,ribbon(c,P,Q,PINK))
+    c=Cam((-15.0+sh[0]-.2*x,-25.45+.2*x+sh[1],lerp(.35,.55,x)),(-12.6,-27.05+.25*x,lerp(.78,.9,x)),46,-.07);sq=(np.array([.05,1,.4]),1.35) if 0<=h<.1 else None
+    im,ids,_=scene(c,t,[actor('diego',diego(t),1 if h>-.1 else 0,rim=1.1)],au=[(0,PINK,.65+.5*ease(u/.95))],sq=sq,wallt=u,withgoal=False,lt=(-.6,.5,.8))
+    if t>-.14:P,Q=foottrail(diego,t,key='toeL',ink_='kL');im=screen(im,ribbon(c,P,Q,PINK))
     bx,by,_=c.p(B0)[0]
     if .3<u<1:im=screen(im,(np.exp(-np.hypot(XX-bx,YY-by)/(60+90*u))*.7*u)[...,None]*PINK);im=screen(im,lightning(u,PINK,[((bx,by),(bx-420,by-500)),((bx,by),(bx+480,by-350))],1,.2,4,2)*(u>.6))
     if h>=-.001:
@@ -202,7 +202,7 @@ def c7(u,d):
         im=ca(im,6*math.exp(-h*8))
     return im
 def c8(u,d):
-    t=TC+warp(u,[(0,.30),(.35,.44),(1.05,.585),(1.25,.655),(1.3,.66),(1.40,.665),(1.62,.76),(2.0,.95)]);h=u-1.3;x=min(u/1.3,1);e=ease(x);sh=shake(u,.05*math.exp(-h*5)) if h>0 else shake(u,.006*x);ang=lerp(-.85,-1.47,e);R=lerp(3.9,2.75,e);T=mot.VPOS+np.array([lerp(-.35,.32,e),lerp(.1,.18,e),0])
+    t=TC+warp(u,[(0,.30),(.35,.44),(1.05,.585),(1.25,.655),(1.3,.66),(1.40,.665),(1.62,.76),(2.0,.95)]);h=u-1.3;x=min(u/1.3,1);e=ease(x);sh=shake(u,.05*math.exp(-h*5)) if h>0 else shake(u,.006*x);ang=lerp(-1.1,-1.47,e);R=lerp(3.9,2.75,e);T=mot.VPOS+np.array([lerp(-.35,.32,e),lerp(.1,.18,e),0])
     c=Cam((T[0]+R*math.cos(ang),T[1]+R*math.sin(ang)+sh[0],lerp(1.0,.42,e)+sh[1]),(T[0],T[1],lerp(1.15,1.0,e)),46,lerp(-.05,.12,e));sq=(np.array([1,.2,.1]),.72) if 0<=h<.1 else None
     im,ids,_=scene(c,t,[actor('akari',akari(t),1,rim=1.25,sway=(-.12,.10,.12*x))],au=[(0,BLUE,.7+.6*e)],sq=sq,wallt=u*.5,withgoal=False,lt=(.7,-.35,.65),blur=3.5)
     im=im if h>0 else im*lerp(1,.82,e)+0;q=c.p(ball(t)[0])[0];b=c.p(VPT)[0]
@@ -247,7 +247,7 @@ def c13(u,d):
     im=screen(im,embers(u,PINK,40,8)*(1-m)+embers(u,BLUE,40,9)*m);im=im*(1-.85*np.clip((YY-H*.62)/(H*.22),0,1))[...,None]
     if u>.35:
         s=lerp(2.2,1,out((u-.35)/.15))
-        for x,n,nm,rl,c in((W*.25,'10','DIEGO GONZALEZ','ASSISTÊNCIA',PINK),(W*.75,'9','AKARI','GOL',BLUE)):im=text(im,n,x,H-265,200*s,c,stroke=10,shear=.14);im=text(im,nm,x,H-135,62,stroke=5,shear=.1);im=text(im,rl,x,H-70,46,(.85,.8,.82),font=B,stroke=3)
+        for x,n,nm,rl,c in((W*.25,'10','DIEGO GONZALEZ','ASSISTÊNCIA',PINK),(W*.75,'9','AKARI CHIBIAKA','GOL',BLUE)):im=text(im,n,x,H-265,200*s,c,stroke=10,shear=.14);im=text(im,nm,x,H-135,62,stroke=5,shear=.1);im=text(im,rl,x,H-70,46,(.85,.8,.82),font=B,stroke=3)
     return screen(im,np.full_like(im,max(0,1-u*5)))*min(1,(d-u)/.35)
 SH=[(c1,1.75),(c2,1.0),(c3,1.5),(c4,1.75),(c5,1.5),(c6,.875),(c7,1.875),(c8,2.0),(c9,.625),(c10,1.0),(c11,1.25),(c12,2.625),(c13,2.25)]
 A.SH=SH;A.T=[0]
