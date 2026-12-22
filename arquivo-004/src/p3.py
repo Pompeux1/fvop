@@ -1,9 +1,10 @@
-"""BACKROOMS, PARTE 3 (preview): you answer. POV, about 1:15, interactive ending.
+"""BACKROOMS, PARTE 3: A LIGAÇÃO. You answer. POV, about 2:40, interactive ending.
 
 Beats: you press "Atender" with NÃO ATENDE dug into the wall behind the phone; the vote; the title; the hum of
-the lights on the line; a breath; your own shout from Part 1; the yellow room where you shouted it; the call
-timer runs backwards from 02:40; you try to warn yourself, and it is word for word the voice behind the door
-of Part 2; the call drops; black; the whisper at your ear; the one with no face; the choice card.
+the lights on the line; a breath; your own shout from Part 1. The call timer runs backwards: it is a countdown.
+On the line your past self does it all again (the frames are the real ones of Parts 1 and 2). You shout at him to
+open the door: word for word the voice behind the door. He takes the dark, like you did. Behind his steps there are
+other steps. Ten seconds: somebody else speaks into the phone. The call drops; the glass; the whisper; the reveal.
 """
 import math
 import os
@@ -14,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import look
 import creature
+import edges
+import full
 import p2
 import props
 import ray
@@ -32,6 +35,22 @@ def A(i):
 
 def Ae(i):
     return T.we(i, "p3_a")
+
+
+def B(i):
+    return T.w(i, "p3_b")
+
+
+def Be(i):
+    return T.we(i, "p3_b")
+
+
+def C(i):
+    return T.w(i, "p3_c")
+
+
+def Ce(i):
+    return T.we(i, "p3_c")
 
 
 def S(n):
@@ -53,21 +72,43 @@ T_GRITO, T_GRITO_E = S(5), Se(5)
 T_MEM = A(25) - 0.1                # the yellow room
 T_BACK = S(8) - 0.15
 T_HOURS = A(41)
-T_WARN = S(9) - 0.1
-T_VOLTA, T_VOLTA_E = S(10), Se(10)
-T_DOOR = S(10) + 1.53 - T.segs[10]["a"]    # "Não entra aí!": now you hear it from the other side
+T_STEPS = S(11) - 0.5              # his footsteps, on the line
+T_ROOM, T_CARPET, T_XMARK = B(21) - 0.1, B(24) - 0.05, B(28) - 0.05
+T_AGAIN = S(13) - 0.15
+T_LIGHTS = S(14) - 0.15
+T_RUN = B(48) - 0.1
+T_KNOW = S(15) - 0.25
+T_PATH1, T_PATH2 = B(57) - 0.1, B(61) - 0.05
+T_INDARK = S(16) - 0.15            # "E você sabe o que tem no escuro"
+T_SHOUT = B(72) - 0.1
+T_PORTA, T_PORTA_E = S(17), Se(17)
+T_PCUT = T_PORTA + 1.0             # set below: the breath before "abre a porta"
+T_CHOOSE = S(18) - 0.15
+T_WARN = S(19) - 0.1
+T_VOLTA, T_VOLTA_E = S(20), Se(20)
+T_DOOR = S(20) + 1.53 - T.segs[20]["a"]    # "Não entra aí!": and now from where you heard it, in Part 2
+T_UNDER = S(21) - 0.1
 T_WAS = A(60) - 0.05               # "Era você": the door is open, and it is you, on the phone
-T_DROP = S(14) - 0.2
+T_HALT = S(24) - 0.3               # he stops
+T_GOES = S(25) - 0.1
+T_ONLY = S(26) - 0.15
+T_FOLLOW = S(27) - 0.35            # from behind: him, and what walks behind him
+T_NEVER = C(39)
+T_TEN = S(29) - 0.15
+T_THANKS, T_THANKS_E = S(31), Se(31)
+T_DROP = S(32) - 0.2
 T_ENDED = A(66)
 T_OFF = A(69) + 0.1
-T_WHISPER, T_WHISPER_E = S(16), Se(16)
+T_WHISPER, T_WHISPER_E = S(34), Se(34)
 T_GLASS_E = A(70) - 0.1            # until then, something is reflected in the dead screen
 T_FACE = T_WHISPER_E + 0.45        # the screen lights once more: it smiles; closer, the mouth opens; it comes
 FA, FB, FC = 1.35, 0.62, 0.62      # the three flashes, 0.10 s of black between them
 T_FB = T_FACE + FA + 0.10
 T_FC = T_FB + FB + 0.08
 T_FACE_E = T_FC + FC
-T_CARD = S(17) - 0.25
+T_CARD = S(35) - 0.25
+_q = edges.silence("porta_pov", 3)
+T_PCUT = T_PORTA + (_q[0] + _q[1]) / 2 - T.segs[17]["a"]
 
 _C = {}
 
@@ -95,7 +136,28 @@ def level(t):
         return 0.10 + 0.03 * math.sin(t * 40)                 # the hum
     if T_BREATH - 0.3 <= t < T_GRITO:
         return 0.05 + 0.3 * max(0.0, math.sin((t - T_BREATH) * 2 * PI / 1.7)) ** 2
-    return 0.05
+    near = [math.exp(-(t - s) * 11) for s in line_steps() if 0 <= t - s < 0.4]
+    if T_TEN + 0.8 <= t < T_THANKS:                                          # somebody breathing right on the microphone
+        near.append(0.55 * max(0.0, math.sin((t - T_TEN) * 2 * PI / 2.1)) ** 2)
+    return 0.05 + 0.62 * max(near, default=0.0)
+
+
+def _walk(t0, t1, period):
+    return [t0 + i * period for i in range(int((t1 - t0) / period) + 1)]
+
+
+def line_steps():
+    """His footfalls, heard down the line (picture and sound share these)."""
+    if "steps" not in _C:
+        _C["steps"] = (_walk(T_STEPS, T_LIGHTS + 0.6, 0.56) + _walk(T_RUN, T_INDARK, 0.31) + _walk(T_CHOOSE, T_WARN + 0.4, 0.30)
+                       + _walk(T_HALT - 0.1, C(4), 0.33) + _walk(T_GOES, T_NEVER - 0.1, 0.60))
+    return _C["steps"]
+
+
+def other_steps():
+    """And what walks behind him: the same rhythm, a breath late. One step more than he takes."""
+    a = [s + 0.17 for s in _C.get("steps") or line_steps() if T_ONLY + 1.5 < s < T_NEVER]
+    return a + [a[-1] + 0.95]
 
 
 def caller_img():
@@ -255,16 +317,18 @@ GLASS = dict(open=0.0, tilt=0.14, dist=3.6, key=0.8, ss=0.4)
 def whisper_pose(t):
     """Its mouth moves with the words at your ear."""
     lv = envelope("sussurro")
-    sg = T.segs[16]
+    sg = T.segs[34]
     o = 0.0
-    if sg["t"] - 0.1 <= t < Se(16) + 0.1:
+    if sg["t"] - 0.1 <= t < Se(34) + 0.1:
         o = clamp(float(np.interp((sg["a"] + t - sg["t"]) * 50, np.arange(len(lv)), lv)))
     return dict(open=0.05 * round(o * 4), tilt=-0.12, yaw=-0.55, dist=2.7, camy=-0.30, key=0.7, rim=0.9, ss=0.5)
 
 
 def poses():
     """Every distinct drawing the preview needs."""
-    out = [STILL, GLASS] + [dict(whisper_pose(0), open=0.05 * i) for i in range(5)]
+    out = [dict(open=0.0, tilt=0.10, dist=9.0, camy=-1.35, key=0.45, rim=0.15, ss=0.7), STILL, GLASS] + [dict(whisper_pose(0), open=0.05 * i) for i in range(5)]
+    for i in range(int(T_NEVER * 30), int(T_TEN * 30) + 1):
+        out.append(back_pose(i / 30))
     f = int(T_FACE * 30)
     while f / 30 < T_FACE_E:
         out.append(pose(f / 30))
@@ -317,8 +381,173 @@ def card(t, frame):
 
 # ============================================================================ frame
 def timer(t):
-    """The call timer starts at 02:40 and runs backwards."""
-    return max(0, 160 - int(max(0.0, t - T_ANSWER)))
+    """The call timer: 02:40 when you answer, 00:10 at "dez segundos", 00:00 when the line dies."""
+    s9 = S(9)
+    v = np.interp(t, [T_ANSWER, s9, T_ENDED - 10, T_ENDED], [160, 160 - (s9 - T_ANSWER), 10, 0])
+    return max(0, int(math.ceil(v - 0.02)))
+
+
+LABEL = {1: "PARTE 1", 2: "PARTE 2"}
+
+
+def past(t, frame, part, t0, src, speed=1.0, gain=1.0):
+    """The same frames you already lived: Part 1 or 2 at `src`, seen again while he walks into them."""
+    mod = full if part == 1 else p2
+    tt = src + (t - t0) * speed
+    im, fx, _ = mod.frame_image(tt, int(tt * 30))
+    if gain != 1:
+        im = Image.fromarray(np.clip(np.asarray(im, np.float32) * gain, 0, 255).astype(np.uint8))
+    im = im.convert("RGB")
+    text_c(im, LABEL[part], 250, 58, (255, 240, 200), path=ANTON, spacing=10, stroke=4)
+    if t - t0 < 0.13 or np.random.default_rng(frame // 3).random() < 0.07:
+        im = glitch(im, 0.5, frame)
+    fx = dict(fx, grain=1.5)
+    return im, fx, False
+
+
+def walker_img(step):
+    """You from behind, mid-stride, black against your own torch."""
+    key = "walker%d" % step
+    if key not in _C:
+        k = 3
+        m = Image.new("L", (300 * k, 820 * k), 0)
+        d = ImageDraw.Draw(m)
+        cap = lambda a, b, r0, r1: props.capsule(d, (a[0] * k, a[1] * k), (b[0] * k, b[1] * k), r0 * k, r1 * k)
+        s = 1 if step else -1
+        cap((150, 86), (150, 112), 44, 44)
+        cap((150, 130), (150, 165), 36, 52)
+        cap((92, 200), (208, 200), 34, 34)
+        cap((150, 220), (150, 430), 72, 62)
+        cap((82, 205), (64, 335), 30, 24)
+        cap((64, 335), (78 + 6 * s, 450), 23, 16)
+        cap((218, 205), (238, 330), 30, 24)
+        cap((238, 330), (206, 402), 23, 16)
+        a, b = (0, 34) if step else (34, 0)
+        cap((124, 440), (120, 620 - a / 2), 34, 27)
+        cap((120, 620 - a / 2), (118, 780 - a), 26, 19)
+        cap((176, 440), (180, 620 - b / 2), 34, 27)
+        cap((180, 620 - b / 2), (184, 780 - b), 26, 19)
+        cap((118, 796 - a), (110, 800 - a), 17, 14)
+        cap((184, 796 - b), (192, 800 - b), 17, 14)
+        _C[key] = props.lit(props.melt(m, 5 * k).resize((300, 820), Image.LANCZOS), (24, 26, 34), light=(0, -0.7), depth=9, amb=0.25)
+    if "halo" not in _C:
+        yy, xx = np.mgrid[0:400, 0:400].astype(np.float32)
+        r = np.sqrt((xx - 200) ** 2 + ((yy - 200) * 1.0) ** 2) / 200
+        al = np.clip(1 - r, 0, 1) ** 2.2 * 255
+        _C["halo"] = Image.fromarray(np.dstack([np.full_like(al, 255), np.full_like(al, 226), np.full_like(al, 150), al]).astype(np.uint8), "RGBA")
+    return _C[key], _C["halo"]
+
+
+BACK = dict(az=PI, dist=4.7, camy=-0.75, key=0.26, rim=0.6, ss=0.55)
+
+
+def back_pose(t):
+    """Its head comes round, on twos, after "nunca foi eco"."""
+    u = max(0.0, min(1.0, round((t - T_NEVER - 0.35) * 12) / 12 / 1.1))
+    return dict(BACK, yaw=-1.9 * ease_in(u), tilt=0.10 * u)
+
+
+def follow(t, frame):
+    """Not your eyes any more. Whoever is looking stands behind both of you."""
+    n = sum(1 for s in line_steps() if s <= t)
+    last = max([s for s in line_steps() if s <= t], default=t)
+    u = seg(t, T_FOLLOW, T_TEN, lambda q: q)
+    c = breathe(t, dict(x=42.5, y=lerp(22.4, 20.6, u), ang=NORTH, z=STAND + 0.02, pitch=-46, roll=0.0, fov=50), 0.7)
+    wy = lerp(18.3, 15.0, u)
+    body, halo = walker_img(n % 2)
+    bob = 0.012 * math.exp(-(t - last) * 9)
+    spr = [dict(x=42.5, y=wy - 0.35, h=1.05, img=halo, alpha=0.75, emissive=True), dict(x=42.5 + 0.02 * math.sin(t * 2), y=wy, h=0.86 - bob, img=body, alpha=1.0)]
+    tor = dict(k=1.5, cx=0.5, cy=0.56, sig=0.20, d0=3.2, col=(255, 236, 190), cap=0.85)
+    wd = p2.worlds()["open"]
+    I = p2.intensities(1e3, "open") * 0.0
+    im = to_1x(ray.render(wd, c, I, sprites=spr, fogk=0.10, torch=tor, exposure=1.7), c)
+    e = seg(t, C(29) - 0.2, C(30) + 0.7, ease_out)                            # it steps in from the left, between you and him
+    if e > 0:
+        ph = [s for s in other_steps() if s <= t]
+        k = math.exp(-(t - ph[-1]) * 7) if ph else 0.0
+        f = creature.get(**back_pose(t))
+        a = np.asarray(f).astype(np.float32)
+        f = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+        im = im.convert("RGB")
+        im.paste(f, (int(lerp(-1050, -345, e) + 12 * math.sin(len(ph) * PI)), int(150 + 14 * k)), f)
+    return im
+
+
+def story(t, frame, fx):
+    """Everything between the timer and the last ten seconds that is not the phone. None: show the phone."""
+    if T_ROOM <= t < T_CARPET:
+        return past(t, frame, 1, T_ROOM, 61.2)
+    if T_CARPET <= t < T_XMARK:
+        return past(t, frame, 1, T_CARPET, 115.4)
+    if T_XMARK <= t < T_AGAIN:
+        return past(t, frame, 1, T_XMARK, 99.6)
+    if T_LIGHTS <= t < T_RUN:
+        return past(t, frame, 1, T_LIGHTS, full.T_OFF0 - 0.5)
+    if T_RUN <= t < T_KNOW:
+        return past(t, frame, 1, T_RUN, full.T_RUN0 + 0.2)
+    if T_PATH1 <= t < T_PATH2:
+        return past(t, frame, 1, T_PATH1, full.T_LEFT + 0.35, gain=1.9)
+    if T_PATH2 <= t < T_INDARK:
+        return past(t, frame, 1, T_PATH2, full.T_RIGHT + 0.4)
+    if T_INDARK <= t < T_SHOUT:                                              # two points of light at the end of the dark
+        im = dark(t, breathe(t, dict(x=42.5, y=21.5, ang=NORTH, z=STAND, pitch=-46, roll=0.0, fov=50)), k=0.0, door_k=0.0)
+        f = creature.get(open=0.0, tilt=0.10, dist=9.0, camy=-1.35, key=0.45, rim=0.15, ss=0.7)
+        a = np.asarray(f).astype(np.float32)
+        v = seg(t, T_INDARK + 0.2, T_INDARK + 1.1)
+        a[..., :3] *= 0.42 * v
+        f = Image.fromarray(a.astype(np.uint8), "RGBA")
+        im = im.convert("RGB")
+        im.paste(f, (0, 0), f)
+        lay = Image.new("RGB", (W, H))                                        # its eyes find the light before you find it
+        d = ImageDraw.Draw(lay)
+        for sx in (-0.246, 0.246):
+            X, Y, Z = sx * math.cos(0.10) - 1.44 * math.sin(0.10), -1.35 + 1.44 * math.cos(0.10) + sx * math.sin(0.10), 0.45
+            q = W / (9.0 - Z) / 0.92
+            ex, ey = W / 2 + X * q, H / 2 - (Y + 1.35) * q
+            d.ellipse((ex - 3, ey - 3, ex + 3, ey + 3), fill=(235, 242, 255))
+        glow = lay.filter(ImageFilter.GaussianBlur(9)).point(lambda q_: min(255, q_ * 5))
+        im = Image.fromarray(np.clip(np.asarray(im, np.float32) + (np.asarray(lay, np.float32) + np.asarray(glow, np.float32) * 0.8) * v, 0, 255).astype(np.uint8))
+        return im, fx, False
+    if T_PCUT <= t < T_CHOOSE:                                               # "abre a porta!": from where you heard it
+        r = past(t, frame, 1, T_PCUT, full.T_TOWARD + 0.6)
+        hit = sum(math.exp(-(t - h) * 16) for h in door_hits() if t >= h)
+        r[1]["shake"] = (7 * hit * math.sin(t * 90), 5 * hit * math.cos(t * 80))
+        return r
+    if T_CHOOSE <= t < T_WARN:
+        return past(t, frame, 2, T_CHOOSE, p2.T_RUN0 + 0.05, speed=0.5, gain=2.0)
+    if T_DOOR <= t < T_UNDER:
+        return past(t, frame, 2, T_DOOR, p2.T_VOICE + 1.4, gain=2.0)
+    if T_UNDER <= t < T_HALT:                                                # ---- the other side of the door
+        was = t >= T_WAS
+        if not was:
+            y = lerp(23.4, 24.9, seg(t, T_UNDER, T_WAS, lambda q: q))
+            c = breathe(t, dict(x=42.5, y=y, ang=SOUTH, z=STAND, pitch=-34, roll=0.0, fov=52), 0.6)
+            im = dark(t, c, k=0.0, world="closed", junction=True)
+            hit = sum(math.exp(-(t - h) * 16) for h in door_hits() if t >= h)
+            fx["shake"] = (7 * hit * math.sin(t * 90), 5 * hit * math.cos(t * 80))
+            if t < T_UNDER + 0.12:
+                im = glitch(im, 0.6, frame)
+        else:
+            body, halo = caller_img()
+            z = seg(t, T_WAS, T_HALT, lambda q: q)
+            c = breathe(t, dict(x=42.5, y=lerp(23.5, 24.25, z), ang=SOUTH, z=STAND, pitch=-34, roll=0.0, fov=52), 0.6)
+            spr = [dict(x=42.5, y=26.15, h=0.86, img=body, alpha=1.0), dict(x=42.5, y=26.149, h=0.86, img=halo, alpha=0.95, emissive=True)]
+            im = dark(t, c, k=0.0, sprites=spr, door_k=1.35)
+            if t < T_WAS + 0.1:
+                fx["flash"] = 0.3
+            if t < T_WAS + 0.16:
+                im = glitch(im, 0.6, frame)
+        return im, fx, False
+    if T_GOES <= t < T_ONLY:
+        return past(t, frame, 2, T_GOES, p2.T_WALK + 0.8, gain=1.35)
+    if T_FOLLOW <= t < T_TEN:
+        if t > T_TEN - 0.10:
+            return Image.new("RGB", (W, H)), dict(fx, grain=0.6), False
+        im = follow(t, frame)
+        if t < T_FOLLOW + 0.12:
+            im = glitch(im, 0.6, frame)
+        return im, dict(fx, grain=1.1), False
+    return None
 
 
 def frame_image(t, frame):
@@ -339,24 +568,35 @@ def frame_image(t, frame):
         return vote(t, frame), dict(fx, bloom=0.5), False
     if t < T_CALL:
         return title(t, frame), fx, False
-    if t < T_MEM or T_BACK <= t < T_DOOR:                                    # ---- on the line
-        warn = T_WARN <= t
-        if t < T_MEM:
+    if T_STEPS <= t < T_DROP or T_DOOR <= t < T_DROP:
+        r = story(t, frame, fx)
+        if r is not None:
+            return r
+    if t < T_MEM or T_BACK <= t < T_DROP:                                    # ---- on the line
+        base = [s for s in (T_CALL, T_BACK, T_STEPS, T_AGAIN, T_KNOW, T_SHOUT, T_WARN, T_HALT, T_ONLY, T_TEN) if s <= t][-1]
+        shout = T_PORTA <= t < T_PCUT or T_VOLTA <= t < T_DOOR
+        if base == T_CALL:
             zoom = lerp(0.98, 1.2, seg(t, T_CALL, T_MEM))
-        elif not warn:
-            zoom = lerp(1.0, 1.55, seg(t, T_BACK, T_HOURS + 0.9))              # into the timer
-        else:
+        elif base == T_BACK:                                                 # into the timer
+            zoom = lerp(1.0, 1.5, seg(t, T_BACK, T_HOURS + 0.9)) + 0.45 * seg(t, S(9) - 0.2, T_STEPS)
+        elif base == T_TEN:
+            zoom = lerp(1.75, 1.5, seg(t, T_TEN, T_THANKS)) + 0.10 * seg(t, T_THANKS, T_DROP, lambda q: q)
+        elif base in (T_SHOUT, T_WARN):
             zoom = 1.12
+        else:
+            zoom = 1.0 + 0.05 * seg(t, base, base + 4, lambda q: q)
         lv = level(t)
         im = dark(t, wall_cam(t, y=4.0 + 0.5 * seg(t, T_CALL, T_MEM)), k=1.0)
-        dy = 420 * (zoom - 1.0) if t >= T_BACK and not warn else 0
-        shake = lv * (9 if t >= T_VOLTA else 5) if (T_GRITO <= t < T_GRITO_E or t >= T_VOLTA) else 0
+        dy = 420 * (zoom - 1.0) if zoom > 1.21 else (0 if base != T_BACK else 420 * (zoom - 1.0))
+        shake = lv * (9 if shout else 5) if (T_GRITO <= t < T_GRITO_E or shout or T_THANKS <= t < T_THANKS_E) else 0
         im = props.draw_phone(im, t, props.screen(t, "call", sec=timer(t), level=lv), scale=zoom, dy=dy,
                               dx=shake * math.sin(t * 95), rot=None if zoom < 1.3 else -4)
         if shake:
             fx["shake"] = (shake * math.sin(t * 71), shake * math.cos(t * 63))
-        if T_BACK <= t < T_BACK + 0.12:
+        if base != T_CALL and t < base + 0.12:
             im = glitch(im, 0.7, frame)
+        if t >= T_THANKS and np.random.default_rng(frame // 2).random() < 0.10 + 0.25 * seg(t, T_THANKS, T_DROP, lambda q: q):
+            im = glitch(im, 0.5, frame)
         return im, fx, False
     if t < T_BACK:                                                           # ---- the memory: Part 1, awake, shouting
         wd = memory_world()
@@ -374,27 +614,6 @@ def frame_image(t, frame):
         fx["grain"] = 1.5
         if t < T_MEM + 0.1:
             fx["flash"] = 0.35
-        return im, fx, False
-    if t < T_DROP:                                                           # ---- the other side of the door
-        was = t >= T_WAS
-        if not was:
-            y = lerp(23.4, 24.9, seg(t, T_DOOR, T_WAS, lambda q: q))
-            c = breathe(t, dict(x=42.5, y=y, ang=SOUTH, z=STAND, pitch=-34, roll=0.0, fov=52), 0.6)
-            im = dark(t, c, k=0.0, world="closed", junction=True)
-            hit = sum(math.exp(-(t - h) * 16) for h in door_hits() if t >= h)
-            fx["shake"] = (7 * hit * math.sin(t * 90), 5 * hit * math.cos(t * 80))
-            if t < T_DOOR + 0.12:
-                im = glitch(im, 0.6, frame)
-        else:
-            body, halo = caller_img()
-            z = seg(t, T_WAS, T_DROP, lambda q: q)
-            c = breathe(t, dict(x=42.5, y=lerp(23.5, 24.25, z), ang=SOUTH, z=STAND, pitch=-34, roll=0.0, fov=52), 0.6)
-            spr = [dict(x=42.5, y=26.15, h=0.86, img=body, alpha=1.0), dict(x=42.5, y=26.149, h=0.86, img=halo, alpha=0.95, emissive=True)]
-            im = dark(t, c, k=0.0, sprites=spr, door_k=1.35)
-            if t < T_WAS + 0.1:
-                fx["flash"] = 0.3
-            if t < T_WAS + 0.16:
-                im = glitch(im, 0.6, frame)
         return im, fx, False
     if t < T_GLASS_E:                                                        # ---- the call drops, the screen dies
         on = 1 - seg(t, T_OFF, T_OFF + 0.1)
@@ -455,7 +674,7 @@ def frame_image(t, frame):
 
 def door_hits():
     """The pounding on the door (picture and sound share these): never on top of a word."""
-    return [T_VOLTA_E + 0.02, T_VOLTA_E + 0.26, T_VOLTA_E + 0.50]
+    return [T_PORTA_E + 0.02, T_PORTA_E + 0.26, T_PORTA_E + 0.50]
 
 
 def render_frame(f):

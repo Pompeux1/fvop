@@ -718,6 +718,19 @@ def place_line(voice, path, trim, comp, sg, narr):
         far = np.concatenate([band(v[cut:], 200, 1700), pad])
         far = echo(far, (0.11, 0.23, 0.38, 0.6), (0.35, 0.22, 0.12, 0.07), 1500)
         place(voice, level(far, narr - 1.5), sg["t"] + cut / SR)
+    elif sg["take"] == "porta_pov":
+        # you, shouting into the phone; and from the breath on, what he hears: the voice behind the door of Part 1
+        q0, q1 = edges.silence("porta_pov", 3)
+        cut = int(((q0 + q1) / 2 - sg["a"]) / sg["tempo"] * SR)
+        near = v[:cut] * env(cut, [(0, 1), (cut / SR - 0.03, 1), (cut / SR, 0)])[:, None]
+        place(voice, level(echo(np.concatenate([near, pad]), (0.05, 0.11), (0.16, 0.08), 3000), narr + 0.5), sg["t"])
+        far = echo(np.concatenate([band(v[cut:], 180, 2400), pad]), (0.09, 0.19, 0.31), (0.25, 0.14, 0.07), 1800)
+        place(voice, level(far, narr - 1.5) * np.array([0.85, 1.15], np.float32), sg["t"] + cut / SR)
+    elif sg["take"] == "obrigado":              # not him: on the same line, far too close to the microphone
+        low = decode(path, trim + "asetrate=%d,aresample=%d,atempo=1.25,highpass=f=70,lowpass=f=900," % (int(SR * 0.8), SR) + comp)
+        k = min(len(v), len(low))
+        v = level(on_line(v[:k]), narr) + level(low[:k], narr - 13)
+        place(voice, level(v, narr - 0.5), sg["t"])
     else:                                       # the whisper: dry, hard to the left ear
         place(voice, level(v, narr - 1.0) * np.array([1.32, 0.38], np.float32), sg["t"])
 
@@ -756,8 +769,10 @@ def design_p3(amb, n, dur, C):
         place(amb, h * env(h.shape[0], [(0, 0), (0.08, 1), (d_ - 0.1, 1), (d_, 0)])[:, None], t0, db(g))
     place(amb, stereo(band(click(0.03), 900, 5000)), M.T_CALL + 0.1, db(-24))
     line_hum(A(9) - 0.35, A(14), -21)
-    line_hum(A(14), M.T_MEM, -26)
-    line_hum(M.T_BACK, M.T_DOOR, -27)
+    line_hum(A(14), M.T_MEM, -29)
+    line_hum(M.T_BACK, M.T_STEPS, -28)
+    line_hum(M.T_STEPS, M.T_UNDER, -33)
+    line_hum(M.T_HALT, M.T_DROP, -33)
     ts, inh = M.T_BREATH - 0.3, False
     while ts < M.T_GRITO - 0.4:
         place(amb, stereo(on_line(breath(0.85, inhale=inh))), ts, db(-19))
@@ -775,20 +790,58 @@ def design_p3(amb, n, dur, C):
     # ---- it is you: the timer going backwards, a clock in the dark
     place(amb, iface(4), M.T_BACK, db(-22))
     place(amb, stereo(sub_hit(1.8, 34)), A(40), db(-14))
-    tk = math.ceil(M.T_BACK - M.T_ANSWER) + M.T_ANSWER
-    while tk < M.T_WARN:
-        place(amb, stereo(band(tick(), None, 2600)), tk, db(-25))
-        tk += 1.0
-    hb0, hb1 = M.T_BACK, M.T_OFF
-    place(amb, stereo(heartbeat(int((hb1 - hb0) / 0.72), 0.72)), hb0, db(-24))
-    place(amb, stereo(riser(M.T_VOLTA - M.T_WARN + 0.4, 150, 5000)), M.T_WARN - 0.3, db(-25))
+    for k in range(int(M.T_ENDED - M.T_BACK) + 1):     # on the second the number changes
+        tk = M.T_ENDED - k
+        if tk < M.T_STEPS or tk > M.T_TEN - 0.1:
+            place(amb, stereo(band(tick(), None, 2600)), tk, db(-25 if tk < M.T_STEPS else -23 + 0.5 * max(0, 10 - k)))
+    for h0, h1, per, g_ in ((M.T_BACK, M.T_STEPS, 0.80, -25), (M.T_RUN, M.T_UNDER, 0.52, -24), (M.T_TEN, M.T_OFF, 0.62, -23)):
+        place(amb, stereo(heartbeat(int((h1 - h0) / per), per)), h0, db(g_))
+    # ---- his footsteps, on the line; and in the rooms you remember, almost in the open
+    carpet = [decode(os.path.join(NAT, "Footstep/FootstepGrass0%d.wav" % i), "lowpass=f=2200,highpass=f=60") for i in (1, 2, 3, 4)]
+    line = [stereo(on_line(c.mean(1))) for c in carpet]
+    line = [x / (np.abs(x).max() + 1e-9) * np.abs(c).max() for x, c in zip(line, carpet)]
+    for i, ts in enumerate(M.line_steps()):
+        there = M.T_ROOM <= ts < M.T_AGAIN or M.T_LIGHTS <= ts < M.T_KNOW or M.T_PATH1 <= ts < M.T_INDARK or M.T_CHOOSE <= ts < M.T_WARN \
+            or M.T_GOES <= ts < M.T_ONLY or ts >= M.T_FOLLOW
+        place(amb, (carpet if there else line)[i % 4], ts, db(-23.5 if there else -21.5))
+    others = M.other_steps()
+    for i, ts in enumerate(others):                    # the ones behind: lower, wetter, on the left where it stands
+        g_ = np.interp(ts, [others[0], M.T_FOLLOW, M.T_NEVER], [-31, -23, -18]) if ts < M.T_NEVER else -13
+        place(amb, band(carpet[(i + 2) % 4], None, 900) * np.array([1.25, 0.5], np.float32), ts, db(float(g_)))
+    # ---- his lights go out, one bank after another; he runs
+    for i, dt in enumerate((0.55, 1.05, 1.5, 1.9, 2.25, 2.55)):
+        place(amb, stereo(clunk(), rng.uniform(-0.3, 0.3)), M.T_LIGHTS + dt, db(-32 + 1.2 * i))
+    panting(amb, M.T_RUN + 0.2, M.T_KNOW, 0.62, -29)
+    panting(amb, M.T_CHOOSE, M.T_WARN, 0.62, -29)
+    place(amb, stereo(cluster(M.T_SHOUT - M.T_PATH1 + 0.6, (41.2, 43.6, 61.7), trem=0.3)), M.T_PATH1, db(-28))
+    place(amb, stereo(cluster(M.T_SHOUT - M.T_INDARK, (73.4, 77.8, 103.8), trem=0.4)), M.T_INDARK, db(-27))
+    place(amb, stereo(sub_hit(1.4, 34)), M.T_INDARK - 0.1, db(-19))
+    place(amb, stereo(riser(M.T_PORTA - M.T_SHOUT, 150, 5000)), M.T_SHOUT, db(-25))
+    place(amb, stereo(sub_hit(1.6, 36)), T.we(81, "p3_b") + 0.05, db(-15))
+    place(amb, stereo(riser(M.T_VOLTA - M.T_WARN + 0.1, 150, 5000)), M.T_WARN - 0.1, db(-26))
+    # ---- he stops; he goes on; and what goes on behind him
+    place(amb, stereo(cluster(M.T_TEN - M.T_ONLY, (41.2, 43.6, 61.7), trem=0.2)), M.T_ONLY, db(-27))
+    place(amb, stereo(sub_hit(1.4, 34)), M.T_FOLLOW - 0.15, db(-20))
+    e_ = M.Ce(41)
+    place(amb, stereo(sting(1.6), -0.4), e_ + 0.05, db(-25))
+    for q in range(4):                                 # its neck
+        place(amb, stereo(band(click(0.02), 700, 5200), -0.5), e_ - 0.55 + 0.17 * q, db(-22))
+    place(amb, stereo(clunk()), M.T_TEN - 0.1, db(-20))
+    # ---- ten seconds: somebody breathes into the phone. it is not him
+    k = 1
+    while M.T_TEN + 2.1 * k + 1.0 < M.T_THANKS:
+        place(amb, stereo(on_line(breath(1.05, inhale=False))), M.T_TEN + 2.1 * k, db(-17))
+        k += 1
+    place(amb, stereo(cluster(M.T_DROP - M.T_THANKS + 0.6, (69.3, 73.4, 103.8), trem=0.5)), M.T_THANKS - 0.1, db(-26))
+    place(amb, stereo(sub_hit(1.8, 32)), M.T_THANKS - 0.35, db(-14))
+    place(amb, iface(1), M.T_THANKS_E + 0.1, db(-22))
     # ---- the other side of the door
-    place(amb, stereo(sub_hit(1.0, 46)), M.T_DOOR, db(-16))
+    place(amb, stereo(sub_hit(1.0, 46)), M.T_UNDER, db(-16))
     for t0 in M.door_hits():
         place(amb, stereo(band(knock(), None, 800), 0.1), t0, db(-14))
         place(amb, stereo(sub_hit(0.35, 60)), t0, db(-20))
-    place(amb, stereo(hum(M.T_WAS - M.T_DOOR)), M.T_DOOR, db(-31))
-    place(amb, stereo(cluster(M.T_DROP - M.T_DOOR + 0.8, (49.0, 51.9, 73.4, 77.8), trem=0.3)), M.T_DOOR, db(-25))
+    place(amb, stereo(hum(M.T_WAS - M.T_UNDER)), M.T_UNDER, db(-31))
+    place(amb, stereo(cluster(M.T_HALT - M.T_UNDER + 0.8, (49.0, 51.9, 73.4, 77.8), trem=0.3)), M.T_UNDER, db(-25))
     cr = decode(os.path.join(LIB, "kenney-rpg/creak2.ogg"), "asetrate=30000,aresample=48000,lowpass=f=1800")
     place(amb, cr, M.T_WAS - 0.45, db(-20))
     place(amb, stereo(sub_hit(2.2, 32)), M.T_WAS, db(-12))

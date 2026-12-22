@@ -191,7 +191,7 @@ def hand_sdf(x, y, z, k):
 
 
 @nb.njit(**J)
-def scene(x, y, z, op, ct, st, cy, sy, hk):
+def scene(x, y, z, op, ct, st, cy, sy, hk, th):
     # the body: your hoodie
     bod = ell(x, y, z, 0.0, -2.95, -0.55, 1.75, 1.10, 0.72)
     bod = smin(bod, cap(abs(x), y, z, 1.18, -2.45, -0.5, 1.55, -4.5, -0.4, 0.42, 0.36), 0.35)
@@ -203,7 +203,7 @@ def scene(x, y, z, op, ct, st, cy, sy, hk):
     hy, hz = hy - 1.35, hz - 0.25
     # hood: a thick cloth shell with the front torn open
     o = ell(hx, hy, hz, 0.0, 0.06, -0.24, 0.98, 1.28, 1.16)
-    hood = max(o, -(o + 0.085))
+    hood = max(o, -(o + th))
     hood = smax(hood, -ell(hx, hy, hz, 0.0, -0.30, 0.95, 0.64, 1.16, 0.95), 0.10)
     cl = smin(bod, hood, 0.30)
     if cl < 0.25:
@@ -239,17 +239,19 @@ def scene(x, y, z, op, ct, st, cy, sy, hk):
 
 
 @nb.njit(parallel=True, **J)
-def trace(w, hh, op, tilt, yaw, dist, camy, foc, key, rim, hk, seed):
+def trace(w, hh, op, tilt, yaw, dist, camy, foc, key, rim, hk, az):
     out = np.zeros((hh, w, 4), np.float32)
     ct, st, cy, sy = math.cos(tilt), math.sin(tilt), math.cos(yaw), math.sin(yaw)
-    A = (op, ct, st, cy, sy, hk)
-    L = (0.30, -2.45, 2.35)                                # the phone, held low
-    R = (0.9, 1.6, -3.0)                                  # the lit door behind it
+    A = (op, ct, st, cy, sy, hk, 0.085 if az == 0.0 else 0.30)      # from behind the cloth must not have holes
+    ca, sa = math.cos(az), math.sin(az)                   # az: the camera walks around it (pi: from behind)
+    L = (0.30 * ca + 2.35 * sa, -2.45, -0.30 * sa + 2.35 * ca)                                # the phone, held low
+    R = (0.9 * ca - 3.0 * sa, 1.6, -0.9 * sa - 3.0 * ca)                                  # the lit door behind it
     for j in nb.prange(hh):
         for i in range(w):
             u, v = (i + 0.5 - w / 2) / w * foc, (hh / 2 - j - 0.5) / w * foc
             n = math.sqrt(u * u + v * v + 1.0)
-            dx, dy, dz = u / n, v / n, -1.0 / n
+            dx, dy, dz = (u * ca - sa) / n, v / n, (-u * sa - ca) / n
+            ox, oz = dist * sa, dist * ca
             t, near = dist - 2.6, 1e9
             if t < 0.05:
                 t = 0.05
@@ -257,7 +259,7 @@ def trace(w, hh, op, tilt, yaw, dist, camy, foc, key, rim, hk, seed):
             mat = 0
             hx = hy = hz = 0.0
             for _ in range(150):
-                x, y, z = dx * t, camy + dy * t, dist + dz * t
+                x, y, z = ox + dx * t, camy + dy * t, oz + dz * t
                 d, mat, hx, hy, hz = scene(x, y, z, *A)
                 near = min(near, d / t)
                 if d < 0.0012 * t:
@@ -271,7 +273,7 @@ def trace(w, hh, op, tilt, yaw, dist, camy, foc, key, rim, hk, seed):
                 a = max(0.0, 1.0 - near / (1.2 * px))
                 out[j, i, 3] = a * 0.6
                 continue
-            x, y, z = dx * t, camy + dy * t, dist + dz * t
+            x, y, z = ox + dx * t, camy + dy * t, oz + dz * t
             on_hand = mat == 7
             if on_hand:
                 mat = 1
@@ -390,10 +392,10 @@ def trace(w, hh, op, tilt, yaw, dist, camy, foc, key, rim, hk, seed):
     return out
 
 
-def render(w=1080, h=1920, open=0.0, tilt=0.0, yaw=0.0, dist=4.6, camy=-0.45, foc=0.92, key=1.0, rim=0.5, hand=0.0, ss=0.6):
+def render(w=1080, h=1920, open=0.0, tilt=0.0, yaw=0.0, dist=4.6, camy=-0.45, foc=0.92, key=1.0, rim=0.5, hand=0.0, ss=0.6, az=0.0):
     """ss: internal resolution (1 = full). Returns an RGBA image, w x h."""
     iw, ih = int(w * ss), int(h * ss)
-    o = trace(iw, ih, float(open), float(tilt), float(yaw), float(dist), float(camy), float(foc), float(key), float(rim), float(hand), 0)
+    o = trace(iw, ih, float(open), float(tilt), float(yaw), float(dist), float(camy), float(foc), float(key), float(rim), float(hand), float(az))
     c = np.clip(o[..., :3], 0, None)
     c = 1 - np.exp(-c * 1.55)
     c = np.clip(c, 0, 1) ** (1 / 1.9)
@@ -406,7 +408,7 @@ CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "_
 
 def get(**kw):
     """render() with a cache on disk (out/_cr): the shots are drawn once, then only composited."""
-    kw = {k: round(float(v), 4) for k, v in sorted(kw.items())}
+    kw = {k: round(float(v), 4) for k, v in sorted(kw.items())}      # az only appears in the name when used
     path = os.path.join(CACHE, "_".join("%s%g" % (k, v) for k, v in kw.items()) + ".png")
     if not os.path.exists(path):
         os.makedirs(CACHE, exist_ok=True)

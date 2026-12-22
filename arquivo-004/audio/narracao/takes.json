@@ -5332,6 +5332,749 @@
      "end": 2.32
     }
    ]
+  },
+  "p3_b": {
+   "file": "p3_b.mp3",
+   "generation_id": "Kb5Axka1sEKQU2uhuzAM",
+   "words": [
+    {
+     "text": "Olha",
+     "start": 0.08,
+     "end": 0.24
+    },
+    {
+     "text": "o",
+     "start": 0.28,
+     "end": 0.32
+    },
+    {
+     "text": "cronômetro.",
+     "start": 0.44,
+     "end": 1.24
+    },
+    {
+     "text": "Ele",
+     "start": 1.52,
+     "end": 1.68
+    },
+    {
+     "text": "anda",
+     "start": 1.8,
+     "end": 1.92
+    },
+    {
+     "text": "pra",
+     "start": 1.96,
+     "end": 2.0
+    },
+    {
+     "text": "trás.",
+     "start": 2.08,
+     "end": 2.84
+    },
+    {
+     "text": "Não",
+     "start": 3.12,
+     "end": 3.28
+    },
+    {
+     "text": "mostra",
+     "start": 3.36,
+     "end": 3.68
+    },
+    {
+     "text": "quanto",
+     "start": 3.76,
+     "end": 4.0
+    },
+    {
+     "text": "tempo",
+     "start": 4.08,
+     "end": 4.24
+    },
+    {
+     "text": "passou.",
+     "start": 4.32,
+     "end": 5.12
+    },
+    {
+     "text": "Mostra",
+     "start": 5.2,
+     "end": 5.52
+    },
+    {
+     "text": "quanto",
+     "start": 5.6,
+     "end": 5.92
+    },
+    {
+     "text": "tempo",
+     "start": 6.0,
+     "end": 6.32
+    },
+    {
+     "text": "falta.",
+     "start": 6.36,
+     "end": 7.36
+    },
+    {
+     "text": "Você",
+     "start": 7.48,
+     "end": 7.6
+    },
+    {
+     "text": "escuta",
+     "start": 7.72,
+     "end": 8.0
+    },
+    {
+     "text": "os",
+     "start": 8.08,
+     "end": 8.16
+    },
+    {
+     "text": "passos",
+     "start": 8.28,
+     "end": 8.48
+    },
+    {
+     "text": "dele.",
+     "start": 8.56,
+     "end": 9.2
+    },
+    {
+     "text": "A",
+     "start": 9.28,
+     "end": 9.36
+    },
+    {
+     "text": "mesma",
+     "start": 9.44,
+     "end": 9.76
+    },
+    {
+     "text": "sala.",
+     "start": 9.84,
+     "end": 10.56
+    },
+    {
+     "text": "O",
+     "start": 10.64,
+     "end": 10.72
+    },
+    {
+     "text": "mesmo",
+     "start": 10.8,
+     "end": 11.04
+    },
+    {
+     "text": "carpete",
+     "start": 11.12,
+     "end": 11.52
+    },
+    {
+     "text": "molhado.",
+     "start": 11.6,
+     "end": 12.4
+    },
+    {
+     "text": "O",
+     "start": 12.48,
+     "end": 12.56
+    },
+    {
+     "text": "mesmo",
+     "start": 12.64,
+     "end": 12.96
+    },
+    {
+     "text": "X",
+     "start": 13.04,
+     "end": 13.28
+    },
+    {
+     "text": "na",
+     "start": 13.36,
+     "end": 13.44
+    },
+    {
+     "text": "parede.",
+     "start": 13.56,
+     "end": 14.36
+    },
+    {
+     "text": "Ele",
+     "start": 14.4,
+     "end": 14.48
+    },
+    {
+     "text": "está",
+     "start": 14.56,
+     "end": 14.68
+    },
+    {
+     "text": "repetindo",
+     "start": 14.72,
+     "end": 15.36
+    },
+    {
+     "text": "tudo",
+     "start": 15.44,
+     "end": 15.6
+    },
+    {
+     "text": "o",
+     "start": 15.64,
+     "end": 15.68
+    },
+    {
+     "text": "que",
+     "start": 15.72,
+     "end": 15.76
+    },
+    {
+     "text": "você",
+     "start": 15.8,
+     "end": 16.08
+    },
+    {
+     "text": "fez.",
+     "start": 16.16,
+     "end": 17.04
+    },
+    {
+     "text": "Aí,",
+     "start": 17.12,
+     "end": 17.64
+    },
+    {
+     "text": "as",
+     "start": 17.68,
+     "end": 17.76
+    },
+    {
+     "text": "luzes",
+     "start": 17.84,
+     "end": 18.16
+    },
+    {
+     "text": "dele",
+     "start": 18.2,
+     "end": 18.4
+    },
+    {
+     "text": "começam",
+     "start": 18.52,
+     "end": 18.8
+    },
+    {
+     "text": "a",
+     "start": 18.84,
+     "end": 18.88
+    },
+    {
+     "text": "apagar.",
+     "start": 18.96,
+     "end": 19.72
+    },
+    {
+     "text": "E",
+     "start": 19.76,
+     "end": 19.8
+    },
+    {
+     "text": "ele",
+     "start": 19.84,
+     "end": 20.0
+    },
+    {
+     "text": "corre.",
+     "start": 20.08,
+     "end": 20.84
+    },
+    {
+     "text": "Você",
+     "start": 20.88,
+     "end": 21.12
+    },
+    {
+     "text": "sabe",
+     "start": 21.2,
+     "end": 21.36
+    },
+    {
+     "text": "onde",
+     "start": 21.44,
+     "end": 21.52
+    },
+    {
+     "text": "esse",
+     "start": 21.6,
+     "end": 21.68
+    },
+    {
+     "text": "corredor",
+     "start": 21.76,
+     "end": 22.08
+    },
+    {
+     "text": "termina.",
+     "start": 22.16,
+     "end": 22.92
+    },
+    {
+     "text": "Dois",
+     "start": 22.96,
+     "end": 23.2
+    },
+    {
+     "text": "caminhos.",
+     "start": 23.24,
+     "end": 24.04
+    },
+    {
+     "text": "O",
+     "start": 24.08,
+     "end": 24.12
+    },
+    {
+     "text": "escuro...",
+     "start": 24.16,
+     "end": 24.987
+    },
+    {
+     "text": "e",
+     "start": 25.013,
+     "end": 25.04
+    },
+    {
+     "text": "a",
+     "start": 25.12,
+     "end": 25.2
+    },
+    {
+     "text": "porta.",
+     "start": 25.36,
+     "end": 26.04
+    },
+    {
+     "text": "E",
+     "start": 26.08,
+     "end": 26.12
+    },
+    {
+     "text": "você",
+     "start": 26.16,
+     "end": 26.48
+    },
+    {
+     "text": "sabe",
+     "start": 26.56,
+     "end": 26.72
+    },
+    {
+     "text": "o",
+     "start": 26.8,
+     "end": 26.88
+    },
+    {
+     "text": "que",
+     "start": 26.92,
+     "end": 26.96
+    },
+    {
+     "text": "tem",
+     "start": 27.04,
+     "end": 27.12
+    },
+    {
+     "text": "no",
+     "start": 27.16,
+     "end": 27.2
+    },
+    {
+     "text": "escuro.",
+     "start": 27.28,
+     "end": 28.08
+    },
+    {
+     "text": "Então",
+     "start": 28.16,
+     "end": 28.32
+    },
+    {
+     "text": "você",
+     "start": 28.4,
+     "end": 28.64
+    },
+    {
+     "text": "grita.",
+     "start": 28.72,
+     "end": 29.48
+    },
+    {
+     "text": "Ele",
+     "start": 29.52,
+     "end": 29.6
+    },
+    {
+     "text": "escolhe",
+     "start": 29.68,
+     "end": 30.027
+    },
+    {
+     "text": "o",
+     "start": 30.053,
+     "end": 30.08
+    },
+    {
+     "text": "escuro.",
+     "start": 30.2,
+     "end": 31.013
+    },
+    {
+     "text": "Igual",
+     "start": 31.067,
+     "end": 31.28
+    },
+    {
+     "text": "você",
+     "start": 31.36,
+     "end": 31.6
+    },
+    {
+     "text": "escolheu.",
+     "start": 31.64,
+     "end": 32.32
+    }
+   ]
+  },
+  "p3_c": {
+   "file": "p3_c.mp3",
+   "generation_id": "2HHxFxoS09cw7XywWoNf",
+   "words": [
+    {
+     "text": "Do",
+     "start": 0.08,
+     "end": 0.16
+    },
+    {
+     "text": "outro",
+     "start": 0.24,
+     "end": 0.48
+    },
+    {
+     "text": "lado,",
+     "start": 0.56,
+     "end": 1.08
+    },
+    {
+     "text": "ele",
+     "start": 1.28,
+     "end": 1.52
+    },
+    {
+     "text": "para.",
+     "start": 1.68,
+     "end": 2.16
+    },
+    {
+     "text": "Por",
+     "start": 2.48,
+     "end": 2.56
+    },
+    {
+     "text": "um",
+     "start": 2.64,
+     "end": 2.72
+    },
+    {
+     "text": "segundo,",
+     "start": 2.84,
+     "end": 3.52
+    },
+    {
+     "text": "ele",
+     "start": 3.6,
+     "end": 3.68
+    },
+    {
+     "text": "te",
+     "start": 3.76,
+     "end": 3.84
+    },
+    {
+     "text": "ouviu.",
+     "start": 3.92,
+     "end": 4.88
+    },
+    {
+     "text": "E",
+     "start": 4.96,
+     "end": 5.04
+    },
+    {
+     "text": "continua",
+     "start": 5.2,
+     "end": 5.44
+    },
+    {
+     "text": "andando.",
+     "start": 5.52,
+     "end": 6.4
+    },
+    {
+     "text": "Porque",
+     "start": 6.48,
+     "end": 6.64
+    },
+    {
+     "text": "você",
+     "start": 6.68,
+     "end": 7.12
+    },
+    {
+     "text": "continuou.",
+     "start": 7.28,
+     "end": 8.24
+    },
+    {
+     "text": "Agora",
+     "start": 8.32,
+     "end": 8.6
+    },
+    {
+     "text": "são",
+     "start": 8.64,
+     "end": 8.88
+    },
+    {
+     "text": "só",
+     "start": 8.96,
+     "end": 9.04
+    },
+    {
+     "text": "os",
+     "start": 9.16,
+     "end": 9.28
+    },
+    {
+     "text": "passos",
+     "start": 9.4,
+     "end": 9.6
+    },
+    {
+     "text": "dele,",
+     "start": 9.68,
+     "end": 10.24
+    },
+    {
+     "text": "no",
+     "start": 10.28,
+     "end": 10.32
+    },
+    {
+     "text": "escuro.",
+     "start": 10.4,
+     "end": 11.36
+    },
+    {
+     "text": "E",
+     "start": 11.4,
+     "end": 11.44
+    },
+    {
+     "text": "atrás",
+     "start": 11.56,
+     "end": 11.76
+    },
+    {
+     "text": "dos",
+     "start": 11.84,
+     "end": 12.0
+    },
+    {
+     "text": "passos",
+     "start": 12.12,
+     "end": 12.32
+    },
+    {
+     "text": "dele...",
+     "start": 12.4,
+     "end": 13.04
+    },
+    {
+     "text": "outros.",
+     "start": 13.2,
+     "end": 13.92
+    },
+    {
+     "text": "No",
+     "start": 14.0,
+     "end": 14.08
+    },
+    {
+     "text": "mesmo",
+     "start": 14.16,
+     "end": 14.4
+    },
+    {
+     "text": "ritmo.",
+     "start": 14.48,
+     "end": 15.36
+    },
+    {
+     "text": "Você",
+     "start": 15.48,
+     "end": 15.6
+    },
+    {
+     "text": "achou",
+     "start": 15.68,
+     "end": 15.84
+    },
+    {
+     "text": "que",
+     "start": 15.92,
+     "end": 15.96
+    },
+    {
+     "text": "era",
+     "start": 16.0,
+     "end": 16.08
+    },
+    {
+     "text": "eco.",
+     "start": 16.16,
+     "end": 16.88
+    },
+    {
+     "text": "Nunca",
+     "start": 16.96,
+     "end": 17.28
+    },
+    {
+     "text": "foi",
+     "start": 17.36,
+     "end": 17.52
+    },
+    {
+     "text": "eco.",
+     "start": 17.68,
+     "end": 18.56
+    },
+    {
+     "text": "Dez",
+     "start": 18.64,
+     "end": 18.8
+    },
+    {
+     "text": "segundos.",
+     "start": 18.88,
+     "end": 19.84
+    },
+    {
+     "text": "Alguém",
+     "start": 19.92,
+     "end": 20.16
+    },
+    {
+     "text": "chega",
+     "start": 20.24,
+     "end": 20.56
+    },
+    {
+     "text": "bem",
+     "start": 20.6,
+     "end": 20.88
+    },
+    {
+     "text": "perto",
+     "start": 20.987,
+     "end": 21.2
+    },
+    {
+     "text": "do",
+     "start": 21.24,
+     "end": 21.28
+    },
+    {
+     "text": "telefone.",
+     "start": 21.36,
+     "end": 22.32
+    },
+    {
+     "text": "E",
+     "start": 22.36,
+     "end": 22.4
+    },
+    {
+     "text": "não",
+     "start": 22.56,
+     "end": 22.72
+    },
+    {
+     "text": "é",
+     "start": 22.76,
+     "end": 22.8
+    },
+    {
+     "text": "ele.",
+     "start": 22.88,
+     "end": 23.36
+    }
+   ]
+  },
+  "obrigado": {
+   "file": "obrigado.mp3",
+   "generation_id": "bkx5hBk4QeW2IJu02x22",
+   "words": [
+    {
+     "text": "Obrigado...",
+     "start": 0.081,
+     "end": 1.001
+    },
+    {
+     "text": "por",
+     "start": 1.201,
+     "end": 1.281
+    },
+    {
+     "text": "atender.",
+     "start": 1.361,
+     "end": 2.521
+    },
+    {
+     "text": "Agora",
+     "start": 2.561,
+     "end": 2.841
+    },
+    {
+     "text": "eu",
+     "start": 2.881,
+     "end": 3.041
+    },
+    {
+     "text": "sei",
+     "start": 3.121,
+     "end": 3.201
+    },
+    {
+     "text": "onde",
+     "start": 3.281,
+     "end": 3.441
+    },
+    {
+     "text": "você",
+     "start": 3.481,
+     "end": 3.761
+    },
+    {
+     "text": "tá.",
+     "start": 3.881,
+     "end": 4.321
+    }
+   ]
   }
  }
 }

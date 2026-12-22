@@ -43,21 +43,28 @@ SEGS = {
            ("p2_b", 74, 84, 0.5), ("p2_b", 85, 91, 1.0), ("p2_c", 0, 9, 1.4), ("p2_c", 10, 11, 0.6), ("p2_c", 12, 16, 1.4),
            ("p2_c", 17, 20, 0.5), ("p2_c", 21, 22, 1.2), ("p2_c", 23, 37, 1.0), ("p2_c", 38, 41, 1.6), ("p2_c", 42, 50, 1.0),
            ("p2_c", 51, 66, 1.4), ("p2_c", 67, 87, 1.0)],
-    # PARTE 3, preview (the likes won again: you answer): the vote, the title, the hum on the line, your own shout
-    # from Part 1, the memory, you warn yourself (the voice behind the door in Part 2), the call drops, the whisper
+    # PARTE 3 (the likes won again: you answer): the vote, the title, the hum on the line, your own shout from Part 1;
+    # the call timer runs backwards; you hear yourself do it all again: the room, the X, the lights, the run; you shout
+    # what the voice behind the door shouted; he takes the dark, like you; the steps behind his steps; ten seconds;
+    # somebody else speaks; the call drops, the whisper, the choice
     "p3": [("p3_a", 0, 1, 1.5), ("p3_a", 2, 4, 0.7), ("p3_a", 5, 13, 4.2), ("p3_a", 14, 16, 1.0), ("p3_a", 17, 20, 0.9),
-           ("grito", 0, 3, 0.6), ("p3_a", 21, 24, 1.1), ("p3_a", 25, 34, 0.5), ("p3_a", 35, 42, 0.9), ("p3_a", 43, 45, 0.9),
-           ("volta", 0, 4, 0.35), ("p3_a", 46, 50, 1.0), ("p3_a", 51, 59, 0.5), ("p3_a", 60, 63, 0.7), ("p3_a", 64, 69, 1.3),
+           ("grito", 0, 3, 0.6), ("p3_a", 21, 24, 1.1), ("p3_a", 25, 34, 0.5), ("p3_a", 35, 42, 0.9),
+           ("p3_b", 0, 6, 0.8), ("p3_b", 7, 15, 0.4), ("p3_b", 16, 20, 1.4), ("p3_b", 21, 32, 0.9), ("p3_b", 33, 40, 0.8),
+           ("p3_b", 41, 50, 0.9), ("p3_b", 51, 63, 1.5), ("p3_b", 64, 74, 0.7), ("porta_pov", 0, 6, 0.35), ("p3_b", 75, 81, 1.1),
+           ("p3_a", 43, 45, 0.9), ("volta", 0, 4, 0.35), ("p3_a", 46, 50, 1.0), ("p3_a", 51, 59, 0.5), ("p3_a", 60, 63, 0.7),
+           ("p3_c", 0, 10, 1.4), ("p3_c", 11, 16, 0.8), ("p3_c", 17, 24, 1.1), ("p3_c", 25, 33, 1.3), ("p3_c", 34, 41, 0.9),
+           ("p3_c", 42, 43, 1.1), ("p3_c", 44, 53, 0.5), ("obrigado", 0, 8, 0.8), ("p3_a", 64, 69, 0.8),
            ("p3_a", 70, 78, 0.9), ("sussurro", 0, 3, 0.7), ("p3_a", 79, 101, 4.1)],
 }
 TEMPO = {"pov": 1.04, "cls": 1.04, "porta_pov": 1.0, "porta_cls": 1.0, "full_a": 1.04, "full_b": 1.04, "full_c": 1.04,
-         "grito": 1.0, "p2_a": 1.0, "p2_b": 1.0, "p2_c": 1.0, "volta": 1.0, "p3_a": 1.0, "sussurro": 1.0}
+         "grito": 1.0, "p2_a": 1.0, "p2_b": 1.0, "p2_c": 1.0, "volta": 1.0, "p3_a": 1.0, "p3_b": 1.0, "p3_c": 1.0,
+         "sussurro": 1.0, "obrigado": 1.0}
 MAIN = {"full": "full_a", "p2": "p2_a", "p3": "p3_a"}
 DOOR = {"pov": "porta_pov", "cls": "porta_cls", "full": "porta_pov", "p2": "volta", "p3": "volta"}
 
 
 def is_char(take):
-    return take.startswith("porta") or take in ("grito", "volta", "sussurro")
+    return take.startswith("porta") or take in ("grito", "volta", "sussurro", "obrigado")
 _cf = ImageFont.truetype(CAP_FONT, CAP_SIZE)
 
 
