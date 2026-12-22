@@ -384,6 +384,9 @@ def cues(kind):
     if kind == "p2":
         import p2 as M
         return dict(T=M.T, M=M, black=(1e6, 1e6 + 1))
+    if kind == "p3":
+        import p3 as M
+        return dict(T=M.T, M=M, black=(1e6, 1e6 + 1))
     import cls as M
     T = M.T
     w = T.w
@@ -693,6 +696,131 @@ def design_p2(amb, n, dur, C):
     place(amb, stereo(sub_hit(1.6, 40)), t3 + 3, db(-15))
 
 
+def on_line(x):
+    """Heard through a phone speaker."""
+    x = band(x, 420, 3000, 0.08)
+    return np.tanh(x / (np.abs(x).max() + 1e-9) * 2.2).astype(np.float32) * 0.5
+
+
+def place_line(voice, path, trim, comp, sg, narr):
+    """PARTE 3 character voices: the shout down the line; the warning, close and then behind the door; the whisper."""
+    v = decode(path, trim + "highpass=f=90,lowpass=f=9500," + comp)
+    pad = np.zeros((int(1.2 * SR), 2), np.float32)
+    if sg["take"] == "grito":
+        v = echo(np.concatenate([on_line(v), pad]), (0.08, 0.19, 0.34), (0.3, 0.18, 0.1), 2600)
+        place(voice, level(v, narr - 0.5), sg["t"])
+    elif sg["take"] == "volta":
+        cut = int((tl.TAKES["volta"]["words"][2]["start"] - 0.05 - sg["a"]) * SR)
+        near = v[:cut] * env(cut, [(0, 1), (cut / SR - 0.03, 1), (cut / SR, 0)])[:, None]
+        place(voice, level(echo(np.concatenate([near, pad]), (0.05, 0.11), (0.16, 0.08), 3000), narr + 0.5), sg["t"])
+        far = np.concatenate([band(v[cut:], 200, 1700), pad])
+        far = echo(far, (0.11, 0.23, 0.38, 0.6), (0.35, 0.22, 0.12, 0.07), 1500)
+        place(voice, level(far, narr - 1.5), sg["t"] + cut / SR)
+    else:                                       # the whisper: dry, hard to the left ear
+        place(voice, level(v, narr - 1.0) * np.array([1.32, 0.38], np.float32), sg["t"])
+
+
+def design_p3(amb, n, dur, C):
+    M, T = C["M"], C["T"]
+    A = M.A
+    iface = lambda k: decode(os.path.join(LIB, "kenney-interface/glitch_00%d.ogg" % k))
+    # ---- ringing in your hand; you answer
+    place(amb, stereo(sub_hit(1.4, 38)), 0.0, db(-17))
+    place(amb, stereo(buzz(M.T_ANSWER + 0.05)), 0.0, db(-21))
+    place(amb, stereo(cluster(M.T_VOTE + 0.4, (41.2, 43.6, 61.7))), 0.0, db(-27))
+    place(amb, stereo(tick()), M.T_ANSWER, db(-20))
+    place(amb, stereo(sub_hit(2.0, 34)), M.T_REVEAL + 0.25, db(-13))
+    place(amb, stereo(sting(1.8)), M.T_REVEAL + 0.2, db(-26))
+    # ---- the vote, the title
+    place(amb, iface(3), M.T_VOTE, db(-22))
+    place(amb, stereo(sub_hit(1.2, 40)), M.T_VOTE + 0.45, db(-14))
+    place(amb, stereo(knock()), M.T_VOTE + 0.45, db(-19))
+    place(amb, stereo(riser(1.5, 150, 6000)), M.T_TITLE - 1.5, db(-24))
+    place(amb, stereo(sub_hit(2.4, 32)), M.T_TITLE, db(-12))
+    place(amb, iface(2), M.T_TITLE, db(-23))
+    place(amb, stereo(cluster(M.T_CALL - M.T_TITLE + 1.4, (41.2, 43.6, 61.7))), M.T_TITLE + 0.1, db(-27))
+    # ---- a wet, dark room under everything until the card
+    rt = band(rng.normal(0, 1, int((M.T_CARD - M.T_CALL) * SR)).astype(np.float32), 30, 140)
+    place(amb, stereo(norm(rt)), M.T_CALL, db(-37))
+    td = M.T_CALL + 1.0
+    while td < M.T_CARD - 1:
+        if not (M.T_MEM - 0.3 < td < M.T_BACK):
+            place(amb, stereo(drip(), rng.uniform(-0.7, 0.7)), td, db(rng.uniform(-35, -30)))
+        td += rng.uniform(1.8, 4.2)
+    # ---- on the line: the hum of the lights, then somebody breathing
+    def line_hum(t0, t1, g):
+        d_ = t1 - t0
+        h = stereo(on_line(hum(d_)))
+        place(amb, h * env(h.shape[0], [(0, 0), (0.08, 1), (d_ - 0.1, 1), (d_, 0)])[:, None], t0, db(g))
+    place(amb, stereo(band(click(0.03), 900, 5000)), M.T_CALL + 0.1, db(-24))
+    line_hum(A(9) - 0.35, A(14), -19)
+    line_hum(A(14), M.T_MEM, -26)
+    line_hum(M.T_BACK, M.T_DOOR, -27)
+    ts, inh = M.T_BREATH - 0.3, False
+    while ts < M.T_GRITO - 0.4:
+        place(amb, stereo(on_line(breath(0.85, inhale=inh))), ts, db(-19))
+        ts += 0.85
+        inh = not inh
+    # ---- the yellow room: the hum at full size, your shout still going round it
+    d_ = M.T_BACK - M.T_MEM
+    h = stereo(hum(d_))
+    place(amb, h * env(h.shape[0], [(0, 0), (0.03, 1), (d_ - 0.03, 1), (d_, 0)])[:, None], M.T_MEM, db(-29))
+    place(amb, iface(1), M.T_MEM, db(-21))
+    place(amb, stereo(sub_hit(1.2, 44)), M.T_MEM, db(-17))
+    g = decode(os.path.join(ROOT, "audio/narracao", tl.TAKES["grito"]["file"]), "highpass=f=200,lowpass=f=2400")
+    g = echo(np.concatenate([g, np.zeros((SR, 2), np.float32)]), (0.21, 0.47, 0.83), (0.5, 0.32, 0.2), 1800)
+    place(amb, g[: int((d_ + 0.1) * SR)], M.T_MEM + 0.2, db(-21))
+    # ---- it is you: the timer going backwards, a clock in the dark
+    place(amb, iface(4), M.T_BACK, db(-22))
+    place(amb, stereo(sub_hit(1.8, 34)), A(40), db(-14))
+    tk = math.ceil(M.T_BACK - M.T_ANSWER) + M.T_ANSWER
+    while tk < M.T_WARN:
+        place(amb, stereo(band(tick(), None, 2600)), tk, db(-25))
+        tk += 1.0
+    hb0, hb1 = M.T_BACK, M.T_OFF
+    place(amb, stereo(heartbeat(int((hb1 - hb0) / 0.72), 0.72)), hb0, db(-24))
+    place(amb, stereo(riser(M.T_VOLTA - M.T_WARN + 0.4, 150, 5000)), M.T_WARN - 0.3, db(-25))
+    # ---- the other side of the door
+    place(amb, stereo(sub_hit(1.0, 46)), M.T_DOOR, db(-16))
+    for t0 in M.door_hits():
+        place(amb, stereo(band(knock(), None, 800), 0.1), t0, db(-14))
+        place(amb, stereo(sub_hit(0.35, 60)), t0, db(-20))
+    place(amb, stereo(hum(M.T_WAS - M.T_DOOR)), M.T_DOOR, db(-31))
+    place(amb, stereo(cluster(M.T_DROP - M.T_DOOR + 0.8, (49.0, 51.9, 73.4, 77.8), trem=0.3)), M.T_DOOR, db(-25))
+    cr = decode(os.path.join(LIB, "kenney-rpg/creak2.ogg"), "asetrate=30000,aresample=48000,lowpass=f=1800")
+    place(amb, cr, M.T_WAS - 0.45, db(-20))
+    place(amb, stereo(sub_hit(2.2, 32)), M.T_WAS, db(-12))
+    place(amb, stereo(sting(2.6)), M.T_WAS, db(-24))
+    # ---- the call drops: three dead tones, the screen dies, nothing
+    tt = np.arange(int(0.22 * SR)) / SR
+    bp = np.sin(2 * np.pi * 425 * tt) * np.interp(tt, [0, 0.01, 0.21, 0.22], [0, 1, 1, 0])
+    for i in range(3):
+        place(amb, stereo(on_line(bp.astype(np.float32))), M.T_ENDED + i * 0.42, db(-22))
+    place(amb, stereo(whoosh_down(0.5)), M.T_OFF, db(-25))
+    ts, inh = M.T_OFF + 0.5, True
+    while ts < M.T_WHISPER - 1.3:
+        place(amb, stereo(breath(0.8, inhale=inh), 0.05), ts, db(-31))
+        if ts > A(73) - 0.3:                      # and another one, at your left ear
+            place(amb, stereo(breath(0.8, inhale=inh), -0.85), ts + 0.12, db(-28))
+        ts += 0.85
+        inh = not inh
+    # ---- the screen lights once more
+    f = M.T_FACE
+    for dt in (0.0, 0.15, 0.27):
+        place(amb, stereo(clunk()), f + dt, db(-15))
+    place(amb, stereo(sting(1.4)), f, db(-13))
+    place(amb, stereo(sub_hit(1.8, 36)), f + 0.02, db(-9))
+    place(amb, iface(1), f + 0.5, db(-16))
+    # ---- the choice card
+    c0 = M.T_CARD
+    place(amb, stereo(sub_hit(2.0, 34)), c0, db(-15))
+    place(amb, stereo(cluster(dur - c0, (41.2, 43.6, 61.7))), c0, db(-28))
+    t3 = T.end_voice + 0.2
+    for i in range(3):
+        place(amb, stereo(tick()), t3 + i, db(-18))
+    place(amb, stereo(sub_hit(1.6, 40)), t3 + 3, db(-15))
+
+
 def main(kind, out_path):
     C = cues(kind)
     T = C["T"]
@@ -711,7 +839,9 @@ def main(kind, out_path):
         trim = "atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04," % (
             sg["a"], sg["b"], max(0, sg["b"] - sg["a"] - 0.04))
         tempo = "atempo=%.4f," % sg["tempo"] if abs(sg["tempo"] - 1) > 1e-3 else ""
-        if sg["take"] == "grito":
+        if kind == "p3" and sg["kind"] == "door":
+            place_line(voice, path, trim, comp, sg, NARR)
+        elif sg["take"] == "grito":
             v = decode(path, trim + "highpass=f=120,lowpass=f=8000," + comp)
             v = echo(v, (0.07, 0.15, 0.26, 0.4), (0.32, 0.2, 0.12, 0.07), 3500)
             place(voice, level(v, NARR - 0.5), sg["t"])
@@ -730,7 +860,9 @@ def main(kind, out_path):
                 TG[sg["take"]] = NARR - lufs(decode(path, "highpass=f=75,lowpass=f=9500," + comp))
             v = decode(path, trim + tempo + "highpass=f=75,lowpass=f=9500," + comp)
             place(voice, v * db(TG[sg["take"]]), sg["t"])
-    if kind == "p2":
+    if kind == "p3":
+        design_p3(amb, n, dur, C)
+    elif kind == "p2":
         design_p2(amb, n, dur, C)
     else:
         design(amb, n, dur, C)
