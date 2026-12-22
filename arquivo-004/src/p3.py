@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import look
+import creature
 import p2
 import props
 import ray
@@ -54,14 +55,18 @@ T_BACK = S(8) - 0.15
 T_HOURS = A(41)
 T_WARN = S(9) - 0.1
 T_VOLTA, T_VOLTA_E = S(10), Se(10)
-T_DOOR = T.w(2, "volta") - 0.05    # "Não entra aí!": now you hear it from the other side
+T_DOOR = S(10) + 1.53 - T.segs[10]["a"]    # "Não entra aí!": now you hear it from the other side
 T_WAS = A(60) - 0.05               # "Era você": the door is open, and it is you, on the phone
 T_DROP = S(14) - 0.2
 T_ENDED = A(66)
 T_OFF = A(69) + 0.1
 T_WHISPER, T_WHISPER_E = S(16), Se(16)
-T_FACE = T_WHISPER_E + 0.12
-T_FACE_E = T_FACE + 0.75
+T_GLASS_E = A(70) - 0.1            # until then, something is reflected in the dead screen
+T_FACE = T_WHISPER_E + 0.45        # the screen lights once more: it smiles; closer, the mouth opens; it comes
+FA, FB, FC = 1.35, 0.62, 0.62      # the three flashes, 0.10 s of black between them
+T_FB = T_FACE + FA + 0.10
+T_FC = T_FB + FB + 0.08
+T_FACE_E = T_FC + FC
 T_CARD = S(17) - 0.25
 
 _C = {}
@@ -227,27 +232,70 @@ def title(t, frame):
     return glitch(im, 0.6 if r.random() < 0.15 else 0.12, frame) if k > 0 else im
 
 
-def face_shot(t, k=1.0, zoom=1.0, dy=0):
-    """The one with no face, an arm's length away, lit by the phone from below."""
+def pose(t):
+    """The creature at time t of the reveal, drawn on twos (12 poses a second): it does not move like a person."""
+    q = lambda a: round((t - a) * 12) / 12
+    if t < T_FACE + FA + 0.05:
+        u = max(0.0, min(1.0, q(T_FACE) / FA))
+        jerk = 0.05 * ((int(u * 16) * 7) % 5 - 2) / 2 * (u > 0.45)
+        return dict(open=0.0 if u < 0.7 else 0.09, tilt=0.02 + 0.36 * ease_in(seg(u, 0.35, 1.0)) + jerk, dist=3.75 - 0.25 * u, key=0.8, ss=0.55)
+    if t < T_FC - 0.04:
+        u = max(0.0, min(1.0, q(T_FB) / FB))
+        return dict(open=0.22 + 0.34 * u, tilt=0.30 - 0.12 * u, dist=3.3 - 0.35 * u, hand=0.65 + 0.45 * u, key=0.8, camy=-0.45, ss=0.55)
+    u = max(0.0, min(1.0, round((t - T_FC) * 15) / 15 / FC))
+    e = ease_in(u)
+    return dict(open=0.62 + 0.38 * ease_out(min(1, u * 1.6)), tilt=0.10 - 0.22 * u, dist=2.95 - 1.15 * e, hand=1.15 + 0.30 * u, key=0.85,
+                camy=-0.50 - 0.12 * e, ss=0.5)
+
+
+STILL = dict(open=0.42, tilt=0.26, dist=3.6, hand=0.0, key=0.62, ss=0.6)
+GLASS = dict(open=0.0, tilt=0.14, dist=3.6, key=0.8, ss=0.4)
+
+
+def whisper_pose(t):
+    """Its mouth moves with the words at your ear."""
+    lv = envelope("sussurro")
+    sg = T.segs[16]
+    o = 0.0
+    if sg["t"] - 0.1 <= t < Se(16) + 0.1:
+        o = clamp(float(np.interp((sg["a"] + t - sg["t"]) * 50, np.arange(len(lv)), lv)))
+    return dict(open=0.05 * round(o * 4), tilt=-0.12, yaw=-0.55, dist=2.7, camy=-0.30, key=0.7, rim=0.9, ss=0.5)
+
+
+def poses():
+    """Every distinct drawing the preview needs."""
+    out = [STILL, GLASS] + [dict(whisper_pose(0), open=0.05 * i) for i in range(5)]
+    f = int(T_FACE * 30)
+    while f / 30 < T_FACE_E:
+        out.append(pose(f / 30))
+        f += 1
+    seen, uniq = set(), []
+    for k in out:
+        key = tuple(sorted((a, round(float(b), 4)) for a, b in k.items()))
+        if key not in seen:
+            seen.add(key)
+            uniq.append(k)
+    return uniq
+
+
+def face_shot(t, kw, k=1.0, dx=0):
+    """It, an arm's length away, lit by the phone from below, the corridor behind."""
     c = breathe(t, dict(x=42.5, y=5.4, ang=SOUTH, z=STAND, pitch=-40, roll=0.0, fov=52))
-    im = dark(t, c, k=0.7 * k, door_k=0.5)
-    f = props.faceless()
+    im = dark(t, c, k=0.55 * k, door_k=0.8).convert("RGB")
+    im = im.filter(ImageFilter.GaussianBlur(5)).point(lambda v: int(v * 0.75 * k))
+    f = creature.get(**kw)
     a = np.asarray(f).astype(np.float32)
-    a[..., :3] *= np.array([0.80, 0.92, 1.15], np.float32) * k
+    a[..., :3] *= 1.25 * k
     f = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
-    s = 1.25 * zoom
-    f = f.resize((int(900 * s), int(1300 * s)), Image.BICUBIC)
-    im = im.convert("RGBA")
-    ox, oy = int(W / 2 - f.size[0] / 2 + 4 * math.sin(t * 3)), int(860 - 410 * s + dy)
-    im.paste(f, (ox, oy), f)
-    return im.convert("RGB")
+    im.paste(f, (int(dx), 0), f)
+    return im
 
 
 def card(t, frame):
     if "card" not in _C:
         top = dark(0, dict(x=42.5, y=21.6, ang=SOUTH, z=STAND, pitch=-40, roll=0, fov=46), k=0.5, door_k=2.2)
-        bot = face_shot(0.0, k=0.62, zoom=0.72)
-        _C["card"] = (pane(top, 480), pane(bot, 440))
+        bot = face_shot(0.0, STILL, k=0.95)
+        _C["card"] = (pane(top, 480), pane(bot, 340))
     a, b = _C["card"]
     im = split_card(a, b, [("heart", "CURTIU", "CORRE PRA PORTA", seg(t, A(83) - 0.1, A(83) + 0.25), 0),
                            ("bubble", "COMENTE “LUZ”", "ACENDE A TELA E ENCARA", seg(t, A(88) - 0.1, A(88) + 0.25), 0)],
@@ -348,41 +396,56 @@ def frame_image(t, frame):
             if t < T_WAS + 0.16:
                 im = glitch(im, 0.6, frame)
         return im, fx, False
-    if t < T_OFF + 0.12:                                                     # ---- the call drops, the screen dies
+    if t < T_GLASS_E:                                                        # ---- the call drops, the screen dies
         on = 1 - seg(t, T_OFF, T_OFF + 0.1)
+        off = t >= T_OFF
         scr = props.screen(t, "ended" if t >= T_ENDED else "call", sec=timer(t), level=0.05)
-        im = dark(t, wall_cam(t, y=4.5), k=1.0 * on)
-        im = props.draw_phone(im, t, scr if t < T_OFF else props.screen(t, "dead"), glow=on)
+        if off:                                                              # black glass: you are not alone in it
+            scr = props.screen(t, "dead").convert("RGB")
+            if "glass" not in _C:
+                g = creature.get(**GLASS)
+                bg = Image.new("RGB", g.size)
+                bg.paste(g, (0, 0), g)
+                h = int(g.size[0] * scr.size[1] / scr.size[0])
+                g = bg.crop((150, 330, 930, 330 + int(780 * scr.size[1] / scr.size[0]))).resize(scr.size, Image.LANCZOS)
+                _C["glass"] = np.asarray(g.transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(1.6)), np.float32)
+            v = 0.62 * seg(t, T_OFF + 0.12, T_OFF + 0.75)
+            tint = np.array([0.72, 0.88, 1.1], np.float32)
+            scr = Image.fromarray(np.clip(np.asarray(scr, np.float32) + _C["glass"] * tint * v, 0, 255).astype(np.uint8))
+        g = max(on, 0.34)
+        im = dark(t, wall_cam(t, y=4.5), k=1.0 * on + 0.22 * (1 - on))
+        z = 1.0 + 0.32 * seg(t, T_OFF, T_GLASS_E + 0.4)
+        im = props.draw_phone(im, t, scr, glow=round(g, 2), scale=z, dy=90 * (z - 1))
         if T_ENDED <= t < T_ENDED + 0.12:
             im = glitch(im, 0.4, frame)
-        fx["fade"] = 1 - on
+        fx["fade"] = seg(t, T_GLASS_E - 0.08, T_GLASS_E)
         return im, fx, False
     if T_FACE <= t < T_FACE_E:                                               # ---- the screen lights once more
+        if T_FACE + FA <= t < T_FB or T_FB + FB <= t < T_FC:
+            return Image.new("RGB", (W, H)), dict(fx, grain=0.6), True
         u = t - T_FACE
-        on = 1.0 if u < 0.07 or 0.15 < u < 0.21 or u > 0.27 else 0.05
-        z = 1.0 + 0.55 * seg(u, 0.27, 0.75, ease_in)
-        im = face_shot(t, k=on * 1.05, zoom=z, dy=40 * (z - 1))
-        if u > 0.6:
-            im = glitch(im, 0.9, frame)
-        fx["shake"] = (6 * math.sin(t * 90), 5 * math.cos(t * 77))
-        return im, fx, True
+        on = 0.12 if (0.07 < u < 0.14 or 0.21 < u < 0.25 or 0.98 < u < 1.03) else 1.0
+        kw = pose(t)
+        im = face_shot(t, kw, k=on)
+        if t >= T_FC:
+            v = seg(t, T_FC, T_FACE_E)
+            fx["shake"] = (22 * v * math.sin(t * 90), 18 * v * math.cos(t * 77))
+            if v > 0.72:
+                im = glitch(im, 0.9, frame)
+        elif t >= T_FB:
+            fx["shake"] = (5 * math.sin(t * 90), 4 * math.cos(t * 77))
+        return im, dict(fx, grain=0.9), True
     if t < T_CARD:                                                           # ---- black: the ghost of the screen on your eyes
         im = Image.new("RGB", (W, H))
-        g = 1 - seg(t, T_OFF, T_OFF + 3.4, lambda q: q)
-        if g > 0.01 and t < T_FACE:
-            lay = Image.new("L", (W, H), 0)
-            ImageDraw.Draw(lay).rounded_rectangle((320, 400, 780, 1320), radius=60, fill=int(62 * g))
-            lay = lay.rotate(-6, center=(550, 860)).filter(ImageFilter.GaussianBlur(26))
-            im = Image.composite(Image.new("RGB", (W, H), (70, 110, 150)), im, lay)
-        v = seg(t, A(73), T_WHISPER + 1.2) * (t < T_FACE)
+        v = seg(t, A(73) - 0.2, T_WHISPER + 0.6) * (1 - seg(t, T_WHISPER_E + 0.12, T_WHISPER_E + 0.3)) * (t < T_FACE)
         if v > 0.01:                                                         # look closely: it is already beside you
-            f = props.faceless()
+            f = creature.get(**whisper_pose(t))
             a = np.asarray(f).astype(np.float32)
-            a[..., :3] *= np.array([0.7, 0.88, 1.2], np.float32) * 0.55 * v
-            f = Image.fromarray(a.astype(np.uint8), "RGBA").resize((1350, 1950), Image.BICUBIC)
-            g2 = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-            g2.paste(f, (int(lerp(-960, -640, v)), 120), f)
-            im = Image.fromarray(np.maximum(np.asarray(im), np.asarray(g2.convert("RGB"))))
+            a = a[..., :3] * a[..., 3:] / 255 * np.array([0.8, 0.92, 1.12], np.float32) * 0.62 * v
+            a *= np.clip((1040 - np.arange(W)) / 330, 0, 1)[None, :, None] ** 1.3
+            g2 = Image.new("RGB", (W, H))
+            g2.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), (int(lerp(-560, -330, v) + 5 * math.sin(t * 1.7)), 0))
+            im = g2
         return im, dict(fx, grain=0.6), False
     im = card(t, frame)
     if t >= T.DURATION - 0.35:
@@ -391,9 +454,8 @@ def frame_image(t, frame):
 
 
 def door_hits():
-    """The pounding on the door (picture and sound share these)."""
-    v = T.w(2, "volta")
-    return [v + 0.02, v + 0.28, v + 0.54, v + 0.86, A(55) - 0.1, A(55) + 0.12, A(55) + 0.34]
+    """The pounding on the door (picture and sound share these): never on top of a word."""
+    return [T_VOLTA_E + 0.02, T_VOLTA_E + 0.26, T_VOLTA_E + 0.50]
 
 
 def render_frame(f):

@@ -16,6 +16,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import edges  # noqa: E402
 import tl  # noqa: E402
 
 SR = 48000
@@ -698,8 +699,8 @@ def design_p2(amb, n, dur, C):
 
 def on_line(x):
     """Heard through a phone speaker."""
-    x = band(x, 420, 3000, 0.08)
-    return np.tanh(x / (np.abs(x).max() + 1e-9) * 2.2).astype(np.float32) * 0.5
+    x = band(x, 320, 3400, 0.08)
+    return np.tanh(x / (np.abs(x).max() + 1e-9) * 1.7).astype(np.float32) * 0.5
 
 
 def place_line(voice, path, trim, comp, sg, narr):
@@ -710,7 +711,8 @@ def place_line(voice, path, trim, comp, sg, narr):
         v = echo(np.concatenate([on_line(v), pad]), (0.08, 0.19, 0.34), (0.3, 0.18, 0.1), 2600)
         place(voice, level(v, narr - 0.5), sg["t"])
     elif sg["take"] == "volta":
-        cut = int((tl.TAKES["volta"]["words"][2]["start"] - 0.05 - sg["a"]) * SR)
+        q0, q1 = edges.silence("volta", 2)           # the filter changes in the breath before the second "Não"
+        cut = int(((q0 + q1) / 2 - sg["a"]) * SR)
         near = v[:cut] * env(cut, [(0, 1), (cut / SR - 0.03, 1), (cut / SR, 0)])[:, None]
         place(voice, level(echo(np.concatenate([near, pad]), (0.05, 0.11), (0.16, 0.08), 3000), narr + 0.5), sg["t"])
         far = np.concatenate([band(v[cut:], 200, 1700), pad])
@@ -753,7 +755,7 @@ def design_p3(amb, n, dur, C):
         h = stereo(on_line(hum(d_)))
         place(amb, h * env(h.shape[0], [(0, 0), (0.08, 1), (d_ - 0.1, 1), (d_, 0)])[:, None], t0, db(g))
     place(amb, stereo(band(click(0.03), 900, 5000)), M.T_CALL + 0.1, db(-24))
-    line_hum(A(9) - 0.35, A(14), -19)
+    line_hum(A(9) - 0.35, A(14), -21)
     line_hum(A(14), M.T_MEM, -26)
     line_hum(M.T_BACK, M.T_DOOR, -27)
     ts, inh = M.T_BREATH - 0.3, False
@@ -804,13 +806,29 @@ def design_p3(amb, n, dur, C):
             place(amb, stereo(breath(0.8, inhale=inh), -0.85), ts + 0.12, db(-28))
         ts += 0.85
         inh = not inh
-    # ---- the screen lights once more
+    # ---- something in the dead glass
+    place(amb, stereo(cluster(2.0, (73.4, 77.8, 103.8), trem=0.3)), M.T_OFF + 0.2, db(-26))
+    # ---- the screen lights once more: it smiles; the mouth opens; it comes
     f = M.T_FACE
-    for dt in (0.0, 0.15, 0.27):
-        place(amb, stereo(clunk()), f + dt, db(-15))
-    place(amb, stereo(sting(1.4)), f, db(-13))
-    place(amb, stereo(sub_hit(1.8, 36)), f + 0.02, db(-9))
-    place(amb, iface(1), f + 0.5, db(-16))
+    for dt in (0.0, 0.14, 0.25, 1.03):
+        place(amb, stereo(clunk()), f + dt, db(-24))
+    place(amb, stereo(sting(1.6)), f, db(-28))
+    place(amb, stereo(sub_hit(1.8, 36)), f + 0.02, db(-18))
+    place(amb, stereo(cluster(M.T_FACE_E - f, (92.5, 98.0, 138.6, 146.8), trem=0.6)), f, db(-34))
+    for q in range(5):                            # the neck, vertebra by vertebra
+        place(amb, stereo(band(click(0.02), 700, 5200), 0.2), f + 0.62 + 0.13 * q, db(-19))
+    place(amb, stereo(sub_hit(1.2, 44)), M.T_FB, db(-15))
+    place(amb, stereo(clunk()), M.T_FB, db(-21))
+    place(amb, stereo(riser(M.T_FACE_E - M.T_FB, 200, 7000)), M.T_FB, db(-24))
+    # the scream: your own "Volta", slowed down and torn
+    sc = decode(os.path.join(ROOT, "audio/narracao", tl.TAKES["volta"]["file"]), "atrim=start=0.88:end=1.43,asetpts=PTS-STARTPTS,asetrate=26000,aresample=48000,highpass=f=90")
+    sc = np.tanh(sc / (np.abs(sc).max() + 1e-9) * 5.0).astype(np.float32)
+    k = min(len(sc), int((M.T_FACE_E - M.T_FC + 0.02) * SR))
+    sc = sc[:k] * env(k, [(0, 0), (0.05, 1), (k / SR - 0.02, 1), (k / SR, 0)])[:, None]
+    place(amb, sc, M.T_FC, db(-18))
+    place(amb, stereo(sting(0.8)), M.T_FC, db(-18))
+    place(amb, stereo(sub_hit(1.4, 34)), M.T_FC, db(-10))
+    place(amb, iface(1), M.T_FACE_E - 0.2, db(-16))
     # ---- the choice card
     c0 = M.T_CARD
     place(amb, stereo(sub_hit(2.0, 34)), c0, db(-15))
@@ -819,6 +837,15 @@ def design_p3(amb, n, dur, C):
     for i in range(3):
         place(amb, stereo(tick()), t3 + i, db(-18))
     place(amb, stereo(sub_hit(1.6, 40)), t3 + 3, db(-15))
+
+
+def voice_band(x):
+    """Zero-phase 250 Hz .. 5 kHz part of x, soft edges (x minus it is exactly the rest)."""
+    m = int(2 ** math.ceil(math.log2(len(x))))
+    X = np.fft.rfft(x, m)
+    f = np.fft.rfftfreq(m, 1 / SR) + 1e-6
+    X *= 1 / (1 + (250 / f) ** 6) / (1 + (f / 5000) ** 6)
+    return np.fft.irfft(X, m)[: len(x)].astype(np.float32)
 
 
 def main(kind, out_path):
@@ -836,8 +863,10 @@ def main(kind, out_path):
     TG = {}
     for sg in T.segs:
         path = os.path.join(nd, tl.TAKES[sg["take"]]["file"])
-        trim = "atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04," % (
-            sg["a"], sg["b"], max(0, sg["b"] - sg["a"] - 0.04))
+        ca, cb = edges.cut(sg)                      # cut in real silence; the word itself stays where the picture expects it
+        sg = dict(sg, t=sg["t"] - (sg["a"] - ca) / sg["tempo"], a=ca, b=cb)
+        trim = "atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.08," % (
+            ca, cb, max(0, cb - ca - 0.08))
         tempo = "atempo=%.4f," % sg["tempo"] if abs(sg["tempo"] - 1) > 1e-3 else ""
         if kind == "p3" and sg["kind"] == "door":
             place_line(voice, path, trim, comp, sg, NARR)
@@ -867,23 +896,35 @@ def main(kind, out_path):
     else:
         design(amb, n, dur, C)
     vrms = np.sqrt(np.convolve((voice[:, 0] ** 2 + voice[:, 1] ** 2) / 2, np.ones(2400) / 2400, mode="same"))
-    duck = 1.0 - 0.45 * np.clip(vrms / (vrms.max() * 0.25 + 1e-9), 0, 1)
-    duck = np.convolve(duck, np.ones(4800) / 4800, mode="same").astype(np.float32)
-    mixb = voice + amb * duck[:, None]
+    # hold the bed down through a whole sentence: no pumping between the words
+    hop = 480
+    lv = np.clip(vrms[: n // hop * hop].reshape(-1, hop).max(1) / (vrms.max() * 0.25 + 1e-9), 0, 1)
+    hold = np.array([lv[max(0, i - 55): i + 12].max() for i in range(len(lv))])
+    hold = np.interp(np.arange(n), np.arange(len(hold)) * hop + hop / 2, hold)
+    hold = np.convolve(hold, np.ones(9600) / 9600, mode="same").astype(np.float32)[:, None]
+    # where the words live (250 Hz to 5 kHz) the bed steps back 16 dB; the lows and the air only 4
+    mid = np.stack([voice_band(amb[:, c]) for c in (0, 1)], 1)
+    amb = (amb - mid) * (1 - 0.37 * hold) + mid * (1 - 0.84 * hold)
+    if kind == "p3":                               # phones do not play it, the limiter would only push the voice with it
+        amb -= 0.55 * band(amb, None, 110, 0.12)
+    mixb = voice + amb
     b0, b1 = C["black"]
     gate = env(n, [(0, 1), (b0 + 0.35, 1), (b0 + 0.6, 0.0), (b1 - 0.05, 0.0), (b1 + 0.1, 1), (dur, 1)])
     mixb *= gate[:, None]
     mixb *= env(n, [(0, 1), (dur - 0.4, 1), (dur, 0)])[:, None]
     mixb /= np.abs(mixb).max() / 0.89
     tmp = out_path + ".raw.wav"
+    if os.environ.get("STEMS"):
+        np.savez(os.environ["STEMS"], voice=band(voice.mean(1), None, 7000)[::3], amb=band(amb.mean(1), None, 7000)[::3], hold=hold[::480, 0])
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "pipe:0", tmp],
                    input=mixb.astype(np.float32).tobytes(), check=True)
     meas = subprocess.run(["ffmpeg", "-v", "info", "-i", tmp, "-af", "loudnorm=I=-16:TP=-1.5:LRA=20:print_format=json",
                            "-f", "null", "-"], capture_output=True, text=True).stderr
     m = json.loads(meas[meas.rindex("{"):meas.rindex("}") + 1])
-    af = ("loudnorm=I=-16:TP=-1.5:LRA=20:linear=true:measured_I={input_i}:measured_TP={input_tp}:"
-          "measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}").format(**m)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", af + ",alimiter=limit=0.84:level=false",
+    # one fixed gain, then a limiter: loudnorm silently turns dynamic when the peaks do not fit, and rides the voice
+    af = "volume=%.2fdB" % (-16.0 - float(m["input_i"]))
+    print("raw %s LUFS, peak %s, target_offset %s" % (m["input_i"], m["input_tp"], m["target_offset"]), m["normalization_type"])
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", af + ",alimiter=limit=0.84:attack=4:release=120:level=false",
                     "-ar", str(SR), "-c:a", "pcm_s24le", out_path], check=True)
     os.remove(tmp)
     print("audio:", out_path)
