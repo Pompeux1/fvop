@@ -381,10 +381,8 @@ def card(t, frame):
 
 # ============================================================================ frame
 def timer(t):
-    """The call timer: 02:40 when you answer, 00:10 at "dez segundos", 00:00 when the line dies."""
-    s9 = S(9)
-    v = np.interp(t, [T_ANSWER, s9, T_ENDED - 10, T_ENDED], [160, 160 - (s9 - T_ANSWER), 10, 0])
-    return max(0, int(math.ceil(v - 0.02)))
+    """The call timer, in real seconds: 02:07 when you answer, 00:10 at "dez segundos", 00:00 when the line dies."""
+    return max(0, int(math.ceil(T_ENDED - max(t, T_ANSWER) - 0.02)))
 
 
 LABEL = {1: "PARTE 1", 2: "PARTE 2"}
