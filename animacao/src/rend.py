@@ -63,13 +63,13 @@ PAL={'diego':C((.22,.30,.50),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,
 'kovac':C((.44,.56,.79),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.62,.80,.90),(.46,.70,.83),(0,0,0),(.07,.05,.06),(.44,.56,.79),(.10,.05,.70)),
 'daniel':C((.34,.46,.67),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.20,.17,.18),(.09,.07,.08),(.90,.87,.88),(.07,.05,.06),(.34,.46,.67),(.46,.42,.44)),
 'ivar':C((.23,.33,.52),(.62,.24,.09),(.92,.90,.90),(.62,.24,.09),(.62,.24,.09),(.68,.30,.12),(.075,.06,.07),(.13,.10,.11),(.30,.11,.05),(.23,.33,.52),(1.,.20,.16)),
-'hugo':C((.48,.58,.80),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,.09),(.15,.13,.15),(.12,.17,.27),(0,0,0),(.10,.07,.08),(.12,.08,.10),(.8,.75,.8)),
+'joaquim':C((.31,.40,.58),(.90,.84,.86),(.10,.07,.08),(.13,.09,.10),(.88,.83,.85),(.80,.76,.78),(.22,.36,.10),(0,0,0),(.10,.07,.08),(.31,.40,.58),(.36,.88,.28)),
 'mario':C((.25,.34,.54),(.90,.84,.86),(.10,.07,.08),(.13,.09,.10),(.12,.08,.09),(.22,.19,.20),(.07,.055,.065),(0,0,0),(.10,.07,.08),(.25,.34,.54),(.78,.74,.75)),
 'fx':C(*[(.95,.95,.95)]*10,(.9,.6,.8))}
 NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1'),numtex('5'),numtex('2'),numtex('3'),numtex('6'),numtex('8'),numtex('7'),numtex('12'),numtex('69')]
-NK={'hugo':2,'mario':11,'diego':0,'akari':1,'def':2,'gk':3,'mancha':4,'guadalupe':9,'pilat':9,'kovac':1,'daniel':0,'cucalouca':10,'ivar':3}
+NK={'joaquim':2,'mario':11,'diego':0,'akari':1,'def':2,'gk':3,'mancha':4,'guadalupe':9,'pilat':9,'kovac':1,'daniel':0,'cucalouca':10,'ivar':3}
 # 1 olimpia, 2 luvas, 4 laterais raspadas, 8 tatuagem, 16 listras nos ombros, 32 sem barra preta no calcao
-FL={'hugo':1,'mario':1|32|1024,'diego':1|4,'akari':1|32,'mancha':1,'def':0,'gk':2,'guadalupe':1|32,'pilat':16,'kovac':16,'daniel':16,'cucalouca':2|16|32|512,'ivar':2|8|16|32|256}
+FL={'joaquim':1|32|2048,'mario':1|32|1024,'diego':1|4,'akari':1|32,'mancha':1,'def':0,'gk':2,'guadalupe':1|32,'pilat':16,'kovac':16,'daniel':16,'cucalouca':2|16|32|512,'ivar':2|8|16|32|256}
 def actor(kind,q,expr=0,num=None,rim=.5,sway=(0,0,0)):
     m=mesh('out' if kind in('def','gk') else kind);T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
     for i,b in enumerate(BN):
@@ -149,6 +149,7 @@ def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,fl,rims,faces,nums,L,camr,camu,camf,F
                 if rz<.455:col=4
                 if .415<rz<.435:col=2 if fg&16 else 1
                 if fg&16 and .385<rz<.402:col=2
+                if fg&2048 and (rz<.375 or rz>.388) and .365<rz<.455:col=2
                 kk+=col
             elif m==3:
                 col=1

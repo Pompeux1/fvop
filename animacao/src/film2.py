@@ -109,7 +109,7 @@ def dust(im,t,col=(1.,.85,.92),n=46,seed=3):
     for x,y,s,p,z in r.random((n,5)):
         X=(x*W+40*math.sin(t*.7+p*9)+t*30*(z-.3))%W;Y=(y*H-t*(14+34*s))%H;cv2.circle(l,(int(X/2),int(Y/2)),max(1,int(1+z**4*9)),float((.18+.3*s)*(1 if z<.8 else .4)*(.6+.4*math.sin(t*3+p*20))),-1,cv2.LINE_AA)
     return screen(im,cv2.resize(cv2.GaussianBlur(l,(0,0),1.1),(W,H))[...,None]*np.array(col,np.float32))
-DARK=dict(kovac=.62,daniel=.86,mario=1.,ivar=.45,cucalouca=.5)
+DARK=dict(kovac=.62,daniel=.86,mario=1.,joaquim=.6,ivar=.45,cucalouca=.5)
 def acol(k):c=np.array(PAL[k][10],np.float32);return np.append(c,np.float32(DARK[k])) if k in DARK else c
 def aura2(im,mk,col,t,k,up,sz):
     if len(col)>3:   # aura escura: apaga o fundo e deixa so veios de luz

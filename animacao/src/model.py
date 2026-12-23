@@ -127,7 +127,7 @@ def hoop(s):return mc(lambda P:np.hypot(np.hypot(P[...,0]+.008,P[...,2]-1.622)-.
 HAIR=dict(guadalupe=lambda:hair_spiky(.12,(.085,.125),.170,(.013,.021),seed=7),
  pilat=lambda:hair_spiky(.18,(.075,.110),.150,(.013,.020),seed=12,white=lambda p,u,v:rng.random()<.11),
  kovac=lambda:hair_spiky(.52,(.070,.105),.120,(.011,.017),seed=21),
- hugo=lambda:hair_spiky(.05,(.05,.075),.095,(.013,.019),seed=41),
+ joaquim=lambda:hair_spiky(.26,(.060,.092),.135,(.013,.020),seed=41,mid=.08),
  mario=lambda:hair_spiky(.24,(.050,.075),.108,(.012,.018),seed=52,mid=.03),
  daniel=lambda:hair_spiky(.12,(.080,.120),.165,(.013,.020),seed=33,mid=.04,white=lambda p,u,v:p[1]>.004 and (v>=.3 or p[0]>-.02)),ivar=hair_ivar)
 CH=('guadalupe','pilat','kovac','daniel','cucalouca','ivar')
@@ -189,7 +189,7 @@ def facetex(kind,who):
     def line(p,c,w):
         P=np.array(p,float);cv2.polylines(im,[np.array([px(*q) for q in P],np.int32)],False,(*c,255),w,cv2.LINE_AA)
     ink=(18,10,16);yell=kind=='yell'
-    irs={'diego':((70,30,120),(70,30,120)),'akari':((70,220,60),(255,150,50)),'out':((60,60,60),)*2,'hugo':((50,95,60),)*2,'mario':((190,178,170),)*2,'mancha':((205,200,205),)*2,'guadalupe':((40,40,205),)*2,'pilat':((35,35,235),)*2,'kovac':((235,150,50),)*2,'daniel':((235,170,70),(60,190,235)),'cucalouca':((195,200,205),)*2,'ivar':((215,130,70),)*2}[who]   # BGR: [direita(-y), esquerda(+y)]
+    irs={'diego':((70,30,120),(70,30,120)),'akari':((70,220,60),(255,150,50)),'out':((60,60,60),)*2,'joaquim':((130,190,120),)*2,'mario':((190,178,170),)*2,'mancha':((205,200,205),)*2,'guadalupe':((40,40,205),)*2,'pilat':((35,35,235),)*2,'kovac':((235,150,50),)*2,'daniel':((235,170,70),(60,190,235)),'cucalouca':((195,200,205),)*2,'ivar':((215,130,70),)*2}[who]   # BGR: [direita(-y), esquerda(+y)]
     if kind=='calm':
         bc=ink if who!='diego' else (40,10,60)
         for s in(-1,1):
@@ -259,8 +259,8 @@ def build(who):
     if h is not None:V,F,N=h[:3];W=np.zeros((len(V),len(BN)),np.float32);W[:,BN.index('head')]=1;parts.append((V,F,N,np.full(len(F),7),np.full(len(F),9) if h[3] is None else h[3],W))
     if who=='daniel':
         for s in(1,-1):V,F,N=hoop(s);W=np.zeros((len(V),len(BN)),np.float32);W[:,BN.index('head')]=1;parts.append((V,F,N,np.full(len(F),8),np.full(len(F),390),W))
-    bulk={'cucalouca':.021,'ivar':.012,'mario':.013,'kovac':.003}.get(who,0)
-    nk={'cucalouca':1.24,'mario':1.13,'ivar':1.12}.get(who,1.)
+    bulk={'cucalouca':.021,'ivar':.012,'mario':.013,'joaquim':.010,'kovac':.003}.get(who,0)
+    nk={'cucalouca':1.24,'mario':1.13,'joaquim':1.10,'ivar':1.12}.get(who,1.)
     if nk>1:parts=[(v*np.array([1,1,1.])+(v-np.array([-.018,0,0]))*np.array([1,1,0])*((nk-1)*np.clip((1.585-v[:,2:3])/.05,0,1)) if m[0]==6 else v,f,n,m,i,w) for v,f,n,m,i,w in parts]
     if bulk:parts=[(v+n*(bulk if m[0] in(1,3) else bulk*.6 if m[0] in(2,5) else 0),f,n,m,i,w) for v,f,n,m,i,w in parts]
     V,F,N,M,I,W=[],[],[],[],[],[];o=0
