@@ -97,6 +97,12 @@ def hair_akari():
         a=rng.random()*6.28;e=rng.uniform(-.1,1.4);d=np.array([np.cos(a)*np.cos(e),np.sin(a)*np.cos(e),np.sin(e)]);add(np.array([-.065,0,1.825])+d*.012,[d+[0,0,.3],d*1+[-.2,0,0],d*.6+[-.2,0,-.8]],rng.uniform(.07,.13),.022)
     return cat(L)
 def hair_diego():
+    L=[(*mc(lambda P:np.maximum(ell(P,(-.012,0,1.728),(.114,.092,.112)),1.752-P[...,2]+np.clip(-P[...,0],0,1)*.12),(-.15,-.12,1.64),(.13,.12,1.88),.006),9)]
+    i=curls(L,10,640,1.30,(-.005,0,1.742),(.110,.092,.102),lambda p:p[2]>1.742+(-.03 if p[0]>.07 else 0)-max(0,-p[0])*.1,(.050,.095),(.009,.0135),.25)
+    for u in np.linspace(-.85,.85,17):
+        p,_=scalp(u,.66,1.10);j=rng.normal(0,.5);L.append(lock(p,[(1,u*.5+j,.25),(.4,-j*1.2,-1),(.3,j*1.3,-.7),(-.4,-j,-.6)],rng.uniform(.07,.10),.0105,i,.75));i+=1
+    return cat(L)
+def hair_diego_old():
     L=[(*mc(lambda P:np.maximum(ell(P,(-.012,0,1.728),(.114,.092,.112)),1.752-P[...,2]+np.clip(-P[...,0],0,1)*.12),(-.15,-.12,1.64),(.13,.12,1.88),.006),9)];i=10
     base=mc(lambda P:np.linalg.norm(P,axis=-1)-1.,(-1.2,)*3,(1.2,)*3,.34)
     n=620;g=(1+5**.5)/2
@@ -109,6 +115,35 @@ def hair_diego():
         p,_=scalp(u,.62,1.12);L.append(lock(p,[(1,u,.3),(.6,u,-1),(-.5,u*.2+rng.normal(0,.5),-.7),(.4,0,.3)],.085,.013,i,.8));i+=1
     return cat(L)
 # ----------------- texturas
+def curls(L,i,n,zspan,cen,rad,keep,ln,w,grav=.35):
+    g=(1+5**.5)/2
+    for k in range(n):
+        z=1-(k+.5)/n*zspan;r=np.sqrt(max(0,1-z*z));a=k*2*np.pi/g;d=np.array([r*np.cos(a),r*np.sin(a),z]);p=np.array(cen)+d*np.array(rad)
+        if not keep(p):continue
+        s=np.cross(d,(.3,.2,.9));s/=np.linalg.norm(s);t=np.cross(d,s);a0=rng.random()*6.28;h=rng.choice([-1,1]);st=rng.uniform(1.0,1.7);m=5
+        D=[d*(1.0-.22*j)+(s*np.cos(a0+h*j*st)+t*np.sin(a0+h*j*st))*1.05+np.array([0,0,-grav*j/3]) for j in range(m)]
+        L.append(lock(p-d*.012,D,rng.uniform(*ln),rng.uniform(*w),i,.7));i+=1
+    return i
+def hair_mancha():
+    L=[(*mc(lambda P:np.maximum(ell(P,(-.018,0,1.722),(.120,.102,.120)),np.minimum(1.0,(P[...,0]*.9-(P[...,2]-1.70)*.75-.02))),(-.15,-.13,1.58),(.13,.13,1.88),.006),9)]
+    i=curls(L,10,760,1.72,(-.014,0,1.728),(.114,.098,.112),lambda p:p[2]>1.59 and not(p[0]>.03 and p[2]<1.745-(.07 if abs(p[1])>.07 else 0)),(.060,.115),(.0085,.0135),.5)
+    for k,u in enumerate(np.linspace(-1.05,1.05,24)):
+        p,_=scalp(u,.62,1.10);j=rng.normal(0,.5);L.append(lock(p,[(1,u*.5+j,.15),(.35,-j*1.2,-1),(.30,j*1.3,-.8),(-.2,-j*1.5,-.9),(.3,j,-.4)],rng.uniform(.095,.135),.0095,i,.75));i+=1
+    return cat(L)
+def hair_mancha_old():
+    L=[(*mc(lambda P:np.maximum(ell(P,(-.018,0,1.722),(.118,.100,.118)),np.minimum(1.0,(P[...,0]*.9-(P[...,2]-1.70)*.75-.02))),(-.15,-.13,1.58),(.13,.13,1.88),.006),9)];i=10
+    base=mc(lambda P:np.linalg.norm(P,axis=-1)-1.,(-1.2,)*3,(1.2,)*3,.34);n=900;g=(1+5**.5)/2
+    for k in range(n):
+        z=1-(k+.5)/n*1.75;r=np.sqrt(max(0,1-z*z));a=k*2*np.pi/g;d=np.array([r*np.cos(a),r*np.sin(a),z])
+        p=np.array([-.012,0,1.735])+d*np.array([.128,.116,.118])*rng.uniform(.92,1.10)
+        if p[0]>.02 and p[2]<1.735-(.05 if abs(p[1])>.075 else 0)+(p[0]-.02)*.12:continue
+        if p[2]<1.60:continue
+        s=rng.uniform(.011,.020);R=np.linalg.qr(rng.normal(size=(3,3)))[0]*np.array([1,.75,1.35]);L.append(((base[0]@R.T)*s+p,base[1],base[2]@R.T/np.linalg.norm(base[2]@R.T,axis=1,keepdims=True),i));i+=1
+    for k,u in enumerate(np.linspace(-1.0,1.0,19)):
+        p,_=scalp(u,.60,1.14);j=rng.normal(0,.6);L.append(lock(p,[(1,u*.6+j,.1),(.3,-j,-1),(.25,j,-.9),(-.5,-j*1.5,-.6)],rng.uniform(.075,.115),.011,i,.8));i+=1
+    for k in range(70):
+        a=rng.uniform(.9,2*np.pi-.9);v=rng.uniform(-.35,1.3);p,d=scalp(a,v,1.18);t=rng.normal(size=3);L.append(lock(p,[d+t*.4,d*.6-t*.6+[0,0,-.3],-d*.3+t*.6+[0,0,-.7]],rng.uniform(.035,.06),.008,i,.8));i+=1
+    return cat(L)
 def facetex(kind,who):
     S=4;W,H=1000,1200;im=np.zeros((H,W,4),np.uint8)
     px=lambda y,z:(int(W/2+y*5000),int((1.80-z)*5000))
@@ -116,7 +151,17 @@ def facetex(kind,who):
     def line(p,c,w):
         P=np.array(p,float);cv2.polylines(im,[np.array([px(*q) for q in P],np.int32)],False,(*c,255),w,cv2.LINE_AA)
     ink=(18,10,16);yell=kind=='yell'
-    irs={'diego':((70,30,120),(70,30,120)),'akari':((70,220,60),(255,150,50)),'out':((60,60,60),)*2}[who]   # BGR: [direita(-y), esquerda(+y)]
+    irs={'diego':((70,30,120),(70,30,120)),'akari':((70,220,60),(255,150,50)),'out':((60,60,60),)*2,'mancha':((205,200,205),)*2}[who]   # BGR: [direita(-y), esquerda(+y)]
+    if kind=='calm':
+        bc=ink if who!='diego' else (40,10,60)
+        for s in(-1,1):
+            f=lambda a,b:(s*a,1.670+b)
+            P=[f(.016,.000),f(.024,-.0055),f(.036,-.0085),f(.048,-.0075),f(.060,-.001)];line(P,ink,17);line([f(.057,-.004),f(.067,-.006)],ink,9);line([f(.050,-.007),f(.058,-.012)],ink,8)
+            poly([f(.014,.022),f(.034,.0295),f(.060,.0245),f(.066,.019),f(.036,.0245),f(.015,.0165)],bc)
+            if who=='mancha' and s<0:
+                for P,wd in(([f(.036,-.014),f(.033,-.030),f(.040,-.052),f(.036,-.070)],9),([f(.046,-.012),f(.050,-.026),f(.047,-.040)],6)):line(P,(30,20,120),wd)
+        line([(.004,1.640),(-.003,1.636),(-.007,1.639)],ink,5)
+        poly([(-.025,1.615),(-.012,1.611),(0,1.610),(.012,1.611),(.025,1.615),(.015,1.601),(0,1.5965),(-.015,1.601)],ink);poly([(-.020,1.612),(0,1.608),(.020,1.612),(.013,1.604),(0,1.602),(-.013,1.604)],(245,245,245));line([(-.029,1.618),(-.024,1.614)],ink,6);line([(.029,1.618),(.024,1.614)],ink,6);return im
     for s,ic in((-1,irs[0]),(1,irs[1])):
         zc=1.672;f=lambda a,b:(s*a,zc+b);h=.0125 if yell else .0095
         poly([f(.017,-.004),f(.026,h*.55),f(.040,h),f(.055,h*.95),f(.063,h*.4),f(.056,-h*.75),f(.040,-h),f(.026,-h*.8)],(240,236,238))
@@ -125,6 +170,8 @@ def facetex(kind,who):
         line([f(.028,-h*.95),f(.042,-h*1.2),f(.057,-h*.8)],ink,6)
         poly([f(.010,.010),f(.030,.0175),f(.062,.034),f(.068,.031),f(.034,.0225),f(.011,.0185)],ink if who!='diego' else (40,10,60))
         line([f(.006,.013),f(.004,.003)],ink,5)
+        if who=='mancha' and s<0:
+            for P,wd in(([f(.036,-.012),f(.033,-.030),f(.040,-.052),f(.036,-.070)],9),([f(.046,-.010),f(.050,-.026),f(.047,-.040)],6),([f(.041,-.030),f(.055,-.038)],4)):line(P,(30,20,120),wd)
         if who=='akari':
             line([f(.047,-.013),f(.050,-.030),f(.044,-.052)],(40,20,60),6)
             for k in(.022,.033,.043):line([f(.041,-k),f(.056,-k+.004)],(40,20,60),4)
@@ -157,7 +204,7 @@ def build(who):
     add(mc(shirt,(-.18,-.42,.81),(.18,.42,1.54),.009),3,['pel','che','uaL','uaR'],p=4)
     add(mc(shorts,(-.18,-.28,.56),(.18,.28,1.02),.009),5,['pel','thL','thR'],p=6)
     add(mc(headf,(-.15,-.12,1.44),(.14,.12,1.84),.0055),6,['che','head'],p=5)
-    h=hair_diego() if who=='diego' else hair_akari()
+    h={'diego':hair_diego,'mancha':hair_mancha}.get(who,hair_akari)()
     if who=='out':
         h=mc(lambda P:np.maximum(ell(P,(-.018,0,1.725),(.114,.095,.114)),np.minimum(1.,(P[...,0]*.9-(P[...,2]-1.70)*.8-.015))),(-.15,-.12,1.58),(.12,.12,1.86),.006);h=(*h,None)
     V,F,N=h[:3];W=np.zeros((len(V),len(BN)),np.float32);W[:,BN.index('head')]=1;parts.append((V,F,N,np.full(len(F),7),np.full(len(F),9) if h[3] is None else h[3],W))
@@ -169,7 +216,7 @@ def build(who):
     if who=='akari':
         wh=np.isin(I,WHITE)&(M==7);M=np.where(wh,8,M)
     np.savez(f'm_{who}.npz',V=V.astype(np.float32),F=F.astype(np.int32),N=N.astype(np.float32),M=M.astype(np.int32),I=I.astype(np.int32),W=W,R=rest.astype(np.float32),
-        face0=facetex('set',who),face1=facetex('yell',who));print(who,len(V),len(F))
+        face0=facetex('set',who),face1=facetex('yell',who),face2=facetex('calm',who));print(who,len(V),len(F))
 if __name__=='__main__':
     import sys
     for w in sys.argv[1:]:build(w)

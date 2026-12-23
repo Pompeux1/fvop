@@ -54,12 +54,13 @@ C=lambda *a:np.array(a,np.float32)
 PINK=(.62,.12,1.);BLUE=(1.,.42,.18)
 PAL={'diego':C((.22,.30,.50),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,.09),(.92,.88,.90),(.32,.07,.83),(.32,.07,.83),(.10,.07,.08),(.12,.08,.10),PINK),
 'akari':C((.60,.68,.88),(.90,.84,.86),(.10,.07,.08),(.13,.09,.10),(.12,.08,.09),(.92,.88,.90),(.17,.09,.11),(.98,.88,.90),(.10,.07,.08),(.12,.08,.10),BLUE),
+'mancha':C((.24,.33,.52),(.86,.80,.82),(.10,.07,.08),(.86,.80,.82),(.12,.08,.09),(.88,.84,.86),(.075,.06,.07),(.075,.06,.07),(.10,.07,.08),(.12,.08,.10),(.95,.90,.92)),
 'def':C((.42,.52,.74),(.10,.30,.86),(.10,.30,.86),(.09,.08,.10),(.10,.30,.86),(.15,.13,.15),(.10,.11,.16),(0,0,0),(.09,.08,.10),(.42,.52,.74),(.3,.5,.9)),
 'gk':C((.42,.52,.74),(.25,.78,.72),(.25,.78,.72),(.10,.10,.10),(.25,.78,.72),(.15,.13,.15),(.08,.09,.12),(0,0,0),(.10,.10,.10),(.25,.78,.72),(.3,.8,.8)),
 'fx':C(*[(.95,.95,.95)]*10,(.9,.6,.8))}
-NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1')]
+NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1'),numtex('5'),numtex('2'),numtex('3'),numtex('6'),numtex('8'),numtex('7')]
 def actor(kind,q,expr=0,num=None,rim=.5,sway=(0,0,0)):
-    m=mesh(kind if kind in('diego','akari') else 'out');T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
+    m=mesh(kind if kind in('diego','akari','mancha') else 'out');T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
     for i,b in enumerate(BN):
         w=m['W'][:,i];k=np.nonzero(w>1e-3)[0]
         if len(k)==0:continue
@@ -67,7 +68,7 @@ def actor(kind,q,expr=0,num=None,rim=.5,sway=(0,0,0)):
     if any(sway):
         h=np.unique(m['F'][(m['M']>=7)]);r=m['R'][h];d=np.clip(np.linalg.norm(r-np.array([-.012,0,1.70]),axis=1)-.115,0,.3);O[h]+=(d**1.5*14)[:,None]*np.array(sway,np.float32)*(1+.25*np.sin(r[:,1]*60))[:,None]
     N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
-    nn={'diego':0,'akari':1,'def':2,'gk':3}[kind] if num is None else num
+    nn={'diego':0,'akari':1,'def':2,'gk':3,'mancha':4}[kind] if num is None else num
     return dict(V=O,N=N,F=m['F'],M=m['M'],I=m['I'],R=m['R'],pal=PAL[kind],face=m['face%d'%expr],num=nn,J=J,rim=rim,kind=kind)
 def _ico():
     from skimage.measure import marching_cubes
@@ -123,7 +124,7 @@ def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,rims,faces,nums,L,camr,camu,camf,Foc,
         for x in range(w):
             f=ib[y,x]
             if f<0:continue
-            a,b,c=F[f];u=bu[y,x];v=bv[y,x];t=1-u-v;ch=Ch[f];m=M[f];P=Pal[ch]
+            a,b,c=F[f];u=bu[y,x];v=bv[y,x];t=1-u-v;ch=Ch[f];m=M[f];P=Pal[ch];home=num[ch]<2 or num[ch]==4
             nx=t*N[a,0]+u*N[b,0]+v*N[c,0];ny=t*N[a,1]+u*N[b,1]+v*N[c,1];n_=t*N[a,2]+u*N[b,2]+v*N[c,2];l=math.sqrt(nx*nx+ny*ny+n_*n_)+1e-9;nx/=l;ny/=l;n_/=l
             rx=t*R[a,0]+u*R[b,0]+v*R[c,0];ry=t*R[a,1]+u*R[b,1]+v*R[c,1];rz=t*R[a,2]+u*R[b,2]+v*R[c,2]
             vx=nx*camr[0]+ny*camr[1]+n_*camr[2];vy=nx*camu[0]+ny*camu[1]+n_*camu[2];vz=-(nx*camf[0]+ny*camf[1]+n_*camf[2])
@@ -143,15 +144,15 @@ def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,rims,faces,nums,L,camr,camu,camf,Foc,
                 fr=rx>0
                 if ay<.17:
                     zc=1.155 if fr else 1.20;s=.17 if fr else .30
-                    if fr and abs(rz-zc)<s/2 and num[ch]<2:
+                    if fr and abs(rz-zc)<s/2 and home:
                         U=int(((ry if not fr else ry)*(1 if fr else -1)/s+.5)*512);V=int((.5-(rz-zc)/s)*512)
                         if 0<=U<512 and 0<=V<512 and nums[num[ch],V,U]>127:col=1
                     if not fr and abs(rz-zc)<s/2:
                         U=int((-ry/s+.5)*512);V=int((.5-(rz-zc)/s)*512)
                         if col==2:col=1
-                        if 0<=U<512 and 0<=V<512 and nums[num[ch],V,U]>127:col=2 if num[ch]<2 else 8
+                        if 0<=U<512 and 0<=V<512 and nums[num[ch],V,U]>127:col=2 if home else 8
                     elif not fr and col==2:col=1
-                if fr and num[ch]<2:
+                if fr and home:
                     d=math.hypot(ry-.085,rz-1.325)
                     if d<.036:col=8 if (d>.030 or (int((ry+1)*170)%2==0 and d<.024)) else 1
                 kk+=col
@@ -163,7 +164,7 @@ def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,rims,faces,nums,L,camr,camu,camf,Foc,
                 if rz<.635:col=8 if num[ch]!=1 else 1
                 kk+=col
             elif m==6:
-                if rz<1.50:col=9 if num[ch]<2 else 0
+                if rz<1.50:col=9 if home else 0
                 if num[ch]==0 and rz>1.70 and rx<.055 and ay>.05:col=-1
             elif m==7:col=6
             elif m==8:col=7
@@ -192,13 +193,27 @@ def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,rims,faces,nums,L,camr,camu,camf,Foc,
             elif nl<.10:q0,q1,q2=.80,.68,.70
             else:q0=q1=q2=1.
             if nl<-.55:q0*=.72;q1*=.66;q2*=.70
+            if not hair and m<10 and em<.1:
+                px=Foc/zb[y,x]
+                if m==6:hc=(rz*.8+ry*.45+rx*.3)*760.
+                else:hc=(rz*.75+ry*.5+rx*.4)*420.
+                sp=6.283/(760. if m==6 else 420.)*px
+                if sp>5.5:
+                    sh=math.sin(hc+1.5*math.sin(rz*60));lim=.86-.5*min(max((.02-nl)*.9,0.),.45)
+                    if -.50<nl<.05 and sh>lim:q0*=.50;q1*=.42;q2*=.45
+                    elif .05<=nl<.16 and sh>.93:q0*=.70;q1*=.60;q2*=.64
             q0=q0*(1-em)+em;q1=q1*(1-em)+em;q2=q2*(1-em)+em
             cr*=q0;cg*=q1;cb*=q2
-            if hair and nl>.62 and I[f]%3!=0:cr=cr*1.0+.16;cg=cg+.07;cb=cb+.12
+            if hair and nl>.50:
+                k=.20 if nl>.78 else .09
+                cr+=k*(.5+.5*P[10,0]);cg+=k*(.35+.6*P[10,1]);cb+=k*(.45+.5*P[10,2])
             if m==4 and nl>.75:cr=min(cr+.1,1)
             rm=1-max(vz,0.)
             if rm>.66 and (vx*.6+vy*.8>.12 or rims[ch]>1) and m<10:
                 k=min(rims[ch],1.3)*.9;cr=cr*(1-k*.8)+P[10,0]*k;cg=cg*(1-k*.8)+P[10,1]*k;cb=cb*(1-k*.8)+P[10,2]*k
+            if m<10:
+                gd=.80+.20*min(max(rz/1.1,0.),1.);cr*=gd+.03;cg*=gd;cb*=gd
+                if rm>.72 and vx<-.35 and vy>-.6:cr=cr*.45+.42;cg=cg*.45+.24;cb=cb*.45+.34
             out[y,x,0]=cr;out[y,x,1]=cg;out[y,x,2]=cb;out[y,x,3]=1;key[y,x]=ch*100000+kk*400+((I[f]%397) if hair else 0);nbuf[y,x,0]=vx;nbuf[y,x,1]=vy;nbuf[y,x,2]=vz
 @njit(cache=True,fastmath=True)
 def ink(key,zb,nb,out,Foc,lw):
@@ -232,7 +247,7 @@ def render(cam,actors,light=None,lw=1.):
     faces=np.zeros((len(actors),1200,1000,4),np.uint8)
     for i,a in enumerate(actors):
         if a['face'].shape[0]>2:faces[i]=a['face']
-    shade(ib,zb,bu,bv,np.concatenate(Fs),np.concatenate(Ms),np.concatenate(Is),np.concatenate(Cs),np.concatenate(Ns).astype(np.float32),np.concatenate(Rs).astype(np.float32),np.stack([a['pal'] for a in actors]).astype(np.float32),np.array([a['num'] for a in actors]),np.array([a['rim'] for a in actors],float),faces,np.stack(NUM),KEYL if light is None else nz(light),cam.r,cam.u,cam.f,cam.F,out,key,nb)
+    shade(ib,zb,bu,bv,np.concatenate(Fs),np.concatenate(Ms),np.concatenate(Is),np.concatenate(Cs),np.concatenate(Ns).astype(np.float32),np.concatenate(Rs).astype(np.float32),np.stack([a['pal'] for a in actors]).astype(np.float32),np.array([a['num'] for a in actors]),np.array([a['rim'] for a in actors],float),faces,np.stack(NUM),KEYL if light is None else nz(light),cam.r,cam.u,cam.f,cam.F*SS,out,key,nb)
     ink(key,zb,nb,out,cam.F*SS,lw)
     return cv2.resize(out,(W,H),interpolation=cv2.INTER_AREA),zb[::SS,::SS],np.where(key>=0,key//100000,-1)[::SS,::SS]
 def comp(bg,rgba):return bg*(1-rgba[...,3:])+rgba[...,:3]

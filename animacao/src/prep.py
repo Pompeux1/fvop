@@ -1,6 +1,6 @@
 import ncnn,numpy as np,cv2,onnxruntime as ort,time
-im={1:cv2.imread('src/1.png'),2:cv2.imread('src/2.png')}
-C={'d_port':(1,13,10,449,570),'d_scream':(1,928,534,1210,746),'d_neutro':(1,928,50,1210,277),'d_raiva':(1,928,293,1210,517),'d_aura':(1,587,768,1222,1263),'d_body':(1,470,42,689,745),
+im={3:cv2.imread('src/3.png'),1:cv2.imread('src/1.png'),2:cv2.imread('src/2.png')}
+C={'g_front':(3,417,3,881,484),'g_prof':(3,901,3,1243,484),'g_raiva':(3,417,500,806,792),'g_scream':(3,827,500,1242,794),'d_port':(1,13,10,449,570),'d_scream':(1,928,534,1210,746),'d_neutro':(1,928,50,1210,277),'d_raiva':(1,928,293,1210,517),'d_aura':(1,587,768,1222,1263),'d_body':(1,470,42,689,745),
 'n_body':(2,26,2,403,1238),'n_front':(2,420,2,836,533),'n_prof':(2,849,2,1238,533),'n_raiva':(2,420,551,836,963),'n_scream':(2,849,551,1238,963)}
 net=ncnn.Net();net.opt.num_threads=1;p='dl/esr/models/realesrgan-x4plus-anime';net.load_param(p+'.param');net.load_model(p+'.bin')
 def up(a,T=160,P=12):
