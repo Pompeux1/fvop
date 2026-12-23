@@ -1,5 +1,6 @@
 import sys,json
 import film2 as F2
+from PIL import Image,ImageDraw,ImageFont
 from film2 import *
 from rend import PAL
 from film2 import _r,_P0
@@ -13,6 +14,7 @@ def sc(c,t,acts,ball=None,**k):
 A_=lambda k,q,ex=0,rim=1.1,sw=(0,0,0),**z:actor(k,q,ex,rim=rim,sway=sw,**z)
 _e={}
 def talk(n,u):
+    if not __import__('os').path.exists(f'vo/{n}.npy'):return int(u*8)%2
     """boca aberta quando a voz tem energia"""
     if u<0 or u>VD[n]:return 0
     if n not in _e:x=np.load(f'vo/{n}.npy');k=2000;e=np.array([np.sqrt((x[i:i+k]**2).mean()) for i in range(0,len(x),k)]);_e[n]=e/e.max()
@@ -343,12 +345,110 @@ s40=close('k_pr',760,640,900,640,RD,[(597,765,.5),(992,664,.7)],1.15,.03)
 s41=close('k_cf',760,810,900,700,WHT,[(597,767,.35),(1030,720,.5)],1.2,-.03)
 def s42(u,d):return corner(u,d,2.2,1.3,.60,(.35,1.35),True)
 def s43(u,d):return np.zeros((H,W,3),np.float32)
-SH=[(s1,1.75),(s2,2.125),(s3,1.875),(s4,2.125),(s5,2.25),(s6,1.625),(s7,2.375),(s8,2.25),(s9,1.875+PL),(s10,2.25),(s11,2.125),(s12,1.375),(s13,1.375),(s14,1.875),(s15,2.125),(s16,2.75),(s17,1.375),(s18,2.),(s19,2.5),(s20,2.125),(s21,1.375),(s22,2.875),(s23,1.75),(s24,1.875),(s25,2.),(s26,4.125),(s27,1.75),(s28,2.),(s29,1.875),(s30,3.5),(s31,1.625),(s32,1.25),(s33,2.875),(s34,1.),(s35,1.875),(s36,3.),(s37,1.875),(s38,3.),(s39,3.5),(s40,2.625),(s41,1.75),(s42,2.25),(s43,1.)]
+# ============ epilogo: plantao e coletiva
+def quad(im,c,P,col,edge=None,a=1.):
+    q=c.p(np.array(P,float))
+    if q[:,2].min()<.05:return im
+    m=np.zeros((H,W),np.float32);k=(q[:,:2]*8).astype(np.int32);cv2.fillPoly(m,[k],1.,cv2.LINE_AA,3);im=over(im,np.ones_like(im)*np.array(col,np.float32),m[...,None]*a)
+    if edge is not None:im=np.ascontiguousarray(im.astype(np.float32));cv2.polylines(im,[k],True,tuple(float(z) for z in edge),4,cv2.LINE_AA,3)
+    return im
+def warpq(im,c,tex,P,a=1.):
+    q=c.p(np.array(P,float))[:,:2].astype(np.float32);h,w=tex.shape[:2];M=cv2.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),q)
+    t=cv2.warpPerspective(tex.astype(np.float32),M,(W,H),flags=cv2.INTER_AREA);m=cv2.warpPerspective(np.ones((h,w),np.float32),M,(W,H));return over(im,t,m[...,None]*a)
+_tx={}
+def letra(im,s,x,y,z,col,font=F,anchor='mm'):
+    p=Image.fromarray((np.clip(im,0,1)*255).astype(np.uint8));ImageDraw.Draw(p).text((x,y),s,tuple(int(v*255) for v in col),font=ImageFont.truetype(font,z),anchor=anchor);return np.array(p,np.float32)/255
+def painel():   # fundo da coletiva: listras e nome do clube, sem patrocinio
+    if 'p' not in _tx:
+        t=np.zeros((900,1600,3),np.float32)+np.array([.13,.10,.11],np.float32)
+        for y in range(6):
+            for x in range(-1,6):
+                cx=x*340+(y%2)*170+90;cy=80+y*150;t=letra(t,'OLIMPIA',cx,cy,58,(.86,.83,.85) if (x+y)%2 else (.45,.42,.44))
+        _tx['p']=cv2.GaussianBlur(t,(0,0),2.2)
+    return _tx['p']
+def telao(u):   # telao do estudio
+    t=np.zeros((560,1000,3),np.float32);g=np.linspace(0,1,1000,dtype=np.float32)[None,:,None];t+=np.array([.30,.09,.05],np.float32)*(1-g)+np.array([.08,.05,.28],np.float32)*g
+    yy,xx=np.mgrid[0:560,0:1000].astype(np.float32);t+=(np.sin((xx+yy*.6)*.045-u*3)>.75)[...,None]*.035
+    t=letra(t,'PLANTÃO',500,215,190,(1,1,1));t[330:338,170:830]=(.15,.2,1.);return letra(t,'ESPORTIVO',500,425,120,(.40,.80,1.))
+def tarja(im,u,a,b,tag='URGENTE'):
+    k=out(u/.35);x=lerp(-W,0,k);y=H-318
+    if u<0:return im
+    im=im.copy();x1=int(max(0,min(W,W+x-70)))
+    if x1>70:im[y:y+104,70:x1]=np.array([.96,.95,.96],np.float32);im[y+104:y+158,70:x1]=np.array([.14,.08,.09],np.float32);im[y-46:y,70:min(330,x1)]=np.array([.12,.10,.86],np.float32)
+    if k>.92:
+        if int(u*2.4)%2==0 or u<.9:im=text(im,tag,200,y-23,38,font=F)
+        im=text(im,a,96,y+54,66,(.08,.05,.06),font=F,anchor='lm');im=text(im,b,96,y+131,38,(1,1,1),font=B,anchor='lm')
+    im=text(im,'AO VIVO',W-120,72,36,font=F);cv2.circle(im:=np.ascontiguousarray(im.astype(np.float32)),(W-208,72),11,(.12,.1,.95),-1,cv2.LINE_AA);return im
+def tvliga(im,u):   # tela apagada que acende como TV
+    if u<.10:h_=3;w_=int(W/2*ease(u/.10))
+    elif u<.28:h_=int(H/2*ease((u-.10)/.18))+3;w_=W//2
+    else:w_=None
+    if w_ is not None:
+        o=np.zeros_like(im);y0,y1,x0,x1=max(H//2-h_,0),H//2+h_,W//2-w_,W//2+w_;o[y0:y1,x0:x1]=im[y0:y1,x0:x1]*.4+.75*(1-u/.4);return o
+    n=max(0,1-(u-.28)/.35)
+    if n>0:r=np.random.default_rng(int(u*24));g=cv2.resize(r.random((H//4,W//4)).astype(np.float32),(W,H),interpolation=cv2.INTER_NEAREST);im=over(im,np.repeat(g[...,None],3,2),n*.6)
+    return im*(1-.10*n*(YY%6<3))[...,None]
+def senta(x,y,yw,u,**k):return pose(**{**dict(pos=(x,y,.50+.004*math.sin(u*2.6)),yaw=yw,pitch=5,bend=3+1.2*math.sin(u*2.6),fL=(.42,.14,-.40),fR=(.42,-.14,-.40),hL=(.40,.13,-.13),hR=(.40,-.13,-.13),eL=(-.4,1,-.5),eR=(-.4,-1,-.5),hb=-3+1.6*math.sin(u*3.1),ht=3*math.sin(u*1.3)),**k})
+def cena(im,c,acts,lt=(.5,-.45,.8)):
+    r,z,_=render(c,acts,lt,1.);a=r[...,3];hl=np.clip(cv2.GaussianBlur(cv2.resize(a,(W//2,H//2)),(0,0),7),0,1);im=screen(im,cv2.resize(hl,(W,H))[...,None]*np.array([.16,.12,.14],np.float32));return comp(im,r)
+def s44(u,d):   # estudio
+    x=ease(u/d);c=Cam((lerp(3.5,2.9,x),lerp(.35,.15,x),1.30),(0,lerp(.42,.36,x),1.10),36,0);g=np.clip(YY/H,0,1)[...,None];im=np.array([.20,.08,.07],np.float32)*(1.1-g)+np.array([.10,.05,.10],np.float32)*g
+    for k in range(7):yy=-4.2+k*1.4;im=quad(im,c,[(-2.6,yy,0),(-2.6,yy+.05,0),(-2.6,yy+.05,3.4),(-2.6,yy,3.4)],(.75,.35,.22),a=.55)
+    im=cv2.GaussianBlur(im,(0,0),5);im=warpq(im,c,telao(u),[(-1.9,.20,2.05),(-1.9,2.45,2.05),(-1.9,2.45,.85),(-1.9,.20,.85)])
+    q=senta(0,-.12,4,u,ht=5*math.sin(u*1.7),hR=(.40,-.12,-.10+.05*max(0,math.sin(u*3.))));J=solve(q)[1];im=cena(im,c,[actor('anc',q,talk('ancora1',u-.75),rim=.9)]);P=lambda f,l,z:J['che']+J['Rc']@np.array([f,l,z])
+    im=quad(im,c,[P(.125,-.052,.115),P(.125,.052,.115),P(.150,0,-.10)],(.95,.93,.95),(.06,.04,.05));im=quad(im,c,[P(.140,-.016,.100),P(.140,.016,.100),P(.158,.024,-.08),P(.160,0,-.12),P(.158,-.024,-.08)],(.12,.10,.80),(.06,.04,.05))
+    im=quad(im,c,[(.32,-2.6,.79),(.32,2.6,.79),(.95,2.6,.76),(.95,-2.6,.76)],(.46,.30,.26),(.08,.05,.06));im=quad(im,c,[(.95,-2.6,.76),(.95,2.6,.76),(.95,2.6,-.2),(.95,-2.6,-.2)],(.20,.10,.09));im=quad(im,c,[(.955,-2.6,.73),(.955,2.6,.73),(.955,2.6,.70),(.955,-2.6,.70)],(1.,.65,.35))
+    return tvliga(tarja(im,u-.9,'REAL MADRID ELIMINADO','Derrota tira o time da competição'),u)
+def s45(u,d):   # arte da transferencia
+    w=lerp(1480,1330,ease(u/d));im=np.clip(art('k_kf',lerp(800,835,u/d),1070,w,u,pulse=.4,rot=lerp(.03,0,u/d))*1.12,0,1);k=np.clip((W*.52-XX)/(W*.34)+.15,0,1)[...,None]
+    im=im*(1-.86*k*0);im=im*(1-.75*np.clip((YY-H*.50)/(H*.2),0,1))[...,None];s=lerp(2.6,1,out((u-.25)/.16))
+    if u>.25:sh=shake(u,14*math.exp(-(u-.25)*7));im=text(im,'TRANSFERIDO',W/2+sh[0],H*.60+sh[1],170*s,(.35,.85,1.),stroke=11,shear=.12)
+    if u>.85:
+        k=out((u-.85)/.3);im=text(im,'REAL MADRID',W*.44-lerp(500,0,k),H*.735,70,(.16,.52,1.),stroke=6,shear=.1,anchor='rm');im=text(im,'OLIMPIA',W*.60+lerp(500,0,k),H*.735,92,(1,1,1),stroke=7,shear=.1,anchor='lm')
+        im=np.ascontiguousarray(im.astype(np.float32));y=int(H*.735);xx=int(W*.47);L=int(120*k);cv2.arrowedLine(im,(xx,y),(xx+L,y),(.05,.04,.05),22,cv2.LINE_AA,tipLength=.38);cv2.arrowedLine(im,(xx,y),(xx+L,y),(.35,.85,1.),11,cv2.LINE_AA,tipLength=.38)
+    im=text(im,'LUKA KOVAC',W/2,150,120,stroke=8,shear=.12) if u>.1 else im
+    return screen(im,np.full_like(im,max(0,1-u*7)))
+def clarao(im,u,sd,n=5.5,big=1.):   # flashes dos fotografos
+    r=np.random.default_rng(sd);t=0
+    while t<8:
+        t+=r.exponential(1/n);x,y,k=r.random()*W,r.uniform(.66,.86)*H,u-t;s=r.uniform(.5,1.2)*big
+        if 0<=k<.30:e=math.exp(-k*10);im=screen(im,flare(x,y,1.5*s*e,np.array([1.,.95,.92],np.float32)));im=im*(1+.16*s*e)
+    return im
+def sala(c):
+    im=np.zeros((H,W,3),np.float32)+np.array([.06,.05,.055],np.float32);return warpq(im,c,painel(),[(-1.0,-3.3,3.1),(-1.0,3.3,3.1),(-1.0,3.3,-.6),(-1.0,-3.3,-.6)])
+def mesa(im,c,u):
+    im=quad(im,c,[(.33,-2.2,.79),(.33,2.2,.79),(.92,2.2,.76),(.92,-2.2,.76)],(.90,.88,.90),(.08,.05,.06));im=quad(im,c,[(.92,-2.2,.76),(.92,2.2,.76),(.92,2.2,-.4),(.92,-2.2,-.4)],(.11,.08,.09));im=quad(im,c,[(.925,-2.2,.60),(.925,2.2,.60),(.925,2.2,.42),(.925,-2.2,.42)],(.90,.88,.90))
+    im=np.ascontiguousarray(im.astype(np.float32))
+    for y,z,cl in((-.27,1.00,(.12,.10,.80)),(-.13,.97,(.80,.35,.10)),(.02,1.0,(.12,.62,.95)),(.17,.97,(.25,.65,.25)),(.30,1.01,(.55,.52,.54))):
+        a=c.p(np.array([[.62,y*1.25,.78],[.50,y,z]]));s=c.F/a[1,2];p=[tuple(map(int,q[:2])) for q in a];cv2.line(im,p[0],p[1],(.05,.04,.05),max(3,int(s*.018)),cv2.LINE_AA);cv2.circle(im,p[1],int(s*.034),(.04,.03,.04),-1,cv2.LINE_AA);cv2.circle(im,p[1],int(s*.026),(.28,.25,.27),-1,cv2.LINE_AA)
+        o=c.p(np.array([[.53,y,z-.055]]))[0];h=int(s*.026);cv2.rectangle(im,(int(o[0])-h,int(o[1])-h),(int(o[0])+h,int(o[1])+h),cl,-1,cv2.LINE_AA);cv2.rectangle(im,(int(o[0])-h,int(o[1])-h),(int(o[0])+h,int(o[1])+h),(.04,.03,.04),3,cv2.LINE_AA)
+    return im
+def plateia(im,u,sd=3):   # jornalistas em silhueta
+    r=np.random.default_rng(sd);m=np.zeros((H,W),np.float32)
+    for i in range(7):
+        x=int(W*(i+.5)/7+r.normal(0,30));y=int(H*.93+r.uniform(-45,40)+5*math.sin(u*2+i));cv2.ellipse(m,(x,y),(66,84),0,0,360,1.,-1,cv2.LINE_AA);cv2.ellipse(m,(x,y+205),(150,140),0,0,360,1.,-1,cv2.LINE_AA)
+        if i%3==1:cv2.rectangle(m,(x+40,y-120),(x+170,y-35),1.,-1);cv2.circle(m,(x+105,y-78),46,1.,-1)
+    m=cv2.GaussianBlur(m,(0,0),6)[...,None];return over(im,np.zeros_like(im)+np.array([.045,.03,.04],np.float32),m*.97)
+KS=lambda u,**k:senta(0,0,2,u,**k)
+def s46(u,d):   # coletiva, plano aberto
+    x=ease(u/d);c=Cam((lerp(4.7,4.0,x),lerp(-.9,-.5,x),1.50),(0,0,1.02),30,0);im=sala(c);im=cena(im,c,[actor('kol',KS(u,ht=-8+6*ease((u-.4)/.5)),0,rim=.9)]);im=mesa(im,c,u);im=plateia(im,u);im=clarao(im,u,4,7.);return tarja_(im,u) if 0 else im
+def s47(u,d):   # Kovac responde
+    x=ease(u/d);c=Cam((lerp(2.35,1.85,x),lerp(.42,.22,x),1.18),(0,0,lerp(1.16,1.20,x)),36,lerp(.03,0,x));im=sala(c);im=cv2.GaussianBlur(im.astype(np.float32),(0,0),4);v=u-.12
+    q=KS(u,hb=-4-5*ease((u-2.)/.6),ht=4-6*ease((u-1.7)/.5));im=cena(im,c,[actor('kol',q,talk('kovac3',v),rim=1.1)]);im=mesa(im,c,u);im=clarao(im,u,9,3.5,.8)
+    k=out((u-.25)/.3)
+    if u>.25:x0=int(640*k);im=im.copy();im[H-322:H-172,0:x0]=im[H-322:H-172,0:x0]*.08+.03;im[H-172:H-164,0:x0]=np.array([.35,.85,1.],np.float32);im=text(im,'LUKA KOVAC',70-lerp(700,0,k),H-268,74,font=F,anchor='lm',stroke=6,shear=.1);im=text(im,'NOVO REFORÇO DO OLIMPIA',72-lerp(700,0,k),H-205,42,(.35,.85,1.),font=B,anchor='lm',stroke=4)
+    return im
+def s48(u,d):   # olhos: flash final
+    w=lerp(900,720,ease(u/d));cx,cy=815,960;im=np.clip(art('k_kf',cx,cy,w,u,rot=lerp(-.02,.0,u/d),pulse=.6)*1.1,0,1);im=eyes(im,'k_kf',cx,cy,w,[(560,975,.45),(1075,945,.55)],IB,u);im=screen(im,embers(u,WHT,40,5));im=im*min(1,.3+u/.15);im[:150]=0;im[H-150:]=0
+    h=u-(d-.30)
+    return screen(im,np.full_like(im,min(1,h/.12))) if h>0 else im
+def s49(u,d):return np.full((H,W,3),max(0,1-u/.18)**2,np.float32)
+SH=[(s1,1.75),(s2,2.125),(s3,1.875),(s4,2.125),(s5,2.25),(s6,1.625),(s7,2.375),(s8,2.25),(s9,1.875+PL),(s10,2.25),(s11,2.125),(s12,1.375),(s13,1.375),(s14,1.875),(s15,2.125),(s16,2.75),(s17,1.375),(s18,2.),(s19,2.5),(s20,2.125),(s21,1.375),(s22,2.875),(s23,1.75),(s24,1.875),(s25,2.),(s26,4.125),(s27,1.75),(s28,2.),(s29,1.875),(s30,3.5),(s31,1.625),(s32,1.25),(s33,2.875),(s34,1.),(s35,1.875),(s36,3.),(s37,1.875),(s38,3.),(s39,3.5),(s40,2.625),(s41,1.75),(s42,2.25),(s43,1.25),(s44,4.75),(s45,3.125),(s46,2.875),(s47,4.75),(s48,1.625),(s49,1.25)]
 T=[0]
 for _,d_ in SH:T.append(T[-1]+d_)
 NF=round(T[-1]*24)
 # fala: plano, atraso, arquivo, legenda, narrador?
-LN=[(1,.35,'n1','Olimpia contra Real Madrid! Kovac encara Guadalupe!',1),(3,.08,'kovac1','Daqui você não passa!',0),(4,.08,'guada','Você já ficou pra trás.',0),(6,1.35,'n2','Falta dura! Cartão AMARELO pro Kovac!',1),(8,.05,'kovac2','O quê?! Eu nem encostei!',0),(9,PL+.08,'diego1','Essa bola... é minha.',0),(10,1.70,'n3','Diego bateu! DEFENDEU Ivar Eriksson!',1),(12,.10,'akari1','Sobrou pra mim!',0),(14,.55,'n4','De novo ele! Que defesa! Escanteio!',1),(16,.10,'ivar1','Ninguém... passa por mim.',0),(17,-.02,'diego2','Sobe, irmão!',0),(18,.55,'mancha','É MINHA!',0),(19,.45,'n5','Impossível! Ele pega TUDO!',1),(20,.45,'akari2','Agora... ENTRA!',0),(23,.08,'ivar2','Acabou pra vocês.',0),(24,.05,'ivar3','Daniel! Contra-ataque!',0),(26,.15,'daniel','O futebol é arte. E eu sou o artista.',0),(29,.12,'joaquim','Mario, fecha nele!',0),(31,.06,'mario','Pra onde ele foi?!',0),(32,.03,'pilat1','',0),(35,.03,'cuca1','',0),(37,.40,'n6','NA TRAVE! Por um triz! Cucalouca salva o Olimpia!',1),(40,.12,'pilat2','Da próxima... não escapa.',0),(41,.45,'cuca2','Pode vir.',0)]
+LN=[(1,.35,'n1','Olimpia contra Real Madrid! Kovac encara Guadalupe!',1),(3,.08,'kovac1','Daqui você não passa!',0),(4,.08,'guada','Você já ficou pra trás.',0),(6,1.35,'n2','Falta dura! Cartão AMARELO pro Kovac!',1),(8,.05,'kovac2','O quê?! Eu nem encostei!',0),(9,PL+.08,'diego1','Essa bola... é minha.',0),(10,1.70,'n3','Diego bateu! DEFENDEU Ivar Eriksson!',1),(12,.10,'akari1','Sobrou pra mim!',0),(14,.55,'n4','De novo ele! Que defesa! Escanteio!',1),(16,.10,'ivar1','Ninguém... passa por mim.',0),(17,-.02,'diego2','Sobe, irmão!',0),(18,.55,'mancha','É MINHA!',0),(19,.45,'n5','Impossível! Ele pega TUDO!',1),(20,.45,'akari2','Agora... ENTRA!',0),(23,.08,'ivar2','Acabou pra vocês.',0),(24,.05,'ivar3','Daniel! Contra-ataque!',0),(26,.15,'daniel','O futebol é arte. E eu sou o artista.',0),(29,.12,'joaquim','Mario, fecha nele!',0),(31,.06,'mario','Pra onde ele foi?!',0),(32,.03,'pilat1','',0),(35,.03,'cuca1','',0),(37,.40,'n6','NA TRAVE! Por um triz! Cucalouca salva o Olimpia!',1),(40,.12,'pilat2','Da próxima... não escapa.',0),(41,.45,'cuca2','Pode vir.',0),(44,.75,'ancora1','Plantão esportivo! Após a derrota e a eliminação do Real Madrid...',1),(45,.05,'ancora2','Luka Kovac é transferido para o Olimpia!',1),(46,.35,'rep1','Kovac! Por que o Olimpia?',1),(47,.12,'kovac3','Porque eu odeio perder. Então vim jogar com quem me venceu.',0)]
 def cap_(im,t):
     for k,o,n,s,nar in LN:
         a=T[k-1]+o

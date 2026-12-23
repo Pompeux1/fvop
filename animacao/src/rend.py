@@ -68,13 +68,17 @@ PAL={'diego':C((.22,.30,.50),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,
 'ref':C((.38,.48,.70),(.17,.14,.16),(.10,.08,.09),(.13,.11,.12),(.13,.11,.12),(.12,.10,.12),(.08,.07,.09),(0,0,0),(.60,.60,.62),(.38,.48,.70),(.7,.7,.7)),
 'rm':C((.40,.50,.73),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.15,.13,.15),(.10,.10,.15),(0,0,0),(.07,.05,.06),(.40,.50,.73),(.3,.5,.9)),
 'rm2':C((.24,.33,.52),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.85,.82,.84),(.06,.05,.06),(0,0,0),(.07,.05,.06),(.24,.33,.52),(.3,.5,.9)),
+'anc':C((.40,.50,.73),(.20,.10,.07),(.17,.08,.06),(.13,.08,.07),(.13,.08,.07),(.10,.08,.09),(.09,.07,.09),(0,0,0),(.92,.90,.92),(.20,.10,.07),(.7,.5,.4)),
 'fx':C(*[(.95,.95,.95)]*10,(.9,.6,.8))}
 NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1'),numtex('5'),numtex('2'),numtex('3'),numtex('6'),numtex('8'),numtex('7'),numtex('12'),numtex('69'),np.zeros((512,512),np.uint8)]
-NK={'ref':12,'rm':8,'rm2':6,'joaquim':2,'mario':11,'diego':0,'akari':1,'def':2,'gk':3,'mancha':4,'guadalupe':9,'pilat':9,'kovac':1,'daniel':0,'cucalouca':10,'ivar':3}
+NK={'anc':12,'kol':12,'ref':12,'rm':8,'rm2':6,'joaquim':2,'mario':11,'diego':0,'akari':1,'def':2,'gk':3,'mancha':4,'guadalupe':9,'pilat':9,'kovac':1,'daniel':0,'cucalouca':10,'ivar':3}
 # 1 olimpia, 2 luvas, 4 laterais raspadas, 8 tatuagem, 16 listras nos ombros, 32 sem barra preta no calcao
-FL={'ref':0,'rm':16,'rm2':16,'joaquim':1|32|2048,'mario':1|32|1024,'diego':1|4,'akari':1|32,'mancha':1,'def':0,'gk':2,'guadalupe':1|32,'pilat':16,'kovac':16,'daniel':16,'cucalouca':2|16|32|512,'ivar':2|8|16|32|256}
+FL={'anc':0,'kol':1|32,'ref':0,'rm':16,'rm2':16,'joaquim':1|32|2048,'mario':1|32|1024,'diego':1|4,'akari':1|32,'mancha':1,'def':0,'gk':2,'guadalupe':1|32,'pilat':16,'kovac':16,'daniel':16,'cucalouca':2|16|32|512,'ivar':2|8|16|32|256}
+PAL['kol']=PAL['kovac'].copy()
+for _i in(1,2,3,4,8):PAL['kol'][_i]=PAL['akari'][_i]
+PAL['kol'][10]=(.75,.70,.72)
 def actor(kind,q,expr=0,num=None,rim=.5,sway=(0,0,0)):
-    m=mesh({'def':'out','gk':'out','ref':'hugo','rm':'hugo','rm2':'mancha'}.get(kind,kind));T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
+    m=mesh({'def':'out','gk':'out','ref':'hugo','rm':'hugo','rm2':'mancha','anc':'hugo','kol':'kovac'}.get(kind,kind));T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
     for i,b in enumerate(BN):
         w=m['W'][:,i];k=np.nonzero(w>1e-3)[0]
         if len(k)==0:continue

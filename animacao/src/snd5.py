@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-S=48000;N=round(2238/24*S);L=np.zeros((N,2));r=np.random.default_rng(1)
+S=48000;N=round(2685/24*S);L=np.zeros((N,2));r=np.random.default_rng(1)
 tt=lambda d:np.arange(int(d*S))/S
 def add(t,x,g=1,pan=0):
     i=int(t*S);j=max(0,-i);i=max(i,0);x=x[j:][:N-i];L[i:i+len(x),0]+=x*g*(1-max(pan,0));L[i:i+len(x),1]+=x*g*(1+min(pan,0))
@@ -77,7 +77,22 @@ def heart(t,g=1.):add(t,drum(44),g);add(t+.2,drum(38),g*.65)
 for q in(1.6,2.7):heart(T(39,q),.8)
 heart(T(40,1.),.8);heart(T(40,2.1),.9);heart(T(41,.6),1.);heart(T(42,.35),1.1);heart(T(42,1.35),1.25)
 add(T(42,1.75),whistle(.48),1.)
-SFX_END=int(T(43)*S)
+SFX_END=int(T(43)*S);SFX_ON=int(T(44)*S);FIM=int(T(49,.9)*S)
+# epilogo: TV liga, vinheta de plantao, sala de imprensa com flashes
+def clique(d=.12):t=tt(d);return bp(noise(d),1800,9000)*np.exp(-t*75)*1.3+np.interp(t,[0,.05,.055,.12],[0,0,1,0])*bp(noise(d),2500,8000)*.5
+t=tt(.6);add(T(44,.02),np.sin(2*np.pi*np.cumsum(200+9000*np.exp(-t*9)*0+1500*t)/S)*np.exp(-t*7)*.25,.6);add(T(44,.02),clique(),.8);add(T(44,.28),bp(noise(.45),1500,9000)*np.linspace(1,0,int(.45*S))**2*.35,.8)
+def metalzinho(f,d=.5):t=tt(d);return np.tanh(lp(sum(((f*m*t)%1-.5) for m in(1,1.005,1.5,2)),3200)*1.6)*np.minimum(t/.01,1)*np.exp(-t*4.5)*.45
+for q,f in((.35,392),(.50,392),(.65,523.3),(.80,784)):add(T(44,q),metalzinho(f),.8);add(T(44,q),drum(70),.6)
+for j,q in enumerate(np.arange(T(44,1.),T(46),.25)):add(q,drum(58 if j%4 else 46),.22);add(q,metalzinho([196,196,233,262][j%4],.2),.16)
+add(T(44,.9),pad(4.,[65.4,98,130.8]),.8);add(T(45),boom(1.4,180),1.);add(T(45),whoosh(.4),.7);add(T(45,.25),boom(1.1,160),.9);add(T(45,.85),whoosh(.45),.8);add(T(45,.2),pad(3.1,[73.4,110,146.8]),1.)
+a=T(48)-T(46);x=bp(noise(a),250,900)*.045*(1+.4*np.sin(2*np.pi*1.7*tt(a)))*np.interp(tt(a),[0,.15,2.6,3.4,a],[0,1.,1,.35,.2]);add(T(46),x,1.)
+for sd,k,n in((4,46,7.),(9,47,3.5)):
+    q=np.random.default_rng(sd);z=0
+    while True:
+        z+=q.exponential(1/n);xx=q.random();q.uniform();q.uniform()
+        if z>F.SH[k-1][1]:break
+        add(T(k,z),clique(),.45,xx*1.2-.6)
+add(T(47),pad(4.9,[49,73.4,98]),1.);add(T(47,2.35),drum(42),.8);add(T(48),boom(1.2,170),1.);add(T(48,.45),shing(2300),.5);add(T(48,.2),swell(1.12),1.1);add(T(48,F.SH[47][1]-.30),clique(),1.6);add(T(48,F.SH[47][1]-.28),boom(1.8,190,28,3.3),1.3)
 ir=noise(1.3)*np.exp(-tt(1.3)*4.5);ir=bp(ir,200,5000);ir/=np.sqrt((ir**2).sum())
 w=np.stack([fftconvolve(L[:,c],np.roll(ir,c*400))[:N] for c in(0,1)],1);x=np.tanh((L+.2*w)*.8);x*=.62/np.abs(x).max()
 # falas: niveladas, com a trilha abaixando
@@ -86,7 +101,7 @@ for k,o,n,s_,nar in F.LN:
     v=np.load(f'vo/{n}.npy').astype(float);v=sosfilt(butter(2,90,'high',fs=S,output='sos'),v);a=np.abs(v);act=v[a>a.max()*.08];v*=(.135 if nar else .15)/np.sqrt((act**2).mean());v=np.tanh(v*1.6)/1.6
     e=fftconvolve(v,np.r_[np.zeros(int(.09*S)),1])[:len(v)]*(.10 if not nar else .16);v=v+e;i=int(T(k,o)*S);v=v[:N-i];p=PAN.get(n,0);V[i:i+len(v),0]+=v*(1-max(p,0));V[i:i+len(v),1]+=v*(1+min(p,0));duck[max(i-2400,0):i+len(v)]=1
 duck=sosfilt(butter(1,5,'low',fs=S,output='sos'),duck)
-m=x*(1-.62*duck[:,None])+V*1.75;m=np.tanh(m*1.05);m[SFX_END-240:SFX_END]*=np.linspace(1,0,240)[:,None];m[SFX_END:]=0;m*=.92/np.abs(m).max()
+m=x*(1-.62*duck[:,None])+V*1.75;m=np.tanh(m*1.05);m[SFX_END-240:SFX_END]*=np.linspace(1,0,240)[:,None];m[SFX_END:SFX_ON]=0;m[FIM-24000:FIM]*=np.linspace(1,0,24000)[:,None];m[FIM:]=0;m*=.92/np.abs(m).max()
 wavfile.write('snd5.wav',S,(m*32767).astype(np.int16));print('nan',np.isnan(m).any(),'rms',np.sqrt((m**2).mean()).round(3))
 for k,o,n,s_,nar in F.LN:
     i=int(T(k,o)*S);j=i+int(F.VD[n]*S);a=np.sqrt((V[i:j]**2).mean())*1.75;b=np.sqrt(((x*(1-.62*duck[:,None]))[i:j]**2).mean());print(n,'voz/fundo dB',round(20*np.log10(a/b),1),end=' | ')
