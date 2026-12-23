@@ -122,8 +122,28 @@ def s7(u,d):   # cartao amarelo
 def s8(u,d):   # kovac reclama com a mao na cabeca
     x=u/d;k=ease(u/.35);q=IDLE(-38.6,-4.7,20,u*1.5,hL=(.32,.36,-.02+.04*math.sin(u*9)),hR=(lerp(.2,.10,k),lerp(-.3,-.06,k),lerp(-.2,.43,k)),eR=(.1,-1,.1),hb=-6-8*k,ht=8*math.sin(u*4));c=Cam((-36.9,-5.2+.25*x,1.52),(-38.6,-4.7,1.52),lerp(38,33,x),.05)
     im,_,_=sc(c,u,[A_('kovac',q,talk('kovac2',u-.05),1.2)],au=[(0,acol('kovac'),.9)],wallt=u,withgoal=False,lt=(.5,-.6,.7),blur=3.4);return im
-def s9(u,d):   # Diego: olhos, aura rosa
-    return c2_(u,d)
+PL=2.375   # duracao do Diego colocando a bola
+def dplace(t):
+    """chega com a bola nas maos, agacha, coloca no chao, levanta"""
+    X,Y=K0[0]-.62,K0[1]-.02;st=dict(yaw=2.)
+    hold=dict(hL=(.30,-.09,-.20),hR=(.30,.09,-.20),eL=(-.5,1,-.3),eR=(-.5,-1,-.3))
+    a=pose(pos=(X-.10,Y,.90),pitch=6,fL=(.12,.13,-.80),fR=(-.12,-.13,-.80),hb=-8,**hold,**st)
+    dn=pose(pos=(X,Y,.47),pitch=46,bend=24,fL=(.20,.27,-.38),fR=(-.30,-.14,-.36),tR=48,hL=(.45,-.08,-.24),hR=(.45,.08,-.24),eL=(-.3,1,0),eR=(-.3,-1,0),hb=-34,**st)
+    J=solve(dn)[1];dx=K0-(J['hL']+J['hR'])/2+np.array([-.05,0,.03]);dn['pos'][:2]+=dx[:2]
+    rel=pose(pos=(dn['pos'][0]-.05,Y,.50),pitch=40,bend=20,fL=(.20,.25,-.40),fR=(-.28,-.14,-.38),tR=46,hL=(.24,.10,-.38),hR=(.24,-.10,-.38),eL=(-.3,1,0),eR=(-.3,-1,0),hb=-20,**st)
+    up=pose(pos=(X-.12,Y,.92),pitch=2,fL=(.08,.13,-.83),fR=(-.10,-.13,-.83),hL=(.04,.27,-.43),hR=(.04,-.27,-.43),eL=(-.8,.6,0),eR=(-.8,-.6,0),hb=-6,**st)
+    return keyed([(0,a),(.25,a),(.95,dn),(1.12,dn),(1.38,rel),(2.1,up),(2.6,up)],t)
+def plball(t):
+    if t>=1.0:return K0.copy(),.3
+    J=solve(dplace(t))[1];p=(J['hL']+J['hR'])/2+J['Rc']@np.array([.07,0,-.02]);k=ease((t-.70)/.30);return p*(1-k)+K0*k,.3
+def splace(u,d):
+    x=ease(u/d);c=Cam((K0[0]+lerp(2.5,1.75,x),K0[1]-lerp(1.55,1.15,x),lerp(.62,.34,x)),(K0[0]-.34,K0[1],lerp(.80,.62,ease((u-.2)/.8)) if u<1.4 else lerp(.62,.92,ease((u-1.4)/.8))),50,lerp(.05,-.02,x))
+    h=u-1.0;im,_,_=sc(c,u,[A_('diego',dplace(u),0,1.2)],ball=plball,au=[(0,PINK,.25+.9*ease((u-1.0)/.9))],wallt=u,withgoal=False,lt=(.6,-.5,.7),blur=3.2)
+    if h>0:
+        b=c.p(K0)[0];im=shock(im,b[0],b[1],h,PINK,2.2,900,22,3.);im=screen(im,(np.exp(-np.hypot(XX-b[0],(YY-b[1])*1.6)/150)*.55*math.exp(-h*1.6))[...,None]*PINK)
+    return im*min(1,.25+u/.15)
+def s9(u,d):   # Diego coloca a bola; olhos, aura rosa
+    return splace(u,PL) if u<PL-1e-6 else c2_(u-PL,d-PL)
 _gk1=lambda t:None
 G1=np.array([-.62,2.55,2.02]);T1=.92;B1=fly(K0,G1,T1,arc=.55,cur=-2.1,after=(-11.5,3.4,.13))
 def s10(u,d):setball(B1);return p5(u,d)
@@ -323,12 +343,12 @@ s40=close('k_pr',760,640,900,640,RD,[(597,765,.5),(992,664,.7)],1.15,.03)
 s41=close('k_cf',760,810,900,700,WHT,[(597,767,.35),(1030,720,.5)],1.2,-.03)
 def s42(u,d):return corner(u,d,2.2,1.3,.60,(.35,1.35),True)
 def s43(u,d):return np.zeros((H,W,3),np.float32)
-SH=[(s1,1.75),(s2,2.125),(s3,1.875),(s4,2.125),(s5,2.25),(s6,1.625),(s7,2.375),(s8,2.25),(s9,1.875),(s10,2.25),(s11,2.125),(s12,1.375),(s13,1.375),(s14,1.875),(s15,2.125),(s16,2.75),(s17,1.375),(s18,2.),(s19,2.5),(s20,2.125),(s21,1.375),(s22,2.875),(s23,1.75),(s24,1.875),(s25,2.),(s26,4.125),(s27,1.75),(s28,2.),(s29,1.875),(s30,3.5),(s31,1.625),(s32,1.25),(s33,2.875),(s34,1.),(s35,1.875),(s36,3.),(s37,1.875),(s38,3.),(s39,3.5),(s40,2.625),(s41,1.75),(s42,2.25),(s43,1.)]
+SH=[(s1,1.75),(s2,2.125),(s3,1.875),(s4,2.125),(s5,2.25),(s6,1.625),(s7,2.375),(s8,2.25),(s9,1.875+PL),(s10,2.25),(s11,2.125),(s12,1.375),(s13,1.375),(s14,1.875),(s15,2.125),(s16,2.75),(s17,1.375),(s18,2.),(s19,2.5),(s20,2.125),(s21,1.375),(s22,2.875),(s23,1.75),(s24,1.875),(s25,2.),(s26,4.125),(s27,1.75),(s28,2.),(s29,1.875),(s30,3.5),(s31,1.625),(s32,1.25),(s33,2.875),(s34,1.),(s35,1.875),(s36,3.),(s37,1.875),(s38,3.),(s39,3.5),(s40,2.625),(s41,1.75),(s42,2.25),(s43,1.)]
 T=[0]
 for _,d_ in SH:T.append(T[-1]+d_)
 NF=round(T[-1]*24)
 # fala: plano, atraso, arquivo, legenda, narrador?
-LN=[(1,.35,'n1','Olimpia contra Real Madrid! Kovac encara Guadalupe!',1),(3,.08,'kovac1','Daqui você não passa!',0),(4,.08,'guada','Você já ficou pra trás.',0),(6,1.35,'n2','Falta dura! Cartão AMARELO pro Kovac!',1),(8,.05,'kovac2','O quê?! Eu nem encostei!',0),(9,.08,'diego1','Essa bola... é minha.',0),(10,1.70,'n3','Diego bateu! DEFENDEU Ivar Eriksson!',1),(12,.10,'akari1','Sobrou pra mim!',0),(14,.55,'n4','De novo ele! Que defesa! Escanteio!',1),(16,.10,'ivar1','Ninguém... passa por mim.',0),(17,-.02,'diego2','Sobe, irmão!',0),(18,.55,'mancha','É MINHA!',0),(19,.45,'n5','Impossível! Ele pega TUDO!',1),(20,.45,'akari2','Agora... ENTRA!',0),(23,.08,'ivar2','Acabou pra vocês.',0),(24,.05,'ivar3','Daniel! Contra-ataque!',0),(26,.15,'daniel','O futebol é arte. E eu sou o artista.',0),(29,.12,'joaquim','Mario, fecha nele!',0),(31,.06,'mario','Pra onde ele foi?!',0),(32,.03,'pilat1','',0),(35,.03,'cuca1','',0),(37,.40,'n6','NA TRAVE! Por um triz! Cucalouca salva o Olimpia!',1),(40,.12,'pilat2','Da próxima... não escapa.',0),(41,.45,'cuca2','Pode vir.',0)]
+LN=[(1,.35,'n1','Olimpia contra Real Madrid! Kovac encara Guadalupe!',1),(3,.08,'kovac1','Daqui você não passa!',0),(4,.08,'guada','Você já ficou pra trás.',0),(6,1.35,'n2','Falta dura! Cartão AMARELO pro Kovac!',1),(8,.05,'kovac2','O quê?! Eu nem encostei!',0),(9,PL+.08,'diego1','Essa bola... é minha.',0),(10,1.70,'n3','Diego bateu! DEFENDEU Ivar Eriksson!',1),(12,.10,'akari1','Sobrou pra mim!',0),(14,.55,'n4','De novo ele! Que defesa! Escanteio!',1),(16,.10,'ivar1','Ninguém... passa por mim.',0),(17,-.02,'diego2','Sobe, irmão!',0),(18,.55,'mancha','É MINHA!',0),(19,.45,'n5','Impossível! Ele pega TUDO!',1),(20,.45,'akari2','Agora... ENTRA!',0),(23,.08,'ivar2','Acabou pra vocês.',0),(24,.05,'ivar3','Daniel! Contra-ataque!',0),(26,.15,'daniel','O futebol é arte. E eu sou o artista.',0),(29,.12,'joaquim','Mario, fecha nele!',0),(31,.06,'mario','Pra onde ele foi?!',0),(32,.03,'pilat1','',0),(35,.03,'cuca1','',0),(37,.40,'n6','NA TRAVE! Por um triz! Cucalouca salva o Olimpia!',1),(40,.12,'pilat2','Da próxima... não escapa.',0),(41,.45,'cuca2','Pode vir.',0)]
 def cap_(im,t):
     for k,o,n,s,nar in LN:
         a=T[k-1]+o
@@ -340,7 +360,7 @@ def frame(i):
     if np.abs(im[...,0]-im[...,2]).max()>=.01:im=grade(im)+np.random.default_rng(i).normal(0,.010,(H,W,1)).astype(np.float32)
     im=np.clip(cap_(np.nan_to_num(im).astype(np.float32),t),0,1);return (im*255).astype(np.uint8)
 if __name__=='__main__':
-    import os;a=sys.argv;os.makedirs('fr4',exist_ok=True)
+    import os;a=sys.argv;os.makedirs('fr5',exist_ok=True)
     if a[1]=='info':
         print(T[-1],NF)
         for j in range(len(LN)-1):
@@ -349,11 +369,11 @@ if __name__=='__main__':
     elif a[1]=='prev':
         for s in a[2:]:
             k,u=s.split(':');i=round((T[int(k)-1]+float(u))*24)
-            try:cv2.imwrite(f'fr4/p{int(k):02d}_{i:04d}.jpg',cv2.resize(frame(i),(720,540),interpolation=cv2.INTER_AREA))
+            try:cv2.imwrite(f'fr5/p{int(k):02d}_{i:04d}.jpg',cv2.resize(frame(i),(720,540),interpolation=cv2.INTER_AREA))
             except Exception as e:import traceback;print(s);traceback.print_exc(limit=-3)
     else:
         for i in range(int(a[2]),int(a[3])):
-            o=f'fr4/f{i:04d}.jpg'
+            o=f'fr5/f{i:04d}.jpg'
             try:os.close(os.open(o+'.lk',os.O_CREAT|os.O_EXCL))
             except FileExistsError:continue
             cv2.imwrite(o,frame(i),[1,95])

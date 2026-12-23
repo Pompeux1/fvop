@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-S=48000;N=round(2181/24*S);L=np.zeros((N,2));r=np.random.default_rng(1)
+S=48000;N=round(2238/24*S);L=np.zeros((N,2));r=np.random.default_rng(1)
 tt=lambda d:np.arange(int(d*S))/S
 def add(t,x,g=1,pan=0):
     i=int(t*S);j=max(0,-i);i=max(i,0);x=x[j:][:N-i];L[i:i+len(x),0]+=x*g*(1-max(pan,0));L[i:i+len(x),1]+=x*g*(1+min(pan,0))
@@ -53,9 +53,10 @@ for i,(a,b) in enumerate(((1,3),(3,5),(5,7),(7,9),(9,11),(11,13),(13,15),(15,17)
 for a,b,g,dt in((1,3,.3,.1875),(5,6,.35,.1875),(10,15,.28,.1875),(17,20,.30,.1875),(21,22,.35,.1875),(24,26,.30,.1875),(27,32,.36,.1667),(33,36,.36,.1667)):
     for j,q in enumerate(np.arange(T(a),T(b),dt)):add(q,drum(48 if j%4==0 else 64),g*(1.5 if j%4==0 else 1))
 add(T(1),boom(1.6),.7);add(T(1,.25),whoosh(.4),.6);steps(T(2),9,.22,.6);add(T(2,.15),boom(.8),.5)
-for k,p in((3,.2),(4,-.2),(9,0),(16,0),(20,.1),(23,0),(26,-.1),(31,0)):add(T(k),boom(.8),.6);add(T(k,.2),shing(2300),.4,-.3);add(T(k,.35),shing(1900),.45,.3)
+add(T(9,F.PL),boom(.8),.6);add(T(9,F.PL+.2),shing(2300),.4,-.3)
+for k,p in((3,.2),(4,-.2),(16,0),(20,.1),(23,0),(26,-.1),(31,0)):add(T(k),boom(.8),.6);add(T(k,.2),shing(2300),.4,-.3);add(T(k,.35),shing(1900),.45,.3)
 steps(T(5),8,.24,.7);add(T(5,.45),whoosh(.6),1.1);add(T(5,.95),whoosh(.4),.8,.3);add(T(6),bp(noise(.5),200,2500)*tt(.5)*1.2,.9);add(T(6,.36),boom(1.1,180),1.);add(T(6,.36),kick(),.8);add(T(6,1.05),bp(noise(.4),80,600)*np.exp(-tt(.4)*12)*1.3,.8);add(T(6,.85),whistle(.6),.8)
-add(T(7,.25),shing(1700,1.4),.6);add(T(7,.25),boom(.8),.6);add(T(9,.1),zap(1.6,80),.4);add(T(9),swell(1.8),.6)
+add(T(7,.25),shing(1700,1.4),.6);add(T(7,.25),boom(.8),.6);add(T(9,F.PL+.1),zap(1.6,80),.4);add(T(9,F.PL),swell(1.8),.6);add(T(9,.25),whoosh(.7),.35);add(T(9,1.),bp(noise(.18),90,900)*np.exp(-tt(.18)*30)*1.5,.9);add(T(9,1.02),boom(1.2,110,38),.6);add(T(9,1.1),fire_(1.3),.45);add(T(9,1.1),swell(1.2),.35);add(T(9,.05),st(0),.5);add(T(9,1.9),st(0),.5)
 steps(T(10,.2),5,.2,.7);shot10=1.65;add(T(10,shot10-.7),swell(.7),.9);add(T(10,shot10),kick(),1.4);add(T(10,shot10),boom(1.4),1.);add(T(10,shot10+.05),zap(.5,120),.5)
 savefx(11,1.02);steps(T(12),7,.2,.7);shotfx(13,.62);savefx(14,.85);add(T(15,.3),whoosh(.4),.6);add(T(15,.45),whistle(.4),.6)
 shotfx(17,.62);add(T(18),whoosh(.8),.9);add(T(18,.2),zap(1.2,130),.5);add(T(18,1.35),boom(1.4,180),1.1);savefx(19,.75);add(T(20,.1),zap(1.8,120),.4);shotfx(21,.62)
