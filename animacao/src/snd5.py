@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-S=48000;N=round(2685/24*S);L=np.zeros((N,2));r=np.random.default_rng(1)
+S=48000;N=round(2481/24*S);L=np.zeros((N,2));r=np.random.default_rng(1)
 tt=lambda d:np.arange(int(d*S))/S
 def add(t,x,g=1,pan=0):
     i=int(t*S);j=max(0,-i);i=max(i,0);x=x[j:][:N-i];L[i:i+len(x),0]+=x*g*(1-max(pan,0));L[i:i+len(x),1]+=x*g*(1+min(pan,0))
@@ -47,7 +47,7 @@ def shotfx(k,h,big=False,dens=130):
     add(T(k,h),kick(),1.6 if big else 1.3);add(T(k,h),boom(2.4 if big else 1.3,200,26,3.8),1.5 if big else .9);add(T(k,h+.05),zap(.6,dens),.5)
 def savefx(k,h):add(T(k),whoosh(h+.1),.9);add(T(k,h),boom(1.,190,38,3),1.);add(T(k,h),bp(noise(.2),250,2500)*np.exp(-tt(.2)*28)*1.6,.8);w=crowd(1.6,.05,.28);add(T(k,h+.05),w*np.interp(tt(1.6),[0,.2,1.1,1.6],[.2,1,.6,0]),.9)
 # torcida: some no suspense
-for a,b,g0,g1 in((0,T(3),.16,.12),(T(3),T(5),.05,.05),(T(5),T(9),.14,.13),(T(9),T(10),.05,.05),(T(10),T(16),.13,.14),(T(16),T(17),.04,.04),(T(17),T(20),.14,.16),(T(20),T(21),.05,.05),(T(21),T(22,.5),.15,.18),(T(22,.55),T(24),.02,.015),(T(24),T(26),.09,.13),(T(26),T(27),.03,.03),(T(27),T(32),.13,.18),(T(32),T(36),.16,.18),(T(36),T(36,2.2),.03,.02),(T(37,.3),T(39),.30,.12),(T(39),T(40,1.),.11,.004)):add(a,crowd(b-a,g0,g1))
+for a,b,g0,g1 in((0,T(3),.16,.12),(T(3),T(5),.05,.05),(T(5),T(9),.14,.13),(T(9),T(10),.05,.05),(T(10),T(16),.13,.14),(T(16),T(17),.04,.04),(T(17),T(20),.14,.16),(T(20),T(21),.05,.05),(T(21),T(22,.5),.15,.18),(T(22,.55),T(24),.02,.015),(T(24),T(26),.09,.13),(T(26),T(27),.03,.03),(T(27),T(32),.13,.18),(T(32),T(36),.16,.18),(T(36),T(36,2.2),.03,.02),(T(37,.3),T(38,3.3),.30,.12),(T(38,3.3),T(39),.22,.16)):add(a,crowd(b-a,g0,g1))
 P=[[41.2,61.7,82.4],[43.6,65.4,87.3],[49,73.4,98],[36.7,55,73.4]]
 for i,(a,b) in enumerate(((1,3),(3,5),(5,7),(7,9),(9,11),(11,13),(13,15),(15,17),(17,19),(19,21),(21,22),(24,26),(26,27),(27,29),(29,30),(30,31),(31,33),(33,34),(34,36))):add(T(a),pad(T(b)-T(a)+.25,P[i%4]),1.05)
 for a,b,g,dt in((1,3,.3,.1875),(5,6,.35,.1875),(10,15,.28,.1875),(17,20,.30,.1875),(21,22,.35,.1875),(24,26,.30,.1875),(27,32,.36,.1667),(33,36,.36,.1667)):
@@ -72,11 +72,10 @@ L[int(T(36,2.08)*S):int(T(36,2.2)*S)]*=.06
 add(T(36,2.2),boom(1.8,200,28,3.5),1.4);add(T(36,2.2),shing(1300,1.4),.6);add(T(36,2.25),zap(.5,150),.5);add(T(37),fire_(.8),.8);add(T(37,.3),metal(),1.6);add(T(37,.3),boom(1.6,180,32,3),1.1)
 x=crowd(3,1,1);add(T(37,.32),x*np.interp(tt(3),[0,.15,1.4,3],[.1,.6,.3,0]),.9)
 # suspense: vento, coracao, apito, corte
-w=T(43)-T(39);x=bp(noise(w),150,500)*.05*(1+.5*np.sin(2*np.pi*.35*tt(w)))*np.minimum(tt(w)/1.,1);add(T(39),x,1.);x=tt(w);add(T(39),np.sin(2*np.pi*41*x)*np.minimum(x/3,1)*.16)
+# apito final: dois curtos e um longo
+for q,dd in((3.25,.22),(3.55,.22),(3.85,.72)):add(T(38,q),whistle(dd),1.)
+add(T(38,3.3),boom(1.3,170),.8)
 def heart(t,g=1.):add(t,drum(44),g);add(t+.2,drum(38),g*.65)
-for q in(1.6,2.7):heart(T(39,q),.8)
-heart(T(40,1.),.8);heart(T(40,2.1),.9);heart(T(41,.6),1.);heart(T(42,.35),1.1);heart(T(42,1.35),1.25)
-add(T(42,1.75),whistle(.48),1.)
 SFX_END=int(T(43)*S);SFX_ON=int(T(44)*S);FIM=int(T(49,.9)*S)
 # epilogo: TV liga, vinheta de plantao, sala de imprensa com flashes
 def clique(d=.12):t=tt(d);return bp(noise(d),1800,9000)*np.exp(-t*75)*1.3+np.interp(t,[0,.05,.055,.12],[0,0,1,0])*bp(noise(d),2500,8000)*.5

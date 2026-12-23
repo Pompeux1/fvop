@@ -332,7 +332,10 @@ def s37(u,d):  # trave
 def s38(u,d):  # goleiro no chao, bola fora
     x=u/d;c=Cam((-5.6+.8*x,-6.4+.3*x,.55+.5*x),(-.7,-3.45,.78),33,lerp(.05,0,x));q=pose(pos=(-.7,-3.7,.44),yaw=195,pitch=34,fL=(-.34,.10,-.22),fR=(.18,-.14,-.36),tL=70,hL=(.32,.16,-.28),hR=(.34,-.16,-.28),hb=lerp(-10,-30,ease((u-.8)/.5)),kL=(.7,.2,-1),bend=8+3*math.sin(u*6))
     pi=IDLE(-10,-1.5,-6,u,hL=(.12,.10,.40),hR=(.12,-.10,.40),eL=(0,1,0),eR=(0,-1,0),hb=-10);bl=lambda t:(np.array([1.2+1.6*u-.2*u*u,-6.4-1.1*u+.12*u*u,.13]),u*2)
-    im,_,_=sc(c,u,[A_('cucalouca',q,1 if math.sin(u*6)>0 else 0,1.3),A_('pilat',pi,0,1.),A_('joaquim',run(u*2,(-6.5+u*2,1.5),-20)),A_('mario',run(u*2+.4,(-8+u*2,.2),-20))],ball=bl,au=[(0,acol('cucalouca'),.9),(1,OR,.4)],wallt=u,lt=(-.6,-.5,.7),blur=2.);return im
+    im,_,_=sc(c,u,[A_('cucalouca',q,1 if math.sin(u*6)>0 else 0,1.3),A_('pilat',pi,0,1.),A_('joaquim',run(u*2,(-6.5+u*2,1.5),-20)),A_('mario',run(u*2+.4,(-8+u*2,.2),-20))],ball=bl,au=[(0,acol('cucalouca'),.9),(1,OR,.4)],wallt=u,lt=(-.6,-.5,.7),blur=2.);h=u-3.3
+    if h>0:
+        s=lerp(2.4,1,out(h/.15));k=shake(u,9*math.exp(-h*5)+.6);im=im*(1-.35*min(h/.2,1));im=text(im,'FIM DE JOGO',W/2+k[0],H*.30+k[1],180*s,stroke=12,shear=.14)
+    return im*min(1,max(0,(d-u)/.22))
 # ============ suspense
 def beat(u,ts):return sum(math.exp(-((u-t)/.07)**2)+.6*math.exp(-((u-t-.2)/.07)**2) for t in ts)
 def corner(u,d,z0,z1,amb,ts,feet=False):
@@ -443,12 +446,12 @@ def s48(u,d):   # olhos: flash final
     h=u-(d-.30)
     return screen(im,np.full_like(im,min(1,h/.12))) if h>0 else im
 def s49(u,d):return np.full((H,W,3),max(0,1-u/.18)**2,np.float32)
-SH=[(s1,1.75),(s2,2.125),(s3,1.875),(s4,2.125),(s5,2.25),(s6,1.625),(s7,2.375),(s8,2.25),(s9,1.875+PL),(s10,2.25),(s11,2.125),(s12,1.375),(s13,1.375),(s14,1.875),(s15,2.125),(s16,2.75),(s17,1.375),(s18,2.),(s19,2.5),(s20,2.125),(s21,1.375),(s22,2.875),(s23,1.75),(s24,1.875),(s25,2.),(s26,4.125),(s27,1.75),(s28,2.),(s29,1.875),(s30,3.5),(s31,1.625),(s32,1.25),(s33,2.875),(s34,1.),(s35,1.875),(s36,3.),(s37,1.875),(s38,3.),(s39,3.5),(s40,2.625),(s41,1.75),(s42,2.25),(s43,1.25),(s44,4.75),(s45,3.125),(s46,2.875),(s47,4.75),(s48,1.625),(s49,1.25)]
+SH=[(s1,1.75),(s2,2.125),(s3,1.875),(s4,2.125),(s5,2.25),(s6,1.625),(s7,2.375),(s8,2.25),(s9,1.875+PL),(s10,2.25),(s11,2.125),(s12,1.375),(s13,1.375),(s14,1.875),(s15,2.125),(s16,2.75),(s17,1.375),(s18,2.),(s19,2.5),(s20,2.125),(s21,1.375),(s22,2.875),(s23,1.75),(s24,1.875),(s25,2.),(s26,4.125),(s27,1.75),(s28,2.),(s29,1.875),(s30,3.5),(s31,1.625),(s32,1.25),(s33,2.875),(s34,1.),(s35,1.875),(s36,3.),(s37,1.875),(s38,4.625),(s39,0),(s40,0),(s41,0),(s42,0),(s43,1.25),(s44,4.75),(s45,3.125),(s46,2.875),(s47,4.75),(s48,1.625),(s49,1.25)]
 T=[0]
 for _,d_ in SH:T.append(T[-1]+d_)
 NF=round(T[-1]*24)
 # fala: plano, atraso, arquivo, legenda, narrador?
-LN=[(1,.35,'n1','Olimpia contra Real Madrid! Kovac encara Guadalupe!',1),(3,.08,'kovac1','Daqui você não passa!',0),(4,.08,'guada','Você já ficou pra trás.',0),(6,1.35,'n2','Falta dura! Cartão AMARELO pro Kovac!',1),(8,.05,'kovac2','O quê?! Eu nem encostei!',0),(9,PL+.08,'diego1','Essa bola... é minha.',0),(10,1.70,'n3','Diego bateu! DEFENDEU Ivar Eriksson!',1),(12,.10,'akari1','Sobrou pra mim!',0),(14,.55,'n4','De novo ele! Que defesa! Escanteio!',1),(16,.10,'ivar1','Ninguém... passa por mim.',0),(17,-.02,'diego2','Sobe, irmão!',0),(18,.55,'mancha','É MINHA!',0),(19,.45,'n5','Impossível! Ele pega TUDO!',1),(20,.45,'akari2','Agora... ENTRA!',0),(23,.08,'ivar2','Acabou pra vocês.',0),(24,.05,'ivar3','Daniel! Contra-ataque!',0),(26,.15,'daniel','O futebol é arte. E eu sou o artista.',0),(29,.12,'joaquim','Mario, fecha nele!',0),(31,.06,'mario','Pra onde ele foi?!',0),(32,.03,'pilat1','',0),(35,.03,'cuca1','',0),(37,.40,'n6','NA TRAVE! Por um triz! Cucalouca salva o Olimpia!',1),(40,.12,'pilat2','Da próxima... não escapa.',0),(41,.45,'cuca2','Pode vir.',0),(44,.75,'ancora1','Plantão esportivo! Após a derrota e a eliminação do Real Madrid...',1),(45,.05,'ancora2','Luka Kovac é transferido para o Olimpia!',1),(46,.35,'rep1','Kovac! Por que o Olimpia?',1),(47,.12,'kovac3','Porque eu odeio perder. Então vim jogar com quem me venceu.',0)]
+LN=[(1,.35,'n1','Olimpia contra Real Madrid! Kovac encara Guadalupe!',1),(3,.08,'kovac1','Daqui você não passa!',0),(4,.08,'guada','Você já ficou pra trás.',0),(6,1.35,'n2','Falta dura! Cartão AMARELO pro Kovac!',1),(8,.05,'kovac2','O quê?! Eu nem encostei!',0),(9,PL+.08,'diego1','Essa bola... é minha.',0),(10,1.70,'n3','Diego bateu! DEFENDEU Ivar Eriksson!',1),(12,.10,'akari1','Sobrou pra mim!',0),(14,.55,'n4','De novo ele! Que defesa! Escanteio!',1),(16,.10,'ivar1','Ninguém... passa por mim.',0),(17,-.02,'diego2','Sobe, irmão!',0),(18,.55,'mancha','É MINHA!',0),(19,.45,'n5','Impossível! Ele pega TUDO!',1),(20,.45,'akari2','Agora... ENTRA!',0),(23,.08,'ivar2','Acabou pra vocês.',0),(24,.05,'ivar3','Daniel! Contra-ataque!',0),(26,.15,'daniel','O futebol é arte. E eu sou o artista.',0),(29,.12,'joaquim','Mario, fecha nele!',0),(31,.06,'mario','Pra onde ele foi?!',0),(32,.03,'pilat1','',0),(35,.03,'cuca1','',0),(37,.40,'n6','NA TRAVE! Por um triz! Cucalouca salva o Olimpia!',1),(44,.75,'ancora1','Plantão esportivo! Após a derrota e a eliminação do Real Madrid...',1),(45,.05,'ancora2','Luka Kovac é transferido para o Olimpia!',1),(46,.35,'rep1','Kovac! Por que o Olimpia?',1),(47,.12,'kovac3','Porque eu odeio perder. Então vim jogar com quem me venceu.',0)]
 def cap_(im,t):
     for k,o,n,s,nar in LN:
         a=T[k-1]+o
@@ -460,7 +463,7 @@ def frame(i):
     if np.abs(im[...,0]-im[...,2]).max()>=.01:im=grade(im)+np.random.default_rng(i).normal(0,.010,(H,W,1)).astype(np.float32)
     im=np.clip(cap_(np.nan_to_num(im).astype(np.float32),t),0,1);return (im*255).astype(np.uint8)
 if __name__=='__main__':
-    import os;a=sys.argv;os.makedirs('fr5',exist_ok=True)
+    import os;a=sys.argv;os.makedirs('fr6',exist_ok=True)
     if a[1]=='info':
         print(T[-1],NF)
         for j in range(len(LN)-1):
@@ -469,11 +472,11 @@ if __name__=='__main__':
     elif a[1]=='prev':
         for s in a[2:]:
             k,u=s.split(':');i=round((T[int(k)-1]+float(u))*24)
-            try:cv2.imwrite(f'fr5/p{int(k):02d}_{i:04d}.jpg',cv2.resize(frame(i),(720,540),interpolation=cv2.INTER_AREA))
+            try:cv2.imwrite(f'fr6/p{int(k):02d}_{i:04d}.jpg',cv2.resize(frame(i),(720,540),interpolation=cv2.INTER_AREA))
             except Exception as e:import traceback;print(s);traceback.print_exc(limit=-3)
     else:
         for i in range(int(a[2]),int(a[3])):
-            o=f'fr5/f{i:04d}.jpg'
+            o=f'fr6/f{i:04d}.jpg'
             try:os.close(os.open(o+'.lk',os.O_CREAT|os.O_EXCL))
             except FileExistsError:continue
             cv2.imwrite(o,frame(i),[1,95])
