@@ -47,7 +47,7 @@ def solve(q):
     return T,J
 _m={}
 def mesh(n):
-    if n not in _m:z=np.load(f'm_{n}.npz');_m[n]={k:z[k] for k in z.files}
+    if n not in _m:z=np.load(f'm_{n}.npz');d={k:z[k] for k in z.files};R_=d['R'];F_=d['F'];M_=d['M'];hid=((M_==1)&(np.abs(R_[F_,1]).max(1)<.372))|((M_==2)&(R_[F_,2].min(1)>.66));d.update(F=F_[~hid],M=M_[~hid],I=d['I'][~hid]);_m[n]=d
     return _m[n]
 C=lambda *a:np.array(a,np.float32)
 #            pele, camisa, faixa, calcao, meia, chuteira, cabelo, cabelo2, punho, manga, aura
@@ -55,12 +55,23 @@ PINK=(.62,.12,1.);BLUE=(1.,.42,.18)
 PAL={'diego':C((.22,.30,.50),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,.09),(.92,.88,.90),(.32,.07,.83),(.32,.07,.83),(.10,.07,.08),(.12,.08,.10),PINK),
 'akari':C((.60,.68,.88),(.90,.84,.86),(.10,.07,.08),(.13,.09,.10),(.12,.08,.09),(.92,.88,.90),(.17,.09,.11),(.98,.88,.90),(.10,.07,.08),(.12,.08,.10),BLUE),
 'mancha':C((.24,.33,.52),(.86,.80,.82),(.10,.07,.08),(.86,.80,.82),(.12,.08,.09),(.88,.84,.86),(.075,.06,.07),(.075,.06,.07),(.10,.07,.08),(.12,.08,.10),(.95,.90,.92)),
-'def':C((.42,.52,.74),(.10,.30,.86),(.10,.30,.86),(.09,.08,.10),(.10,.30,.86),(.15,.13,.15),(.10,.11,.16),(0,0,0),(.09,.08,.10),(.42,.52,.74),(.3,.5,.9)),
-'gk':C((.42,.52,.74),(.25,.78,.72),(.25,.78,.72),(.10,.10,.10),(.25,.78,.72),(.15,.13,.15),(.08,.09,.12),(0,0,0),(.10,.10,.10),(.25,.78,.72),(.3,.8,.8)),
+'def':C((.42,.52,.74),(.10,.30,.86),(.09,.08,.10),(.09,.08,.10),(.10,.30,.86),(.15,.13,.15),(.10,.11,.16),(0,0,0),(.09,.08,.10),(.42,.52,.74),(.3,.5,.9)),
+'gk':C((.42,.52,.74),(.25,.78,.72),(.10,.10,.10),(.10,.10,.10),(.25,.78,.72),(.15,.13,.15),(.08,.09,.12),(0,0,0),(.10,.10,.10),(.25,.78,.72),(.3,.8,.8)),
+'guadalupe':C((.62,.70,.88),(.90,.84,.86),(.10,.07,.08),(.13,.09,.10),(.12,.08,.09),(.92,.88,.90),(.45,.76,.90),(0,0,0),(.10,.07,.08),(.12,.08,.10),(.20,.88,1.)),
+'cucalouca':C((.20,.31,.49),(.16,.13,.135),(.88,.86,.86),(.15,.12,.125),(.14,.11,.115),(.14,.11,.12),(.05,.04,.05),(.88,.86,.86),(.10,.08,.09),(.13,.10,.11),(.12,.62,.95)),
+'pilat':C((.36,.47,.68),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.10,.40,.92),(.09,.07,.08),(.90,.87,.88),(.07,.05,.06),(.36,.47,.68),(.12,.45,1.)),
+'kovac':C((.44,.56,.79),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.62,.80,.90),(.46,.70,.83),(0,0,0),(.07,.05,.06),(.44,.56,.79),(.16,.10,.88)),
+'daniel':C((.34,.46,.67),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.20,.17,.18),(.09,.07,.08),(.90,.87,.88),(.07,.05,.06),(.34,.46,.67),(.66,.60,.62)),
+'ivar':C((.23,.33,.52),(.62,.24,.09),(.92,.90,.90),(.62,.24,.09),(.62,.24,.09),(.68,.30,.12),(.075,.06,.07),(.13,.10,.11),(.30,.11,.05),(.23,.33,.52),(1.,.42,.12)),
+'hugo':C((.48,.58,.80),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,.09),(.15,.13,.15),(.12,.17,.27),(0,0,0),(.10,.07,.08),(.12,.08,.10),(.8,.75,.8)),
+'mario':C((.28,.38,.58),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,.09),(.15,.13,.15),(.07,.06,.08),(0,0,0),(.10,.07,.08),(.12,.08,.10),(.8,.75,.8)),
 'fx':C(*[(.95,.95,.95)]*10,(.9,.6,.8))}
-NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1'),numtex('5'),numtex('2'),numtex('3'),numtex('6'),numtex('8'),numtex('7')]
+NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1'),numtex('5'),numtex('2'),numtex('3'),numtex('6'),numtex('8'),numtex('7'),numtex('12')]
+NK={'hugo':2,'mario':5,'diego':0,'akari':1,'def':2,'gk':3,'mancha':4,'guadalupe':9,'pilat':9,'kovac':1,'daniel':0,'cucalouca':10,'ivar':3}
+# 1 olimpia, 2 luvas, 4 laterais raspadas, 8 tatuagem, 16 listras nos ombros, 32 sem barra preta no calcao
+FL={'hugo':1,'mario':1,'diego':1|4,'akari':1|32,'mancha':1,'def':0,'gk':2,'guadalupe':1|32,'pilat':16,'kovac':16,'daniel':16,'cucalouca':2|16|32|512,'ivar':2|8|16|32|256}
 def actor(kind,q,expr=0,num=None,rim=.5,sway=(0,0,0)):
-    m=mesh(kind if kind in('diego','akari','mancha') else 'out');T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
+    m=mesh('out' if kind in('def','gk') else kind);T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
     for i,b in enumerate(BN):
         w=m['W'][:,i];k=np.nonzero(w>1e-3)[0]
         if len(k)==0:continue
@@ -68,8 +79,8 @@ def actor(kind,q,expr=0,num=None,rim=.5,sway=(0,0,0)):
     if any(sway):
         h=np.unique(m['F'][(m['M']>=7)]);r=m['R'][h];d=np.clip(np.linalg.norm(r-np.array([-.012,0,1.70]),axis=1)-.115,0,.3);O[h]+=(d**1.5*14)[:,None]*np.array(sway,np.float32)*(1+.25*np.sin(r[:,1]*60))[:,None]
     N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
-    nn={'diego':0,'akari':1,'def':2,'gk':3,'mancha':4}[kind] if num is None else num
-    return dict(V=O,N=N,F=m['F'],M=m['M'],I=m['I'],R=m['R'],pal=PAL[kind],face=m['face%d'%expr],num=nn,J=J,rim=rim,kind=kind)
+    nn=NK[kind] if num is None else num
+    return dict(V=O,N=N,F=m['F'],M=m['M'],I=m['I'],R=m['R'],pal=PAL[kind],face=m['face%d'%expr],num=nn,J=J,rim=rim,kind=kind,fl=FL[kind])
 def _ico():
     from skimage.measure import marching_cubes
     g=np.arange(-1.2,1.21,.1);P=np.stack(np.meshgrid(g,g,g,indexing='ij'),-1);v,f,_,_=marching_cubes(np.linalg.norm(P,axis=-1)-1,0,spacing=(.1,)*3);v-=1.2;v/=np.linalg.norm(v,axis=1,keepdims=True);return v.astype(np.float32),f.astype(np.int32)
@@ -118,39 +129,41 @@ def smask(S,F,m):
 g_=(1+5**.5)/2
 PENT=np.array([(0,a,b*g_) for a in(-1,1) for b in(-1,1)]+[(a,b*g_,0) for a in(-1,1) for b in(-1,1)]+[(b*g_,0,a) for a in(-1,1) for b in(-1,1)],np.float32);PENT/=np.linalg.norm(PENT[0])
 @njit(cache=True,fastmath=True)
-def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,rims,faces,nums,L,camr,camu,camf,Foc,out,key,nbuf):
+def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,fl,rims,faces,nums,L,camr,camu,camf,Foc,out,key,nbuf):
     h,w=ib.shape
     for y in range(h):
         for x in range(w):
             f=ib[y,x]
             if f<0:continue
-            a,b,c=F[f];u=bu[y,x];v=bv[y,x];t=1-u-v;ch=Ch[f];m=M[f];P=Pal[ch];home=num[ch]<2 or num[ch]==4
+            a,b,c=F[f];u=bu[y,x];v=bv[y,x];t=1-u-v;ch=Ch[f];m=M[f];P=Pal[ch];home=fl[ch]&1>0;fg=fl[ch]
             nx=t*N[a,0]+u*N[b,0]+v*N[c,0];ny=t*N[a,1]+u*N[b,1]+v*N[c,1];n_=t*N[a,2]+u*N[b,2]+v*N[c,2];l=math.sqrt(nx*nx+ny*ny+n_*n_)+1e-9;nx/=l;ny/=l;n_/=l
             rx=t*R[a,0]+u*R[b,0]+v*R[c,0];ry=t*R[a,1]+u*R[b,1]+v*R[c,1];rz=t*R[a,2]+u*R[b,2]+v*R[c,2]
             vx=nx*camr[0]+ny*camr[1]+n_*camr[2];vy=nx*camu[0]+ny*camu[1]+n_*camu[2];vz=-(nx*camf[0]+ny*camf[1]+n_*camf[2])
             col=0;em=0.;kk=m*10;ay=abs(ry);cr=P[0,0];cg=P[0,1];cb=P[0,2]
             if m==1:
                 if ay<.725:col=9
-                if num[ch]==3 and ay>.72:col=1
+                if fg&2 and ay>.70:col=7 if P[7,0]+P[7,1]>.05 else 1
                 kk+=col
             elif m==2:
                 if rz<.455:col=4
-                if .415<rz<.435:col=1
+                if .415<rz<.435:col=2 if fg&16 else 1
+                if fg&16 and .385<rz<.402:col=2
                 kk+=col
             elif m==3:
                 col=1
-                if 1.10<rz<1.215 and ay<.30:col=2
+                if home and 1.10<rz<1.215 and ay<.30:col=2
                 if ay>.365 or (ay<.13 and rz>1.488):col=8
                 fr=rx>0
+                if fg&16 and rz>1.44 and .12<ay<.365 and math.fabs((abs(rx+.0375)%.025)-.0125)<.0055 and abs(rx)<.0375:col=2
                 if ay<.17:
                     zc=1.155 if fr else 1.20;s=.17 if fr else .30
-                    if fr and abs(rz-zc)<s/2 and home:
+                    if fr and abs(rz-zc)<s/2:
                         U=int(((ry if not fr else ry)*(1 if fr else -1)/s+.5)*512);V=int((.5-(rz-zc)/s)*512)
-                        if 0<=U<512 and 0<=V<512 and nums[num[ch],V,U]>127:col=1
+                        if 0<=U<512 and 0<=V<512 and nums[num[ch],V,U]>127:col=1 if home else 2
                     if not fr and abs(rz-zc)<s/2:
                         U=int((-ry/s+.5)*512);V=int((.5-(rz-zc)/s)*512)
                         if col==2:col=1
-                        if 0<=U<512 and 0<=V<512 and nums[num[ch],V,U]>127:col=2 if home else 8
+                        if 0<=U<512 and 0<=V<512 and nums[num[ch],V,U]>127:col=2
                     elif not fr and col==2:col=1
                 if fr and home:
                     d=math.hypot(ry-.085,rz-1.325)
@@ -161,15 +174,23 @@ def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,rims,faces,nums,L,camr,camu,camf,Foc,
                 if rz<.022:col=4
             elif m==5:
                 col=3
-                if rz<.635:col=8 if num[ch]!=1 else 1
+                if rz<.635 and not fg&32 and not fg&16:col=8
+                if fg&16 and ay>.155 and rx*rx<.0009:col=2
                 kk+=col
             elif m==6:
                 if rz<1.50:col=9 if home else 0
-                if num[ch]==0 and rz>1.70 and rx<.055 and ay>.05:col=-1
+                if fg&4 and rz>1.70-(.02 if num[ch]==1 else 0.) and (not fg&16 or rx<.018+.62*(rz-1.68)+.0035*math.sin(rz*900)) and rx<.055 and ay>.05:col=-1
             elif m==7:col=6
             elif m==8:col=7
-            if col==-1:cr,cg,cb=P[6,0]*.35,P[6,1]*.6,P[6,2]*.28
+            if col==-1 and fg&16:cr,cg,cb=P[6,0]*.52,P[6,1]*.55,P[6,2]*.60
+            elif col==-1:cr,cg,cb=P[6,0]*.35,P[6,1]*.6,P[6,2]*.28
             else:cr,cg,cb=P[col,0],P[col,1],P[col,2]
+            if fg&8 and ((m==1 and col==9) or (m==6 and rz<1.552) or (m==2 and col==0)):
+                if math.sin(ry*150+3*math.sin(rx*80+rz*60))*math.sin(rz*130+rx*90+2.4*math.sin(ry*75))>.10:cr*=.38;cg*=.34;cb*=.34
+            if fg&768 and m==6 and rx>-.035:
+                top=1.606+.75*max(.068-rx,0.)+.0022*math.sin(ry*700+rx*500)+.10*max(ay-.02,0.);jaw=1.560+.55*max(.045-rx,0.)
+                if jaw<rz<min(top,1.690) and not(ay<.021 and rz>1.594 and rx>.05):
+                    k=.86 if fg&256 else .34;cr=cr*(1-k)+.045*k;cg=cg*(1-k)+.035*k;cb=cb*(1-k)+.045*k
             if m==6 and rx>.03 and nx*0==0:
                 U=int(500+ry*5000);V=int((1.80-rz)*5000)
                 if 0<=U<1000 and 0<=V<1200:
@@ -209,11 +230,15 @@ def shade(ib,zb,bu,bv,F,M,I,Ch,N,R,Pal,num,rims,faces,nums,L,camr,camu,camf,Foc,
                 cr+=k*(.5+.5*P[10,0]);cg+=k*(.35+.6*P[10,1]);cb+=k*(.45+.5*P[10,2])
             if m==4 and nl>.75:cr=min(cr+.1,1)
             rm=1-max(vz,0.)
-            if rm>.66 and (vx*.6+vy*.8>.12 or rims[ch]>1) and m<10:
+            crt=m==5 and ay<.075 and rz<.90
+            if crt:
+                vx=0.;vy=0.;vz=1.;k=.30 if rz<.80 and ay<.0035+max(0.,.72-rz)*.05 else 1.
+                cr=P[3,0]*k;cg=P[3,1]*(k if k==1. else .42);cb=P[3,2]*(k if k==1. else .46)
+            if not crt and rm>.66 and (vx*.6+vy*.8>.12 or rims[ch]>1) and m<10:
                 k=min(rims[ch],1.3)*.9;cr=cr*(1-k*.8)+P[10,0]*k;cg=cg*(1-k*.8)+P[10,1]*k;cb=cb*(1-k*.8)+P[10,2]*k
             if m<10:
                 gd=.80+.20*min(max(rz/1.1,0.),1.);cr*=gd+.03;cg*=gd;cb*=gd
-                if rm>.72 and vx<-.35 and vy>-.6:cr=cr*.45+.42;cg=cg*.45+.24;cb=cb*.45+.34
+                if not crt and rm>.72 and vx<-.35 and vy>-.6:cr=cr*.45+.42;cg=cg*.45+.24;cb=cb*.45+.34
             out[y,x,0]=cr;out[y,x,1]=cg;out[y,x,2]=cb;out[y,x,3]=1;key[y,x]=ch*100000+kk*400+((I[f]%397) if hair else 0);nbuf[y,x,0]=vx;nbuf[y,x,1]=vy;nbuf[y,x,2]=vz
 @njit(cache=True,fastmath=True)
 def ink(key,zb,nb,out,Foc,lw):
@@ -247,7 +272,7 @@ def render(cam,actors,light=None,lw=1.):
     faces=np.zeros((len(actors),1200,1000,4),np.uint8)
     for i,a in enumerate(actors):
         if a['face'].shape[0]>2:faces[i]=a['face']
-    shade(ib,zb,bu,bv,np.concatenate(Fs),np.concatenate(Ms),np.concatenate(Is),np.concatenate(Cs),np.concatenate(Ns).astype(np.float32),np.concatenate(Rs).astype(np.float32),np.stack([a['pal'] for a in actors]).astype(np.float32),np.array([a['num'] for a in actors]),np.array([a['rim'] for a in actors],float),faces,np.stack(NUM),KEYL if light is None else nz(light),cam.r,cam.u,cam.f,cam.F*SS,out,key,nb)
+    shade(ib,zb,bu,bv,np.concatenate(Fs),np.concatenate(Ms),np.concatenate(Is),np.concatenate(Cs),np.concatenate(Ns).astype(np.float32),np.concatenate(Rs).astype(np.float32),np.stack([a['pal'] for a in actors]).astype(np.float32),np.array([a['num'] for a in actors]),np.array([a.get('fl',0) for a in actors]),np.array([a['rim'] for a in actors],float),faces,np.stack(NUM),KEYL if light is None else nz(light),cam.r,cam.u,cam.f,cam.F*SS,out,key,nb)
     ink(key,zb,nb,out,cam.F*SS,lw)
     return cv2.resize(out,(W,H),interpolation=cv2.INTER_AREA),zb[::SS,::SS],np.where(key>=0,key//100000,-1)[::SS,::SS]
 def comp(bg,rgba):return bg*(1-rgba[...,3:])+rgba[...,:3]
