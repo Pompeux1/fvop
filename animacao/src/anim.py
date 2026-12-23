@@ -11,6 +11,7 @@ def load(n):
     crop={'d_scream':(0,0,993,740),'d_neutro':(0,0,1070,795),'d_raiva':(0,0,1050,780),'d_aura':(0,150,2100,1980)}.get(n)
     if crop:x0,y0,x1,y1=crop;a=a[y0:y1,x0:x1]
     a=a.astype(np.float32)/255;b,g,r=cv2.split(a)
+    if n[0]=='k':mm=cv2.resize(mask(n),(a.shape[1],a.shape[0]));e=np.clip(a.max(2)*1.2-.2,0,1)*np.clip(1-mm*1.3,0,1)*.6;_c[n]=(a,cv2.GaussianBlur(e,(0,0),a.shape[1]/130));return _c[n]
     e=np.clip(np.minimum(r,b)*1.25-g,0,1) if n[0]=='d' else np.clip(g*1.3-.12,0,1)*(lambda u,v:np.clip((np.abs(u*2-1)-.66)/.2,0,1)*np.clip((.72-v)/.12,0,1))(*np.meshgrid(np.linspace(0,1,a.shape[1],dtype=np.float32),np.linspace(0,1,a.shape[0],dtype=np.float32))) if n[0]=='g' else np.clip(b-.55*(r+g)*.9-.05,0,1)
     e=cv2.GaussianBlur(np.clip(e*2.6,0,1),(0,0),a.shape[1]/130)
     _c[n]=(a,e);return _c[n]

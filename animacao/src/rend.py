@@ -65,13 +65,16 @@ PAL={'diego':C((.22,.30,.50),(.90,.84,.86),(.10,.07,.08),(.90,.84,.86),(.12,.08,
 'ivar':C((.23,.33,.52),(.62,.24,.09),(.92,.90,.90),(.62,.24,.09),(.62,.24,.09),(.68,.30,.12),(.075,.06,.07),(.13,.10,.11),(.30,.11,.05),(.23,.33,.52),(1.,.20,.16)),
 'joaquim':C((.31,.40,.58),(.90,.84,.86),(.10,.07,.08),(.13,.09,.10),(.88,.83,.85),(.80,.76,.78),(.22,.36,.10),(0,0,0),(.10,.07,.08),(.31,.40,.58),(.36,.88,.28)),
 'mario':C((.25,.34,.54),(.90,.84,.86),(.10,.07,.08),(.13,.09,.10),(.12,.08,.09),(.22,.19,.20),(.07,.055,.065),(0,0,0),(.10,.07,.08),(.25,.34,.54),(.78,.74,.75)),
+'ref':C((.38,.48,.70),(.17,.14,.16),(.10,.08,.09),(.13,.11,.12),(.13,.11,.12),(.12,.10,.12),(.08,.07,.09),(0,0,0),(.60,.60,.62),(.38,.48,.70),(.7,.7,.7)),
+'rm':C((.40,.50,.73),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.15,.13,.15),(.10,.10,.15),(0,0,0),(.07,.05,.06),(.40,.50,.73),(.3,.5,.9)),
+'rm2':C((.24,.33,.52),(.08,.42,.97),(.07,.05,.06),(.08,.42,.97),(.08,.42,.97),(.85,.82,.84),(.06,.05,.06),(0,0,0),(.07,.05,.06),(.24,.33,.52),(.3,.5,.9)),
 'fx':C(*[(.95,.95,.95)]*10,(.9,.6,.8))}
-NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1'),numtex('5'),numtex('2'),numtex('3'),numtex('6'),numtex('8'),numtex('7'),numtex('12'),numtex('69')]
-NK={'joaquim':2,'mario':11,'diego':0,'akari':1,'def':2,'gk':3,'mancha':4,'guadalupe':9,'pilat':9,'kovac':1,'daniel':0,'cucalouca':10,'ivar':3}
+NUM=[numtex('10'),numtex('9'),numtex('4'),numtex('1'),numtex('5'),numtex('2'),numtex('3'),numtex('6'),numtex('8'),numtex('7'),numtex('12'),numtex('69'),np.zeros((512,512),np.uint8)]
+NK={'ref':12,'rm':8,'rm2':6,'joaquim':2,'mario':11,'diego':0,'akari':1,'def':2,'gk':3,'mancha':4,'guadalupe':9,'pilat':9,'kovac':1,'daniel':0,'cucalouca':10,'ivar':3}
 # 1 olimpia, 2 luvas, 4 laterais raspadas, 8 tatuagem, 16 listras nos ombros, 32 sem barra preta no calcao
-FL={'joaquim':1|32|2048,'mario':1|32|1024,'diego':1|4,'akari':1|32,'mancha':1,'def':0,'gk':2,'guadalupe':1|32,'pilat':16,'kovac':16,'daniel':16,'cucalouca':2|16|32|512,'ivar':2|8|16|32|256}
+FL={'ref':0,'rm':16,'rm2':16,'joaquim':1|32|2048,'mario':1|32|1024,'diego':1|4,'akari':1|32,'mancha':1,'def':0,'gk':2,'guadalupe':1|32,'pilat':16,'kovac':16,'daniel':16,'cucalouca':2|16|32|512,'ivar':2|8|16|32|256}
 def actor(kind,q,expr=0,num=None,rim=.5,sway=(0,0,0)):
-    m=mesh('out' if kind in('def','gk') else kind);T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
+    m=mesh({'def':'out','gk':'out','ref':'hugo','rm':'hugo','rm2':'mancha'}.get(kind,kind));T,J=solve(q);V=m['V'];O=np.zeros((len(V),3),np.float32);N=np.zeros_like(O)
     for i,b in enumerate(BN):
         w=m['W'][:,i];k=np.nonzero(w>1e-3)[0]
         if len(k)==0:continue
