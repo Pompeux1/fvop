@@ -86,20 +86,24 @@ function perna(c,C,hip,foot,k,an,far,fr){const[kn,an_]=ik(hip,foot,166,166,k),ft
  const e=at(hip,kn,.66);const q=caps(hip,e,54,47);part(c,q,C.short,{lw:11,sh:[14,-6],in:c=>{const n=Math.atan2(e[1]-hip[1],e[0]-hip[0]);c.save();c.translate(...e);c.rotate(n);c.fillStyle=C.trim;c.fillRect(26,-80,8,160);c.restore()}});
  if(D){c.save();c.globalCompositeOperation='source-atop';c.restore()}
  return kn}
-function mao(c,C,a,b,op){const an=Math.atan2(b[1]-a[1],b[0]-a[0]);c.save();c.translate(b[0],b[1]);c.rotate(an);const g=C.glove,s=g?1.42:1,col=g||C.skin;c.scale(s,s);
+function mao(c,C,a,b,op,inv){const an=Math.atan2(b[1]-a[1],b[0]-a[0]);c.save();c.translate(b[0],b[1]);c.rotate(an);const g=C.glove,s=g?1.42:1,col=g||C.skin;c.scale(s,inv?-s:s);
  const f=new Path2D();if(op){f.moveTo(-10,-17);f.lineTo(16,-20);for(let i=0;i<4;i++){const y=-19+i*11;f.lineTo(46-Math.abs(i-1.3)*4,y-2);f.quadraticCurveTo(54-Math.abs(i-1.3)*4,y+4,45-Math.abs(i-1.3)*4,y+8);f.lineTo(22,y+8)}f.lineTo(10,24);f.lineTo(-10,17)}else{f.moveTo(-8,-15);f.quadraticCurveTo(14,-23,28,-14);f.quadraticCurveTo(38,2,28,16);f.quadraticCurveTo(12,24,-8,15)}f.closePath();part(c,f,col,{lw:9/s,sh:[4,-5]});
  const th=caps([4,-14],[op?22:20,op?-34:-15],8,7);part(c,th,col,{lw:7/s,sh:null});if(g){part(c,caps([-12,-15],[-12,15],8,8),'#e8ecf6',{lw:7/s,sh:null});c.fillStyle='#4b86ff';c.fillRect(6,-10,16,7)}c.restore()}
-function braco(c,C,sh,hd,s,op,al=1){const[el,wr]=ik(sh,hd,108*al,104*al,s);const U=caps(sh,el,31,23),L=caps(el,wr,23,16),col=C.sleeve||C.skin;c.strokeStyle=INK;c.lineWidth=12;c.lineJoin='round';c.stroke(U);c.stroke(L);part(c,U,col,{lw:0,sh:[9,-6]});part(c,L,col,{lw:0,sh:[8,-5],in:C.glove?c=>{c.strokeStyle='rgba(40,20,40,.5)';c.lineWidth=4;for(let i=0;i<5;i++){const q=at(el,wr,.1+i*.17);c.beginPath();c.arc(q[0]+(i%2?6:-6),q[1],9,i,i+3.6);c.stroke()}}:null});
- mao(c,C,el,wr,op);const e=at(sh,el,.62);part(c,caps(sh,e,37,36),C.shirt,{lw:11,sh:[10,-7],in:c=>{const n=Math.atan2(e[1]-sh[1],e[0]-sh[0]);c.save();c.translate(...e);c.rotate(n);c.fillStyle=C.trim;c.fillRect(18,-60,9,120);c.restore()}})}
+function braco(c,C,sh,hd,s,op,al=1,inv=0){const[el,wr]=ik(sh,hd,108*al,104*al,s);if(window.LOG)LOG.push([sh,el,wr]);const U=caps(sh,el,31,23),L=caps(el,wr,23,16),col=C.sleeve||C.skin;c.strokeStyle=INK;c.lineWidth=12;c.lineJoin='round';c.stroke(U);c.stroke(L);part(c,U,col,{lw:0,sh:[9,-6]});part(c,L,col,{lw:0,sh:[8,-5],in:C.glove?c=>{c.strokeStyle='rgba(40,20,40,.5)';c.lineWidth=4;for(let i=0;i<5;i++){const q=at(el,wr,.1+i*.17);c.beginPath();c.arc(q[0]+(i%2?6:-6),q[1],9,i,i+3.6);c.stroke()}}:null});
+ mao(c,C,el,wr,op,inv);const e=at(sh,el,.62);part(c,caps(sh,e,37,36),C.shirt,{lw:11,sh:[10,-7],in:c=>{const n=Math.atan2(e[1]-sh[1],e[0]-sh[0]);c.save();c.translate(...e);c.rotate(n);c.fillStyle=C.trim;c.fillRect(18,-60,9,120);c.restore()}})}
 function corpo(c,who,P,e,opt={}){const C=CH[who];P=Object.assign({},BASE,P);const p=P.p,fr=P.front;
  const R=(x,y)=>[p[0]+x*Math.cos(P.ln)-y*Math.sin(P.ln),p[1]+x*Math.sin(P.ln)+y*Math.cos(P.ln)];
  const sw=fr?82:58,sN=R(-sw,-186),sF=R(fr?sw:sw-6,-186),ch=R(0,-190),hw=fr?36:20;
- // braco por angulos: q=[ombro (0=para baixo, +frente), dobra do cotovelo]
- const fk=(s,q)=>[s[0]+Math.sin(q[0])*108+Math.sin(q[0]+q[1])*104-ch[0],s[1]+Math.cos(q[0])*108+Math.cos(q[0]+q[1])*104-ch[1]];
- if(P.qN){P.hN=fk(sN,P.qN);P.hF=fk(sF,P.qF);P.eN=P.eF=1}
- if(opt.maos)opt.maos(P,ch,sN,sF);
+ // ---- anatomia dos bracos (vale para todo o elenco)
+ // q=[ombro, cotovelo]. Lado: ombro 0=para baixo, +frente. Frente: 0=para baixo, +abrindo para fora, ~3=acima da cabeca
+ const al=P.al||1,U=108*al,F=104*al,lim=fr?[[-.15,3.05],[-2.4,.75]]:[[-1.05,3.0],[.05,2.5]];
+ const fk=(s,q,m)=>{const a=cl(q[0],...lim[0]),f=cl(q[1],...lim[1]);let e,h;if(fr){const t=(x,y)=>[s[0]+x*Math.cos(P.ln)-y*Math.sin(P.ln),s[1]+x*Math.sin(P.ln)+y*Math.cos(P.ln)];const ex=m*Math.sin(a)*U,ey=Math.cos(a)*U;let hx=ex+m*Math.sin(a+f)*F,hy=ey+Math.cos(a+f)*F;const lx=m*(12-sw);if(m*hx<m*lx)hx=lx;e=t(ex,ey);h=t(hx,hy)}else{e=[s[0]+Math.sin(a)*U,s[1]+Math.cos(a)*U];h=[e[0]+Math.sin(a+f)*F,e[1]+Math.cos(a+f)*F]}
+  const c=(h[0]-s[0])*(e[1]-s[1])-(h[1]-s[1])*(e[0]-s[0]);return{h:[h[0]-ch[0],h[1]-ch[1]],s:c>=0?1:-1}};
+ if(P.qN){const n=fk(sN,P.qN,-1),f=fk(sF,P.qF,1);P.hN=n.h;P.hF=f.h;P.eN=n.s;P.eF=f.s}else P.eN=P.eF=1;
+ if(opt.maos){opt.maos(P,ch,sN,sF);P.eN=P.eF=1}
+ const back=fr&&P.qN&&P.qN[0]>1.7,frenteF=fr&&!back;
  const hN=[ch[0]+P.hN[0],ch[1]+P.hN[1]],hF=[ch[0]+P.hF[0],ch[1]+P.hF[1]];
- if(opt.back)braco(c,C,sN,hN,P.eN,P.oN,P.al);if(!opt.armFrontF)braco(c,C,sF,hF,P.eF,P.oF,P.al);
+ if(back)braco(c,C,sN,hN,P.eN,P.oN,P.al,fr);if(!frenteF)braco(c,C,sF,hF,P.eF,P.oF,P.al);
  perna(c,C,[p[0]+hw,p[1]],P.fF,P.kF,P.aF,1,fr);perna(c,C,[p[0]-hw,p[1]],P.fN,P.kN,P.aN,0,fr?-1:0);
  // tronco
  const ne=caps(R(2,-196),R(6,-250),26,24);part(c,ne,C.skin,{lw:11,sh:[12,14],shc:'rgba(40,10,50,.5)'});
@@ -111,8 +115,8 @@ function corpo(c,who,P,e,opt={}){const C=CH[who];P=Object.assign({},BASE,P);cons
   c.strokeStyle='rgba(60,40,90,.45)';c.lineWidth=5;c.lineCap='round';for(const q of[[-w+26,-20,-w+52,-44],[w-30,-30,w-58,-52],[-w+30,4,-w+62,-10]]){c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[2],q[3]);c.stroke()}c.restore()}});
  if(opt.mid)opt.mid(c,ch);
  const hp=R(8,-322);c.save();c.translate(...hp);c.rotate(P.ln*.5+P.hd);c.scale(1.06,1.06);cabeca(c,who,Object.assign({turn:fr?0:1},e));c.restore();
- if(opt.armFrontF)braco(c,C,sF,hF,P.eF,P.oF,P.al);
- if(!opt.back)braco(c,C,sN,hN,P.eN,P.oN,P.al);if(opt.top)opt.top(c,ch,hN,hF)}
+ if(frenteF)braco(c,C,sF,hF,P.eF,P.oF,P.al);
+ if(!back)braco(c,C,sN,hN,P.eN,P.oN,P.al,fr);if(opt.top)opt.top(c,ch,hN,hF)}
 // desenha ator em camada propria: luz de contorno, tom ambiente e aura
 const _L=cv(W,H),_M=cv(W,H),_G=cv(W/4,H/4);
 function ator(c,fn,o={}){const l=_L.getContext('2d'),m=_M.getContext('2d');l.setTransform(1,0,0,1,0,0);l.clearRect(0,0,W,H);l.save();l.setTransform(c.getTransform());fn(l);l.restore();
