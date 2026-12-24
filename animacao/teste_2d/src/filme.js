@@ -8,14 +8,17 @@ function sombra(c,x,y,w,a=.5){c.save();c.fillStyle=`rgba(6,8,36,${a})`;c.filter=
 const blink=t=>{const k=t%2.3;return k>2.15?1:0};
 // s1: Diego coloca a bola
 function s1(c,u){const z=lerp(1.02,1.12,ease(u/2.3));c.save();cam(c,z,lerp(-30,20,u/2.3),lerp(40,90,ease(u/1.2)));c.drawImage(B.a,-250-u*14,-100);
- const gy=1400,X=590;const hold={p:[0,-338],ln:.06,hd:.05,hN:[70,105],hF:[118,100],eN:-1,eF:-1,fN:[-34,-18],fF:[46,-18]},
- step={...hold,p:[26,-322],ln:.22,hd:.12,fN:[-60,-18],fF:[96,-18]},down={p:[-12,-205],ln:.80,hd:-.12,hN:[34,200],hF:[96,196],eN:-1,eF:-1,fN:[-106,-18],fF:[70,-18],aN:.35},
- up={p:[0,-340],ln:-.02,hd:0,hN:[-72,186],hF:[70,190],eN:1,eF:1,fN:[-50,-18],fF:[44,-18],aN:0};
- const P=keys([[0,hold],[.32,step],[.86,down,ease],[1.18,down],[1.68,up,ease],[2.3,{...up,p:[0,-335]}]],u);const pl=1.0;
- sombra(c,X,gy+8,170);const b0=u<pl?null:[X-150,gy-46];
- if(u>pl)sombra(c,X-150,gy+6,58,.55);
+ const gy=1400,X=600;const hold={p:[0,-336],ln:.05,hd:.06,fN:[-34,-18],fF:[46,-18],aN:0,qN:[-.06,.12],qF:[.10,.16]},
+ step={...hold,p:[22,-318],ln:.22,hd:.12,fN:[-60,-18],fF:[96,-18]},down={...hold,p:[-22,-172],ln:.94,hd:-.20,fN:[-118,-18],fF:[78,-18],aN:.55,qN:[.55,.25],qF:[.75,.25]},
+ up={...hold,p:[0,-340],ln:-.02,hd:0,fN:[-50,-18],fF:[44,-18]};
+ const P=keys([[0,hold],[.30,step],[.86,down],[1.16,down],[1.72,up],[2.3,{...up,p:[0,-335]}]],u);const pl=1.0,GB=[172,-46];
+ // a bola guia as maos ate tocar o chao
+ const bl=k=>[lerp(112,GB[0],ease(k)),lerp(-405,GB[1],ease(k))+0],BL=bl(cl((u-.22)/(pl-.22)));
+ const maos=(Q,ch,sN,sF)=>{const solta=ease((u-pl-.08)/.42),g=(s,d,o)=>{const B=[BL[0]+o[0],BL[1]+o[1]],L=Math.hypot(s[0]-B[0],s[1]-B[1]);return[B[0]+(s[0]-B[0])/L*d-ch[0],B[1]+(s[1]-B[1])/L*d-ch[1]]};const a=g(sN,44,[-10,8]),b=g(sF,56,[16,-6]);Q.hN=[0,1].map(i=>lerp(a[i],Q.hN[i],solta));Q.hF=[0,1].map(i=>lerp(b[i],Q.hF[i],solta));Q.al=lerp(1.12,1,solta)};
+ sombra(c,X,gy+8,170);const b0=u<pl?null:[X-GB[0],gy-46];
+ if(u>pl)sombra(c,X-GB[0],gy+6,58,.55);
  if(u>1.2)chamas(c,X,gy-40,300,760,'#ff2d86',u,18,.55*cl((u-1.2)/.5));
- ator(c,l=>{l.save();l.translate(X,gy);l.scale(-1,1);corpo(l,'diego',P,{br:.75,blink:blink(u+1.2),look:[.25,u<1.4?.55:0],sway:.05*Math.sin(u*5)},{flip:1,armFrontF:0,mid:(q,ch)=>{if(u<pl){const h=[ch[0]+P.hF[0]+2,ch[1]+P.hF[1]+0];bola(q,h[0]-20,h[1]+4,46,.4)}}});l.restore()},{amb:'rgba(30,40,130,.20)',grad:[700,1450,'rgba(10,10,60,.45)'],rim:u>1.2?'#ffa8d2':'#a8f0ff',aura:'#ff2d86',ak:cl((u-1.1)/.5)*.9,t:u,rd:[8,7]});
+ ator(c,l=>{l.save();l.translate(X,gy);l.scale(-1,1);corpo(l,'diego',P,{br:.75,blink:blink(u+1.2),look:[.25,u<1.4?.55:0],sway:.05*Math.sin(u*5)},{flip:1,maos,mid:q=>{if(u<pl)bola(q,BL[0],BL[1],46,.4-BL[1]*.002)}});l.restore()},{amb:'rgba(30,40,130,.20)',grad:[700,1450,'rgba(10,10,60,.45)'],rim:u>1.2?'#ffa8d2':'#a8f0ff',aura:'#ff2d86',ak:cl((u-1.1)/.5)*.9,t:u,rd:[8,7]});
  if(b0){const k=Math.max(0,1-(u-pl)/.14);bola(c,b0[0],b0[1]-k*26,46,.4);aneis(c,b0[0],b0[1]+30,(u-pl)*1.1,'#ff9ccb',2);lascas(c,b0[0],b0[1]+36,(u-pl)*1.3,12,['#2fa58c','#8af0c4','#1c6f66'],420,900,4)}
  c.restore();poeira(c,u);vinh(c,.75);
  const k=back((u-.12)/.3),x=lerp(-520,70,k);c.save();c.translate(x,215);cx(c,0,0,430,150,26,'#fffaf0',INK,9);cx(c,0,0,150,150,26,'#ffd23f',INK,9);txt(c,'!',75,80,104,'#1a1026',{lw:0});txt(c,'FALTA',178,54,52,'#1a1026',{lw:0,al:'left'});txt(c,'PRO OLIMPIA',180,104,30,'#c81a5a',{lw:0,al:'left'});c.restore();
@@ -29,11 +32,11 @@ function s2(c,u){const z=lerp(1.0,1.16,ease(u/2)),g=c.createLinearGradient(0,0,0
  if(u>1.15){const k=(u-1.15);c.save();c.globalCompositeOperation='screen';for(const s of[-1,1]){const X=W/2+s*146,Y=876,L=520*Math.exp(-k*3);const q=c.createLinearGradient(X-L,0,X+L,0);q.addColorStop(0,'rgba(255,90,170,0)');q.addColorStop(.5,`rgba(255,225,240,${Math.exp(-k*2.4)})`);q.addColorStop(1,'rgba(255,90,170,0)');c.fillStyle=q;c.fillRect(X-L,Y-5,L*2,10)}c.restore()}
  c.restore();poeira(c,u*2,60,'255,170,215');vinh(c,.7);leg(c,'ESSA *BOLA*...',u-.1,.95,1560);leg(c,'É *MINHA*',u-1.18,.8,1560)}
 // s3: corrida e chute (perna esquerda perto da camera)
-const RUN=f=>{const a=f*TAU,s=Math.sin(a),k=Math.cos(a);return{p:[0,-326-10*Math.abs(k)],ln:.26,hd:-.10,fN:[s*135-(k>0?30*k:0),-18-Math.max(0,k)*125],fF:[-s*135-(k<0?-30*k:0),-18-Math.max(0,-k)*125],aN:lerp(-.15,1.0,Math.max(0,k)),aF:lerp(-.15,1.0,Math.max(0,-k)),hN:[-s*112+4,92-Math.max(0,-s)*46],hF:[s*112+24,92-Math.max(0,s)*46],eN:-1,eF:-1}};
+const RUN=f=>{const a=f*TAU,s=Math.sin(a),k=Math.cos(a);return{p:[0,-326-10*Math.abs(k)],ln:.26,hd:-.10,fN:[s*135-(k>0?30*k:0),-18-Math.max(0,k)*125],fF:[-s*135-(k<0?-30*k:0),-18-Math.max(0,-k)*125],aN:lerp(-.15,1.0,Math.max(0,k)),aF:lerp(-.15,1.0,Math.max(0,-k)),qN:[-s*.82-.22,1.42-s*.12],qF:[s*.82-.22,1.42+s*.12]}};
 function s3(c,u){const KT=1.25;let im=u-KT;const hs=im>0&&im<.10?0:im;const pan=u<KT?u*520:KT*520+Math.max(0,im)*140,z=lerp(1.0,1.10,ease(u/KT))+(im>0?.10*Math.exp(-im*6):0);c.save();cam(c,z,0,70,0,im>0?38*Math.exp(-im*7):0,u);
  c.save();c.translate((pan*1.0)-900,0);c.drawImage(B.ab,-250,-100);c.save();c.translate(2700,0);c.scale(-1,1);c.drawImage(B.ab,0,-100);c.restore();c.restore();vento(c,u,20,1,.5,350,1350);
  const gy=1400,bx=290;const X=u<KT?lerp(1010,470,u/KT):470-Math.max(0,im)*40;const bX=lerp(-330,bx,cl(u/KT));
- const pre={p:[0,-322],ln:-.20,hd:.16,fN:[-150,-150],fF:[66,-18],aN:1.1,aF:0,hN:[-20,120],hF:[150,-20],eN:-1,eF:1},hit={p:[10,-330],ln:-.34,hd:.34,fN:[196,-40],fF:[26,-18],aN:-.25,aF:0,hN:[-150,70],hF:[128,60],eN:1,eF:-1},fol={p:[34,-342],ln:-.42,hd:.40,fN:[262,-296],fF:[30,-22],aN:-1.0,aF:.2,hN:[-165,40],hF:[92,130],eN:1,eF:-1};
+ const pre={p:[0,-322],ln:-.20,hd:.16,fN:[-150,-150],fF:[66,-18],aN:1.1,aF:0,qN:[-.75,.55],qF:[1.45,.45]},hit={p:[10,-330],ln:-.34,hd:.34,fN:[196,-40],fF:[26,-18],aN:-.25,aF:0,qN:[-1.15,.35],qF:[.75,.95]},fol={p:[34,-342],ln:-.42,hd:.40,fN:[262,-296],fF:[30,-22],aN:-1.0,aF:.2,qN:[-1.35,.30],qF:[.35,1.1]};
  const P=u<.86?RUN(u*2.3+.1):keys([[.86,RUN(.86*2.3+.1)],[1.05,pre,ease],[KT,hit,inn],[KT+.09,hit],[KT+.24,fol,out],[2.,fol]],u);
  sombra(c,X,gy+8,165);chamas(c,X+30,gy-60,330,820,'#ff2d86',u*1.6,18,.6);
  if(im<0)sombra(c,bX,gy+6,56,.55);

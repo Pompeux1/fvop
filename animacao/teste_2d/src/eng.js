@@ -94,6 +94,10 @@ function braco(c,C,sh,hd,s,op,al=1){const[el,wr]=ik(sh,hd,108*al,104*al,s);const
 function corpo(c,who,P,e,opt={}){const C=CH[who];P=Object.assign({},BASE,P);const p=P.p,fr=P.front;
  const R=(x,y)=>[p[0]+x*Math.cos(P.ln)-y*Math.sin(P.ln),p[1]+x*Math.sin(P.ln)+y*Math.cos(P.ln)];
  const sw=fr?82:58,sN=R(-sw,-186),sF=R(fr?sw:sw-6,-186),ch=R(0,-190),hw=fr?36:20;
+ // braco por angulos: q=[ombro (0=para baixo, +frente), dobra do cotovelo]
+ const fk=(s,q)=>[s[0]+Math.sin(q[0])*108+Math.sin(q[0]+q[1])*104-ch[0],s[1]+Math.cos(q[0])*108+Math.cos(q[0]+q[1])*104-ch[1]];
+ if(P.qN){P.hN=fk(sN,P.qN);P.hF=fk(sF,P.qF);P.eN=P.eF=1}
+ if(opt.maos)opt.maos(P,ch,sN,sF);
  const hN=[ch[0]+P.hN[0],ch[1]+P.hN[1]],hF=[ch[0]+P.hF[0],ch[1]+P.hF[1]];
  if(opt.back)braco(c,C,sN,hN,P.eN,P.oN,P.al);if(!opt.armFrontF)braco(c,C,sF,hF,P.eF,P.oF,P.al);
  perna(c,C,[p[0]+hw,p[1]],P.fF,P.kF,P.aF,1,fr);perna(c,C,[p[0]-hw,p[1]],P.fN,P.kN,P.aN,0,fr?-1:0);
