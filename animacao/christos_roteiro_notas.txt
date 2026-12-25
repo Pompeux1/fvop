@@ -1,0 +1,22 @@
+PROXIMO VIDEO (depois do filme Olimpia x Real Madrid): historia do Christos, cinematica e melodramatica, 16:9, mesmo estilo 3D.
+Fatos: grande desde crianca, diziam basquete; pai ex-jogador na Grecia que nunca deslanchou em times grandes; veroes jogando com Virgil, o primo Asterion e Thalia, rivalidade amigavel com Asterion e Virgil; peneira -> base do OFI Creta (time do coracao dele e do pai); escalado de zagueiro, sempre subia pra marcar; tecnicos nao gostavam mas nao dispensavam (forca fisica, imposicao); OFI queimou ele pra selecao e clubes de fora e da Grecia (arrogante, prepotente, nao lida com vestiario); preso no sub20; ultimo jogo da liga sub20, Reo assistindo, OFI perdendo de 3x1, 20 min finais, desobedece o tecnico, sobe, deixa buraco na zaga, adianta marcacao, hat-trick, vitoria 4x3.
+COMPLEMENTO (2a mensagem): Christos Leonidas, nasceu em Heraklion, Creta. Pai: ex-jogador + torcedor fanatico do OFI Crete F.C.; frase do pai: "Um verdadeiro atacante nao espera a chance. Ele cria o momento."
+"Grande demais, lento demais, diferente demais". Treinava sozinho: dominio sob pressao, finalizacao apos contato, cabeceio, chute de longe. Nao queria ser o mais bonito de assistir, queria ser o que ninguem consegue parar.
+Idolos: Zlatan Ibrahimovic (nao segue regras; "Um atacante nao deve se adaptar ao campo. O campo deve se adaptar ao atacante."); Zlatan artista, Christos queria ser CRIATURA; Robert Lewandowski (posicionamento, area, finalizacao rapida, frieza). "Eu sou diferente de todos." + "Eu estarei exatamente onde preciso estar." = "Eu nao procuro o gol. Eu faco o gol vir ate mim."
+16 anos: academia do OFI. "Voce deveria ser zagueiro." -> "Se voces acham que meu corpo pertence a defesa, vou usar ele para destruir todas as defesas."
+Jogo decisivo = final que o time perdia (unificar com ultimo jogo sub20, Reo assistindo, 3x1 -> 4x3).
+Idolos so como silhueta, sem rosto real. Referencias visuais: usuario vai mandar. Vozes ElevenLabs: aguardando autorizacao.
+Vozes ElevenLabs: AUTORIZADO pelo usuario.
+NARRACAO: o proprio Christos, mais velho. Voz grave, aspera, potente, imponente (2 m de altura, origem grega, leve sotaque). Mandar amostra curta de voz antes de gravar tudo.
+REFERENCIAS (src_christos/):
+- christos_ofi: SUB-20 (principal). Cabelo preto ondulado ate o ombro, solto; olhos dourados; pele morena; barba rala; camisa preta com barra de grega branca nas mangas, LEONIDAS 9; tatuagem no braco direito: labirinto com cabeca de touro. "O Minotauro", "O Monstro de Creta", habilidade "O Despertar do Minotauro".
+- christos_3: camisa listrada azul/vermelha 9, cabelo bem longo, barba, aura vermelho-escura, touro atras (fase posterior).
+- christos_gremio: camisa azul/preta/branca listrada 9, moicano com mullet, laterais raspadas, barba cheia, cicatrizes, olhos dourados, aura de raios DOURADOS, touro gigante atras; tatuagens nos 2 bracos + faixa grega = NARRADOR ADULTO.
+- asterion: Asterion Minos, "Rei de Creta", 21, 1,91, centroavante pivo, 99, camisa vermelha gola branca/dourada, coque castanho, barba, coroa dourada, rei gigante atras, aura laranja/dourada, tatuagem no braco esquerdo. Primo do Christos.
+- thalia (sem nome na imagem, por eliminacao): loira, rabo de cavalo longo, olhos azuis, brincos, camisa branca com friso azul/dourado, 11, aura azul eletrica.
+- virgil: Virgil Verstappen, 8, meia box to box, holandes, cabelo castanho curto degrade, olhos azuis, camisa azul-clara, short branco, braco direito fechado de tatuagem (leao).
+Sem escudos/patrocinios. Criatura = MINOTAURO. Faltam: pai, Reo.
+- reo: cabelo roxo medio repartido no meio, olho direito dele (esq. da imagem) branco/prateado, olho esquerdo dele (dir. da imagem) magenta com rastro de chama roxa; pele clara; terno preto, camisa roxo-escura, gravata roxa, lenco roxo; aura roxa. Funcao ainda nao dita (padrao: olheiro/empresario na arquibancada). Falta: pai.
+- pai: cabelo ondulado grisalho/preto ate o ombro, barba cheia grisalha, olhos castanho-escuros, pele morena, camisa social preta de manga dobrada, cinto, relogio.
+- mae: cabelo castanho-escuro longo ondulado, olhos castanhos, batom, brincos de argola e pulseira/colar dourados, camisa azul-marinho, calca clara; sala com abajur, lirios, foto da familia.
+- MIKAGE CRYSTAL (clube ficticio, 1905, azul e vermelho, aguia sobre M): mesma camisa do christos_3 (9). Bandeira/colar aparecem nas imagens da mae e do pai. Hipotese a confirmar: clube do Reo, destino do Christos depois da final. Nos flashbacks nao usar o escudo (ainda nao aconteceu).
