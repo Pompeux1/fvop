@@ -43,7 +43,8 @@ export class Boneco{constructor(k){const C=this.C=EL[k];this.k=k;const g=this.g=
   this.pel=N();add(this.pel,loft([[.05,.165,.115],[.0,.180,.128],[-.07,.182,.13],[-.10,.15,.11],[-.11,.08,.07]],24,2.3),M(C.short));
   // cabeca
   const H=this.H=N();H.scale.setScalar(HS);const hi=k==='diego'||k==='ivar';this.hg=new T.SphereGeometry(HR,hi?260:120,hi?190:90);this.h0=this.hg.attributes.position.array.slice();{const p=this.h0,u=this.hg.attributes.uv;for(let i=0;i<u.count;i++){const uu=p[i*3]/HR,vv=p[i*3+1]/HR,zz=p[i*3+2]/HR;if(zz>.02)u.setXY(i,.5+uu*.5,.5+vv*.5);else{const l=Math.hypot(uu,vv)||1;u.setXY(i,.5+uu/l*.497,.5+vv/l*.497)}}}this.molda(0);
-  this.fc=cv(1024,1024);this.fx=this.fc.getContext('2d');this.fT=new T.CanvasTexture(this.fc);this.fT.colorSpace=T.SRGBColorSpace;this.fT.anisotropy=8;add(H,this.hg,M('#fff',{map:this.fT,spec:.16}),{au:(()=>{const e=new T.SphereGeometry(HR*.93,36,28);e.scale(1,1.03,1);e.translate(0,-.004,-.02);return e})()});
+  this.fc=cv(1024,1024);this.fx=this.fc.getContext('2d');this.fT=new T.CanvasTexture(this.fc);this.fT.colorSpace=T.SRGBColorSpace;this.fT.anisotropy=8;{const q=mesh(new T.SphereGeometry(HR*.90,32,24),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}),{rs:false});q.position.z=-.012;H.add(q)}
+  add(H,this.hg,M('#fff',{map:this.fT,spec:.16}),{cs:false,au:(()=>{const e=new T.SphereGeometry(HR*.93,36,28);e.scale(1,1.03,1);e.translate(0,-.004,-.02);return e})()});
   // sobrancelhas e palpebras em relevo
   const bc=C.hair==='curl'?'#8a0f42':'#1c1118';this.sb=[-1,1].map(s=>{const g=loft(Array.from({length:12},(_,i)=>[i,1,1]),10);g.userData={s};add(H,g,M(bc),{au:0});return g});this.lid=[-1,1].map(s=>{const g=loft(Array.from({length:14},(_,i)=>[i,1,1]),8);g.userData={s};add(H,g,skin,{ol:0,au:0});return g});
   for(const s of[-1,1]){const e=new T.SphereGeometry(.058,14,12);e.scale(.45,1,.72);const q=new T.Group();q.position.set(s*HR*.965,-.02,-.01);q.rotation.y=s*.35;H.add(q);add(q,e,skin);if(k==='ivar'){const b=mesh(new T.SphereGeometry(.013,8,8),M('#ffcf4a',{em:'#ffb020',ei:.8}));b.position.set(s*.012,-.058,.012);q.add(b)}}
@@ -65,11 +66,10 @@ export class Boneco{constructor(k){const C=this.C=EL[k];this.k=k;const g=this.g=
    const t=new T.Group();t.position.set(0,-.022*k2,.034*k2);q.ha.add(t);add(t,tubo(.052*k2,.0145*k2,.012*k2,{n:9}),hc);q.po=t}
   this.luz=new T.PointLight(C.aura,0,5,1.6);this.luz.position.set(0,.5,-.55);g.add(this.luz)}
  // relevo do rosto. u,v = posicao na frente da cabeca (-1..1), devolve quanto sai para a frente
- rel(u,v,o){const g=(x,w)=>Math.exp(-(x*x)/(w*w)),a=Math.abs(u),ss=(x,p,q)=>{const t=cl((x-p)/(q-p));return t*t*(3-2*t)};let d=.055*g(v-.15,.075)*g(a-.30,.25)-.085*g(a-.32,.20)*g(v+.06,.17);const e=1-((a-.335)/.215)**2-((v+.068)/.20)**2;if(e>0)d+=.062*Math.sqrt(e);
-  d+=.115*g(u,.062)*ss(v,.16,-.24)*ss(v,-.40,-.30)+.150*g(u,.095)*g(v+.285,v<-.285?.058:.10)+.080*g(a-.108,.048)*g(v+.305,v<-.305?.040:.060)+.055*g(a-.50,.16)*g(v+.27,.13)-.030*g(a-.55,.15)*g(v+.55,.13);
-  d+=.050*g(u,.17)*g(v+lerp(.475,.405,o),.036)+.062*g(u,.145)*g(v+lerp(.592,.665,o),.044)-.030*g(u,.15)*g(v+.535,.022+.05*o)*(1+1.6*o)-.030*g(u,.16)*g(v+.71+.04*o,.045)+.085*g(u,.19)*g(v+.84,.11);
-  if(this.C.beard){const x=a*126,yc=x<30?lerp(39,43,x/30):x<70?lerp(43,56,(x-30)/40):lerp(56,2,(x-70)/70),vc=-(20+3.05*yc)/384,m=ss(vc-v,0,.045),b=ss(Math.hypot(u/.225,(v+.535)/(.125+.05*o)),.92,1.18);d+=m*b*(.040+.007*Math.sin(u*70+Math.sin(v*30)*1.5)*Math.sin(v*46))}return d}
- pt(u,v,o,z){if(z===undefined)z=Math.sqrt(Math.max(0,1-u*u-v*v));let x=u,y=v,w=z;if(v<0){const t=Math.pow(-v,1.4);x*=1-.13*t;w*=1-.06*t}x*=.965;w*=.95;if(z>0)w+=this.rel(u,v,o)*Math.min(1,z*2.5);if(v<-.5)y-=.07*o*Math.min(1,(-.5-v)/.15)*Math.max(0,Math.min(1,z+.3));return[x*HR,y*HR,w*HR]}
+ rel(u,v,o){const g=(x,w)=>Math.exp(-(x*x)/(w*w)),a=Math.abs(u),ss=(x,p,q)=>{const t=cl((x-p)/(q-p));return t*t*(3-2*t)};let d=-.040*g(a-.33,.17)*g(v+.05,.14);const e=1-((a-.335)/.215)**2-((v+.068)/.20)**2;if(e>0)d+=.034*Math.sqrt(e);
+  d+=.075*g(u,.066)*ss(v,.12,-.24)*ss(v,-.40,-.30)+.105*g(u,.092)*g(v+.285,v<-.285?.060:.10)+.046*g(a-.100,.046)*g(v+.305,v<-.305?.042:.058);
+  if(this.C.beard){const x=a*126,yc=x<30?lerp(39,43,x/30):x<70?lerp(43,56,(x-30)/40):lerp(56,2,(x-70)/70),vc=-(20+3.05*yc)/384,m=ss(vc-v,0,.045),b=ss(Math.hypot(u/.225,(v+.535)/(.125+.05*o)),.92,1.18);d+=m*b*.012}return d}
+ pt(u,v,o,z){if(z===undefined)z=Math.sqrt(Math.max(0,1-u*u-v*v));let x=u,y=v,w=z;if(v<0){const t=Math.pow(-v,1.4);x*=1-.13*t;w*=1-.06*t}x*=.965;w*=.95;if(z>0)w+=this.rel(u,v,o)*Math.min(1,z*2.5);if(v<-.5)y-=.03*o*Math.min(1,(-.5-v)/.15)*Math.max(0,Math.min(1,z+.3));return[x*HR,y*HR,w*HR]}
  molda(o){o=cl(o);if(this._o!==undefined&&Math.abs(this._o-o)<.02)return;this._o=o;const p=this.hg.attributes.position,q=this.h0;for(let i=0;i<p.count;i++){const r=this.pt(q[i*3]/HR,q[i*3+1]/HR,o,q[i*3+2]/HR);p.setXYZ(i,...r)}p.needsUpdate=true;this.hg.computeVertexNormals()}
  // tubo achatado que acompanha a pele
  faixa(g,W,f){const p=g.attributes.position,R=p.count/W;for(let j=0;j<R;j++){const t=cl((j-1)/(R-3)),cap=j===0||j===R-1,c=f(t),n=f(Math.min(1,t+.02)),m=f(Math.max(0,t-.02)),dx=n[0]-m[0],dy=n[1]-m[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;for(let i=0;i<W;i++){const a=-i/(W-1)*TAU,q=cap?0:1,h=Math.cos(a)*c[2]*q,z=Math.sin(a)*c[3]*q,r=this.pt(c[0]+nx*h,c[1]+ny*h,0);p.setXYZ(j*W+i,r[0],r[1],r[2]+(z+c[4])*HR)}}p.needsUpdate=true;g.computeVertexNormals()}
@@ -78,10 +78,10 @@ export class Boneco{constructor(k){const C=this.C=EL[k];this.k=k;const g=this.g=
   this.lid.forEach(g=>{const s=g.userData.s;this.faixa(g,9,t=>{const a=lerp(2.95,.22,t),x=Math.cos(a)*.232,y=Math.sin(a)*(E.blink>.5?.05:.198);return[s*.335+x,-.060+y+.05*x*s,.026*Math.sin(Math.PI*(.12+.76*t)),.030*Math.sin(Math.PI*(.12+.76*t)),.010]})});
   const cc=CH[C.eye],s=3.05;c.setTransform(s*K,0,0,s*K,384*K,404*K);
   const som=(x,y,rx,ry,k)=>{c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,.2,0,0,1);g.addColorStop(0,`rgba(74,14,38,${k})`);g.addColorStop(1,'rgba(74,14,38,0)');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()};
-  for(const q of[-1,1]){som(q*42,0,42,38,.42);som(q*15,12,11,34,.30);som(q*72,56,26,26,.26)}som(0,47,24,9,.40);som(0,84,24,9,.34);
+  for(const q of[-1,1]){som(q*42,-4,38,32,.26);som(q*14,14,9,28,.16)}som(0,45,18,7,.26);
   if(C.beard){c.fillStyle='#33201f';c.beginPath();c.moveTo(-140,2);c.lineTo(-70,56);c.quadraticCurveTo(-48,46,-30,43);c.quadraticCurveTo(0,35,30,43);c.quadraticCurveTo(48,46,70,56);c.lineTo(140,2);c.lineTo(140,140);c.lineTo(-140,140);c.fill();c.strokeStyle='rgba(12,6,16,.55)';c.lineWidth=1.6;const r=rng(9);for(let i=0;i<420;i++){const x=(r()*2-1)*118,y=52+r()*80;c.beginPath();c.moveTo(x,y);c.lineTo(x+x*.05,y+7);c.stroke()}c.fillStyle=C.skin;c.beginPath();c.ellipse(0,61+o*4,27,15+o*5,0,0,TAU);c.fill()}
   // labios
-  c.fillStyle=C.beard?'#8a4540':'#9c4444';const ly=lerp(53,45,o),lb=lerp(68,78,o);c.beginPath();c.moveTo(-21,61);c.quadraticCurveTo(-10,ly-5,-4,ly-4);c.quadraticCurveTo(0,ly-1,4,ly-4);c.quadraticCurveTo(10,ly-5,21,61);c.quadraticCurveTo(0,lb+9,-21,61);c.fill();
+  c.fillStyle='rgba(140,50,60,.38)';const ly=lerp(53,45,o),lb=lerp(68,78,o);c.beginPath();c.moveTo(-21,61);c.quadraticCurveTo(-10,ly-5,-4,ly-4);c.quadraticCurveTo(0,ly-1,4,ly-4);c.quadraticCurveTo(10,ly-5,21,61);c.quadraticCurveTo(0,lb+9,-21,61);c.fill();
   olho(c,-42,2,27,26,-1,cc,E);olho(c,42,2,27,26,1,cc,E);
   // narinas
   c.fillStyle='rgba(40,8,20,.85)';for(const q of[-1,1]){c.beginPath();c.ellipse(q*8.5,37.5,4.6,2.3,q*.35,0,TAU);c.fill()}
