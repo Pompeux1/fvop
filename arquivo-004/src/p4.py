@@ -21,13 +21,32 @@ import props
 import ray
 import tl
 from look import W, H, ANTON, INTER, lerp, seg, ease_out, ease_in, font, clamp
-from pov import kf, to_1x, glitch, text_c, bubble, eyelids
+from pov import kf, glitch, text_c, bubble, eyelids
 
 T = tl.Timeline("p4")
 PI = math.pi
 STAND, NORTH, SOUTH, WEST = 0.6, -PI / 2, PI / 2, PI
 _C = {}
 DR = ray.DRES * 4                   # this corridor's own, finer, floor map
+
+
+def to_1x(arr, c):
+    """pov.to_1x, but cropping enough that a tilted camera never shows the corners."""
+    im = Image.fromarray(arr)
+    roll = abs(c.get("roll", 0.0))
+    if roll > 0.05:
+        im = im.rotate(c["roll"], resample=Image.BICUBIC)
+        a = math.radians(roll)
+        sc = math.cos(a) + math.sin(a) * H / W + 0.002
+        w_, h_ = im.size
+        im = im.crop(((w_ - w_ / sc) / 2, (h_ - h_ / sc) / 2, (w_ + w_ / sc) / 2, (h_ + h_ / sc) / 2))
+    return im.resize((W, H), Image.BICUBIC)
+
+
+def shaken(im, dx, dy, m=40):
+    """Shake with the edges carried outwards instead of black."""
+    a = np.pad(np.asarray(im.convert("RGB")), ((m, m), (m, m), (0, 0)), mode="edge")
+    return Image.fromarray(a).transform((W, H), Image.AFFINE, (1, 0, m + dx, 0, 1, m + dy), resample=Image.BILINEAR)
 
 
 def A(i):
@@ -792,7 +811,9 @@ def on_floor(t, z=1.0):
     im.paste(pw, (0, 0), mw)
     if z > 1:
         w_, h_ = W / z, H / z
-        im = im.crop((int(585 - w_ / 2), int(1070 - h_ / 2), int(585 + w_ / 2), int(1070 + h_ / 2))).resize((W, H), Image.BICUBIC)
+        x0, y0 = int(clamp((585 - w_ / 2) / W) * W), int(clamp((1070 - h_ / 2) / H) * H)
+        x0, y0 = min(x0, int(W - w_)), min(y0, int(H - h_))
+        im = im.crop((x0, y0, int(x0 + w_), int(y0 + h_))).resize((W, H), Image.BICUBIC)
     return im
 
 
@@ -1061,7 +1082,7 @@ def frame_image(t, frame):
             u = clamp((t - a0) / (a1 - a0))
             y0, y1 = (24.2, 25.3) if t < T_PULL else (25.2, 26.7)
             c = dict(x=42.5, y=lerp(y0, y1, u), ang=SOUTH, z=STAND, pitch=-34, roll=5 * math.sin(t * 13) * (1 if t < T_PULL else u), fov=56)
-            im = p3.dark(t, c, k=0.0, door_k=2.6)
+            im = to_1x(np.asarray(p3.dark(t, dict(c, roll=0.0), k=0.0, door_k=2.6).convert("RGB")), c)
             fx["shake"] = (12 * math.sin(t * 60), 10 * math.cos(t * 53))
             fx["flash"] = (0.7 * (1 - clamp((t - T_PUSH) / 0.3))) if t < T_PULL else 0.12 + 0.9 * ease_in(u)
             return im, fx, False
@@ -1139,6 +1160,8 @@ def out_steps():
 def render_frame(f):
     t = f / look.FPS
     im, fx, nocap = frame_image(t, f)
+    if fx.get("shake"):
+        im = shaken(im, *fx.pop("shake"))
     out = look.finish(im, f, fx)
     if not nocap:
         look.captions(out, t, T.chunk_at(t))
