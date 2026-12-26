@@ -164,12 +164,12 @@ def dark_world():
             d.ellipse((cx + s * Wd * 0.12 - Wd * 0.34, cy - L * 0.4, cx + s * Wd * 0.12 + Wd * 0.34, cy + L * 0.25), fill=130)
             d.ellipse((cx - Wd * 0.66, cy - L * 0.02, cx + Wd * 0.66, cy + L * 0.44), fill=108)
             for j in range(5):
-                tx = cx + s * (-Wd * 0.56 + j * Wd * 0.28)
-                r = (0.030 - j * 0.0035) * D
-                d.ellipse((tx - r, cy + L * (0.56 - 0.03 * j) - r, tx + r, cy + L * (0.56 - 0.03 * j) + r), fill=108)
+                tx = cx + s * (-Wd * 0.66 + j * Wd * 0.40)
+                r = (0.027 - j * 0.0032) * D
+                d.ellipse((tx - r, cy + L * (0.60 - 0.017 * j * j) - r, tx + r, cy + L * (0.60 - 0.017 * j * j) + r), fill=108)
             y += 0.46
             k += 1
-        _C["prints"] = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), np.float32) / 255
+        _C["prints"] = np.asarray(im.filter(ImageFilter.GaussianBlur(0.9)), np.float32) / 255
         _C["dry"] = np.ones_like(_C["prints"])
         w.decal = _C["dry"]
         _C["dark"] = w
@@ -324,9 +324,49 @@ def badge():
 BX, BY, BZ, BW = 0.50, -2.28, 0.62, 0.36     # where it hangs on the chest, in the creature's own units
 
 
+def whole(f):
+    """The sculpture stops under the ribs; carry the hoodie on down to the edge of the frame."""
+    a = np.asarray(f).astype(np.float32)
+    op = a[..., 3] > 128
+    h, w = op.shape
+    foot = np.nonzero(op[-1])[0]
+    mid = w // 2
+    if op[-1, mid] or not len(foot) or foot.min() > mid or foot.max() < mid:
+        return f
+    x0, x1 = foot[foot < mid].max() - 14, foot[foot > mid].min() + 14
+    cols = np.arange(max(0, x0), min(w, x1))
+    first_gap = np.array([h - 1 - np.argmax(op[::-1, x][int(h * 0.0):]) if op[-1, x] == 0 and op[:, x].any() else h for x in cols], np.float32)
+    ok = first_gap < h
+    if not ok.any():
+        return f
+    e = np.interp(cols, cols[ok], first_gap[ok])
+    e = np.convolve(np.pad(e, 20, mode="edge"), np.ones(41) / 41, "valid") - 34       # above the rim light
+    yy = np.arange(h)[:, None].astype(np.float32)
+    d = yy - e[None]
+    src = np.clip(np.abs(((e[None] - np.abs(d)) - (e[None] - 260)) % 520 - 260) * -1 + e[None], 0, h - 1).astype(int)
+    tex = a[src, np.broadcast_to(cols, src.shape), :3]
+    shade = 0.92 * np.exp(-np.clip(d, 0, None) / 420) * (1 - 0.16 * np.exp(-((d - 60) / 26) ** 2) - 0.12 * np.exp(-((d - 170) / 34) ** 2))
+    k = np.clip(d / 30, 0, 1)[..., None]
+    sub = a[:, cols]
+    was = sub[..., 3:] / 255
+    keep = np.where((op[:, cols] & (yy > e[None] + 40))[..., None], 0.0, k)               # the arms stay in front
+    col = sub[..., :3] * (1 - keep) + tex * shade[..., None] * keep
+    al = np.maximum(was, k)
+    a[:, cols, :3] = np.where(al > 0, col, sub[..., :3])
+    a[:, cols, 3] = al[..., 0] * 255
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+
+
+def _solid(f):
+    """Drop the thin sliver of light between the head and the shoulders."""
+    a = np.asarray(f).copy()
+    a[1040:1150, 578:626, 3] = 0
+    return Image.fromarray(a, "RGBA")
+
+
 def with_badge(kw):
     """The creature with the badge pinned where the camera says it should be."""
-    f = creature.get(**kw).copy()
+    f = whole(creature.get(**kw)).copy()
     dist, camy = kw["dist"], kw.get("camy", -0.45)
     q = W / (dist - BZ) / 0.92
     x, y, w_ = W / 2 + BX * q, H / 2 - (BY - camy) * q, BW * q
@@ -411,9 +451,10 @@ EYE_D = [9.0, 8.5, 8.0, 7.5, 7.0]
 def eyes_shot(t, dist, v=1.0):
     """Behind you, in the dark: two points of light, in no hurry."""
     im = corridor(t, dict(x=42.5, y=17.0, ang=NORTH, z=STAND, pitch=-46, roll=0.0, fov=50), k=0.16, leak=0.0)
-    f = creature.get(open=0.0, tilt=0.10, dist=dist, camy=-1.35, key=0.45, rim=0.15, ss=0.7)
+    f = whole(creature.get(open=0.0, tilt=0.10, dist=dist, camy=-1.35, key=0.45, rim=0.15, ss=0.7))
     a = np.asarray(f).astype(np.float32)
     a[..., :3] *= 0.55 * v
+    a[..., 3] *= np.clip((1430 - np.arange(H)) / 420, 0, 1)[:, None]       # the dark has the rest of it
     f = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
     im.paste(f, (0, 0), f)
     lay = Image.new("RGB", (W, H))
@@ -429,6 +470,27 @@ def eyes_shot(t, dist, v=1.0):
 
 # ============================================================================ hands and phones
 DEAD = (150, 148, 152)
+
+
+def sleeve(size, a, b, ra, rb, col, light, seed=4):
+    """A hoodie sleeve from a to its cuff at b: cut straight, with a ribbed band."""
+    m = Image.new("L", size, 0)
+    ux, uy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(ux, uy)
+    ux, uy = ux / n, uy / n
+    props.capsule(ImageDraw.Draw(m), a, b, ra, rb)
+    yy, xx = np.mgrid[0:size[1], 0:size[0]].astype(np.float32)
+    al = (xx - b[0]) * ux + (yy - b[1]) * uy                             # along the arm, 0 at the cuff
+    ac = (xx - b[0]) * -uy + (yy - b[1]) * ux
+    k = np.asarray(m, np.float32) * np.clip(12 - al - 0.0009 * ac * ac, 0, 1)
+    band = rb * 0.62
+    k *= np.where(al > -band, np.clip(rb * 0.93 - np.abs(ac), 0, 1), 1)
+    s = props.lit(Image.fromarray(k.astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), col, light=light, depth=44, amb=0.30, tex=0.09, seed=seed)
+    q = np.asarray(s).astype(np.float32)
+    rib = np.where(al > -band, 0.80 + 0.16 * np.sin(ac / rb * 34), 1.0)
+    fold = 1 - 0.30 * np.exp(-((al + band + 8) / 12) ** 2) - 0.13 * np.exp(-((al + band + 95 + 0.12 * ac) / 20) ** 2) - 0.10 * np.exp(-((al + band + 210 - 0.2 * ac) / 26) ** 2)
+    q[..., :3] *= (rib * fold)[..., None]
+    return Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), "RGBA")
 
 
 def dead_hand():
@@ -449,9 +511,7 @@ def dead_hand():
     for x in (150, 205, 262, 316):
         cap(q, (PX + x, PY + 1000), (PX + 180 + (x - 230) * 0.35, PY + 1250), 11, 7)
     back.alpha_composite(lit(td.filter(ImageFilter.GaussianBlur(3)), tuple(int(c * 0.92) for c in DEAD), depth=8, amb=0.3))
-    m = Image.new("L", (CW, CH), 0)
-    cap(ImageDraw.Draw(m), (PX + 195, PY + 1330), (PX + 40, PY + 2100), 160, 235)
-    back.alpha_composite(lit(m.filter(ImageFilter.GaussianBlur(3)), (44, 54, 88), depth=60, amb=0.35, tex=0.09, seed=4))
+    back.alpha_composite(sleeve((CW, CH), (PX + 40, PY + 2100), (PX + 198, PY + 1235), 235, 128, (44, 54, 88), (-0.5, -0.5)))
     front = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
 
     def finger(pts, rs, seed):
@@ -625,9 +685,7 @@ def _grip(ang, away):
     sh.putalpha(arm.filter(ImageFilter.GaussianBlur(40)).point(lambda v: int(v * 0.7)))
     lay.alpha_composite(Image.fromarray(np.roll(np.asarray(sh), (60, 20), (0, 1)), "RGBA"))
     lay.alpha_composite(props.lit(arm, DEAD, light=(-0.5, 0.5), depth=34, amb=0.22, tex=0.05))
-    sl = Image.new("L", (W, H), 0)                                      # your sleeve
-    props.capsule(ImageDraw.Draw(sl), (pm[0] + 700, pm[1] - 1000), (pm[0] + 330, pm[1] - 450), 230, 140)
-    lay.alpha_composite(props.lit(sl.filter(ImageFilter.GaussianBlur(3)), (48, 62, 104), light=(-0.5, 0.5), depth=44, amb=0.28, tex=0.10, seed=5))
+    lay.alpha_composite(sleeve((W, H), (pm[0] + 700, pm[1] - 1000), (pm[0] + 262, pm[1] - 350), 230, 118, (48, 62, 104), (-0.5, 0.5), seed=5))
     for k, (u, s, ln) in enumerate(((40, 196, 120), (108, 214, 150), (178, 206, 142), (246, 180, 112))):
         p0, p1, p2_, p3_ = on(u * 0.75 + 45, -165), on(u + 6, -78), on(u + 2, 26), on(u + 26, ln * 0.62)
         m = Image.new("L", (W, H), 0)
@@ -847,6 +905,9 @@ def frame_image(t, frame):
         if e > 0:
             f = creature.get(**dict(p3.BACK, yaw=0.0, tilt=0.0))
             im = im.convert("RGB")
+            nk = Image.new("RGBA", f.size, (0, 0, 0, 0))                       # the back of its neck
+            ImageDraw.Draw(nk).polygon([(470, 940), (720, 940), (760, 1230), (420, 1230)], fill=(10, 11, 17, 255))
+            f = Image.alpha_composite(nk.filter(ImageFilter.GaussianBlur(7)), _solid(f))
             im.paste(f, (int(lerp(-1050, -330, e) + 6 * math.sin(t * 2)), 150), f)
         if t < 0.12:
             fx["fade"] = 1 - t / 0.12
