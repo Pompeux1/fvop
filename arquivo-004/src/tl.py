@@ -55,16 +55,29 @@ SEGS = {
            ("p3_c", 0, 10, 1.4), ("p3_c", 11, 16, 0.8), ("p3_c", 17, 24, 1.1), ("p3_c", 25, 33, 1.3), ("p3_c", 34, 41, 0.9),
            ("p3_c", 42, 43, 1.1), ("p3_c", 44, 53, 0.5), ("obrigado", 0, 8, 0.8), ("p3_a", 64, 69, 0.8),
            ("p3_a", 70, 78, 0.9), ("sussurro", 0, 3, 0.7), ("p3_a", 79, 101, 4.1)],
+    # PARTE FINAL: only one gets out. The whisper, the run back to the door, the X's were a tally, the light on its face,
+    # your hoodie, your badge, its hand on the handle; the stockroom, 02:41; the phone rings; the hand is not yours
+    "p4": [("p4_a", 0, 4, 0.7), ("p4_a", 5, 8, 0.5), ("p4_a", 9, 10, 2.7), ("p4_a", 11, 17, 0.4), ("p4_a", 18, 24, 0.35),
+           ("sussurro", 0, 3, 0.5), ("p4_a", 25, 26, 0.6), ("p4_a", 27, 37, 0.9), ("p4_a", 38, 43, 0.3), ("p4_a", 44, 50, 0.7),
+           ("p4_a", 51, 59, 0.35), ("p4_a", 60, 65, 0.8), ("p4_a", 66, 70, 0.3), ("p4_a", 71, 75, 0.6), ("p4_a", 76, 83, 0.4),
+           ("p4_a", 84, 96, 0.5), ("p4_b", 0, 4, 1.2), ("p4_b", 5, 11, 0.6), ("p4_b", 12, 16, 0.8), ("p4_b", 17, 22, 0.5),
+           ("p4_b", 23, 30, 1.1), ("p4_b", 31, 39, 0.4), ("p4_b", 40, 49, 0.6), ("p4_b", 50, 59, 0.6), ("p4_b", 60, 66, 0.8),
+           ("p4_b", 67, 76, 0.5), ("so_um", 0, 2, 0.8), ("p4_b", 77, 89, 0.9), ("p4_b", 90, 93, 0.5), ("p4_b", 94, 99, 0.5),
+           ("p4_c", 0, 6, 1.9), ("p4_c", 7, 12, 0.4), ("p4_c", 13, 20, 0.6), ("p4_c", 21, 25, 0.35), ("p4_c", 26, 28, 0.6),
+           ("p4_c", 29, 32, 1.3), ("p4_c", 33, 37, 0.7), ("p4_c", 38, 39, 0.5), ("grito", 0, 3, 0.8), ("p4_c", 40, 46, 0.8),
+           ("p4_c", 47, 58, 0.8), ("p4_c", 59, 61, 1.1), ("p4_c", 62, 65, 0.8), ("p4_c", 66, 66, 1.9), ("p4_c", 67, 76, 0.5)],
 }
 TEMPO = {"pov": 1.04, "cls": 1.04, "porta_pov": 1.0, "porta_cls": 1.0, "full_a": 1.04, "full_b": 1.04, "full_c": 1.04,
          "grito": 1.0, "p2_a": 1.0, "p2_b": 1.0, "p2_c": 1.0, "volta": 1.0, "p3_a": 1.0, "p3_b": 1.0, "p3_c": 1.0,
-         "sussurro": 1.0, "obrigado": 1.0}
-MAIN = {"full": "full_a", "p2": "p2_a", "p3": "p3_a"}
-DOOR = {"pov": "porta_pov", "cls": "porta_cls", "full": "porta_pov", "p2": "volta", "p3": "volta"}
+         "sussurro": 1.0, "obrigado": 1.0, "p4_a": 1.0, "p4_b": 1.0, "p4_c": 1.0, "so_um": 1.0}
+MAIN = {"full": "full_a", "p2": "p2_a", "p3": "p3_a", "p4": "p4_a"}
+DOOR = {"pov": "porta_pov", "cls": "porta_cls", "full": "porta_pov", "p2": "volta", "p3": "volta", "p4": "grito"}
 
 
 def is_char(take):
-    return take.startswith("porta") or take in ("grito", "volta", "sussurro", "obrigado")
+    return take.startswith("porta") or take in ("grito", "volta", "sussurro", "obrigado", "so_um")
+
+
 _cf = ImageFont.truetype(CAP_FONT, CAP_SIZE)
 
 
@@ -158,7 +171,7 @@ class Timeline:
 
 
 if __name__ == "__main__":
-    for k in ("pov", "cls", "full", "p2", "p3"):
+    for k in ("pov", "cls", "full", "p2", "p3", "p4"):
         T = Timeline(k)
         print(k, "duration", T.DURATION, "voice ends", round(T.end_voice, 2), "chunks", len(T.chunks))
         for sg in T.segs:

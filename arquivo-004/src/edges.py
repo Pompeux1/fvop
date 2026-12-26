@@ -59,7 +59,7 @@ def cut(sg):
 
 
 if __name__ == "__main__":
-    for kind in ("full", "p2", "p3"):
+    for kind in ("full", "p2", "p3", "p4"):
         T = tl.Timeline(kind)
         bad = []
         for sg in T.segs:

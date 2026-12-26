@@ -385,8 +385,8 @@ def cues(kind):
     if kind == "p2":
         import p2 as M
         return dict(T=M.T, M=M, black=(1e6, 1e6 + 1))
-    if kind == "p3":
-        import p3 as M
+    if kind in ("p3", "p4"):
+        M = __import__(kind)
         return dict(T=M.T, M=M, black=(1e6, 1e6 + 1))
     import cls as M
     T = M.T
@@ -731,6 +731,12 @@ def place_line(voice, path, trim, comp, sg, narr):
         k = min(len(v), len(low))
         v = level(on_line(v[:k]), narr) + level(low[:k], narr - 13)
         place(voice, level(v, narr - 0.5), sg["t"])
+    elif sg["take"] == "so_um":                 # an arm's length away, in a throat that has not talked for years
+        low = decode(path, trim + "asetrate=%d,aresample=%d,atempo=1.25,highpass=f=60,lowpass=f=1400," % (int(SR * 0.8), SR) + comp)
+        k = min(len(v), len(low))
+        v = level(v[:k], narr) + level(low[:k], narr - 7)
+        v = echo(np.concatenate([v, pad]), (0.06, 0.13, 0.24), (0.2, 0.12, 0.06), 2600)
+        place(voice, level(v, narr - 0.5), sg["t"])
     else:                                       # the whisper: dry, hard to the left ear
         place(voice, level(v, narr - 1.0) * np.array([1.32, 0.38], np.float32), sg["t"])
 
@@ -892,6 +898,173 @@ def design_p3(amb, n, dur, C):
     place(amb, stereo(sub_hit(1.6, 40)), t3 + 3, db(-15))
 
 
+def design_p4(amb, n, dur, C):
+    """PARTE FINAL. The corridor (a wet room, two sets of steps), the door, the light, the white, and then a place with
+    no drone at all: fridge hum, a clock. Then the buzz."""
+    M, T = C["M"], C["T"]
+    A, B, Cw = M.A, M.B, M.C
+    iface = lambda k: decode(os.path.join(LIB, "kenney-interface/glitch_00%d.ogg" % k))
+    carpet = [decode(os.path.join(NAT, "Footstep/FootstepGrass0%d.wav" % i), "lowpass=f=2200,highpass=f=60") for i in (1, 2, 3, 4)]
+    behind = [band(s, None, 900) * np.array([0.7, 1.15], np.float32) for s in carpet]
+
+    def bed(notes, t0, t1, g, trem=0.0):
+        place(amb, stereo(cluster(t1 - t0, notes, trem=trem)), t0, db(g))
+
+    def room(t0, t1, g):
+        rt = band(rng.normal(0, 1, int((t1 - t0) * SR)).astype(np.float32), 30, 140)
+        place(amb, stereo(norm(rt)) * env(len(rt), [(0, 0), (0.3, 1), (t1 - t0 - 0.2, 1), (t1 - t0, 0)])[:, None], t0, db(g))
+    # ---- one lit door, two shapes
+    place(amb, stereo(sub_hit(1.8, 36)), 0.0, db(-16))
+    bed((41.2, 43.6, 61.7), 0.0, M.T_TITLE + 0.3, -27)
+    for i in range(int(M.T_TITLE / 0.62)):
+        place(amb, carpet[i % 4], 0.62 * i + 0.05, db(-27))
+        if 0.62 * i > M.T_TWO:
+            place(amb, behind[(i + 2) % 4], 0.62 * i + 0.12, db(-21))
+    place(amb, stereo(riser(1.4, 150, 6000)), M.T_TITLE - 1.4, db(-26))
+    place(amb, stereo(sub_hit(2.4, 32)), M.T_TITLE, db(-12))
+    place(amb, iface(2), M.T_TITLE, db(-23))
+    # ---- the dark
+    room(M.T_DARK, M.T_THUD, -37)
+    td = M.T_DARK + 1.0
+    while td < M.T_LIGHT:
+        place(amb, stereo(drip(), rng.uniform(-0.7, 0.7)), td, db(rng.uniform(-36, -31)))
+        td += rng.uniform(1.8, 4.2)
+    ts, inh = M.T_DARK + 0.3, True
+    while ts < M.T_WHISPER - 0.9:
+        place(amb, stereo(breath(0.85, inhale=inh), -0.85), ts, db(-28))
+        ts += 0.9
+        inh = not inh
+    bed((73.4, 77.8, 103.8), A(18), M.T_WHISPER_E + 0.3, -29, 0.3)
+    # ---- run
+    place(amb, stereo(whoosh_down(0.5)), M.T_RUN, db(-23))
+    place(amb, stereo(sub_hit(1.4, 40)), M.T_RUN + 0.05, db(-15))
+    for i, s in enumerate(M.my_steps()):
+        place(amb, carpet[i % 4], s, db(-23))
+    for i, s in enumerate(M.its_steps()):
+        place(amb, behind[i % 4], s, db(-18))
+        place(amb, stereo(sub_hit(0.3, 52)), s, db(-27))
+    panting(amb, M.T_RUN + 0.5, M.T_PART1, 0.62, -27)
+    panting(amb, M.T_PRINTS, M.T_XS, 0.66, -30)
+    place(amb, stereo(heartbeat(int((M.T_XS - M.T_RUN) / 0.5), 0.5)), M.T_RUN, db(-25))
+    bed((41.2, 43.6, 61.7), M.T_RUN, M.T_PART1, -28)
+    place(amb, iface(1), M.T_PART1, db(-24))
+    place(amb, stereo(hum(M.T_EYES - M.T_PART1)), M.T_PART1, db(-33))
+    place(amb, stereo(whoosh_down(0.45), -0.2), M.T_EYES, db(-26))
+    bed((73.4, 77.8, 103.8), M.T_EYES, M.T_PRINTS, -28, 0.4)
+    # ---- the X's
+    bed((55.0, 58.3, 82.4), M.T_XS, M.T_DOOR, -29, 0.2)
+    for q in (A(65) + 0.5, M.T_WALL + 0.1):
+        place(amb, stereo(scrape(0.5), 0.4), q, db(-29))
+    for w_ in (67, 69):
+        place(amb, stereo(sub_hit(0.8, 48)), M.Ae(w_) + 0.02, db(-20))
+    place(amb, stereo(sub_hit(1.8, 34)), M.Ae(70) + 0.03, db(-15))
+    place(amb, stereo(sting(1.8)), M.Ae(70) + 0.03, db(-28))
+    q = M.Ae(83) + 0.02
+    while q < M.T_NEWX:
+        place(amb, stereo(tick()), q, db(-22))
+        q += 0.16
+    for q in (A(85) - 0.1, A(88) - 0.05):
+        place(amb, stereo(scrape(0.32), 0.1), q, db(-19))
+    place(amb, stereo(sub_hit(2.0, 34)), M.Ae(96) + 0.03, db(-13))
+    # ---- the door
+    place(amb, stereo(band(knock(), None, 900)), B(3) + 0.42, db(-15))
+    place(amb, stereo(rattle(0.5)), M.Be(4) + 0.02, db(-19))
+    place(amb, stereo(hum(M.T_TURN - M.T_DOOR)), M.T_DOOR, db(-37))
+    place(amb, stereo(sting(1.8), 0.3), M.Be(11) + 0.05, db(-27))
+    place(amb, stereo(heartbeat(int((M.T_LIGHT - M.T_STOP) / 0.62), 0.62)), M.T_STOP, db(-22))
+    place(amb, lowbatt_st(), M.Be(16) + 0.05, db(-26))
+    place(amb, stereo(whoosh_down(0.5)), M.T_TURN, db(-27))
+    # ---- the light on its face: a hit, then almost nothing
+    f = M.T_LIGHT
+    for dt in (0.0, 0.13, 0.25):
+        place(amb, stereo(clunk()), f + dt, db(-24))
+    place(amb, stereo(sub_hit(2.2, 34)), f, db(-11))
+    place(amb, stereo(sting(2.4)), f, db(-21))
+    bed((92.5, 98.0, 138.6), f, M.T_CHEST, -33, 0.5)
+    for s0 in (M.T_SNAP1, M.T_SNAP2, B(72)):           # its neck
+        for k in range(3):
+            place(amb, stereo(band(click(0.02), 700, 5200), 0.1), s0 + 0.09 * k, db(-19))
+    ts, inh = f + 1.2, True
+    while ts < M.T_BADGE:
+        place(amb, stereo(band(breath(1.1, inhale=inh), None, 1500)), ts, db(-29))
+        ts += 1.25
+        inh = not inh
+    bed((49.0, 51.9, 73.4), M.T_CHEST, M.T_ISYOU, -28, 0.2)
+    place(amb, iface(4), M.T_BADGE, db(-26))
+    place(amb, stereo(sub_hit(2.0, 34)), M.Be(59) + 0.03, db(-14))
+    place(amb, iface(2), M.T_ISYOU, db(-24))
+    place(amb, stereo(sub_hit(2.4, 30)), M.Be(66) + 0.02, db(-12))
+    bed((41.2, 43.6, 61.7, 65.4), M.T_ISYOU, M.T_PUSH, -27, 0.3)
+    place(amb, stereo(sting(1.4)), M.T_ONLY_E, db(-26))
+    # ---- the hand, the handle
+    for k in range(5):
+        place(amb, stereo(band(click(0.02), 600, 4000), 0.3), M.T_HAND + 0.1 + 0.19 * k, db(-22))
+    cr = decode(os.path.join(LIB, "kenney-rpg/creak2.ogg"), "asetrate=30000,aresample=48000,lowpass=f=2200")
+    place(amb, stereo(clunk()), M.Be(89) + 0.03, db(-13))
+    place(amb, cr, M.Be(89) + 0.08, db(-19))
+    place(amb, stereo(riser(M.T_PUSH - M.T_GIRA, 120, 5000)), M.T_GIRA, db(-26))
+    # ---- you push, it pulls
+    place(amb, stereo(sub_hit(1.6, 40)), M.T_PUSH, db(-13))
+    place(amb, stereo(hum(M.T_FALL + 0.6 - M.T_PUSH)), M.T_PUSH, db(-28))
+    sc = decode(os.path.join(ROOT, "audio/narracao", tl.TAKES["volta"]["file"]), "atrim=start=0.88:end=1.43,asetpts=PTS-STARTPTS,asetrate=26000,aresample=48000,highpass=f=90")
+    sc = np.tanh(sc / (np.abs(sc).max() + 1e-9) * 5.0).astype(np.float32)
+    s0 = M.Be(93) - 0.04
+    k = min(len(sc), int(0.9 * SR))
+    place(amb, sc[:k] * env(k, [(0, 0), (0.05, 1), (k / SR - 0.08, 1), (k / SR, 0)])[:, None], s0, db(-19))
+    place(amb, stereo(sting(0.8)), M.T_PULL, db(-22))
+    place(amb, stereo(riser(M.T_THUD - M.T_FALL, 200, 8000)), M.T_FALL, db(-24))
+    place(amb, stereo(sub_hit(1.8, 44)), M.T_THUD, db(-9))
+    place(amb, stereo(band(knock(), None, 500)), M.T_THUD, db(-11))
+    # ---- a real place: fridges far away, no drone. it should feel like relief
+    d_ = M.T_ONE_OUT - M.T_WAKE + 0.4
+    fr = stereo(band(hum(d_), 80, 420))
+    place(amb, fr * env(fr.shape[0], [(0, 0), (1.2, 1), (d_ - 0.4, 1), (d_, 0)])[:, None], M.T_WAKE - 0.2, db(-38))
+    place(amb, stereo(breath(1.1, inhale=True)), M.T_WAKE - 0.35, db(-24))
+    place(amb, stereo(breath(1.2, inhale=False)), M.Ce(6) - 0.02, db(-28))
+    q = M.T_TICK
+    while q < M.T_BUZZ:
+        place(amb, stereo(tick()), q, db(-24))
+        q += 1.0
+    place(amb, stereo(clunk()), M.Ce(25) + 0.02, db(-21))
+    for i, s in enumerate(M.out_steps()):
+        place(amb, band(carpet[i % 4], 200, None) if i % 2 else carpet[i % 4], s, db(-25))
+    # ---- the buzz on the concrete
+    q = M.T_BUZZ
+    while q < M.T_ANSWER - 0.1:
+        place(amb, stereo(buzz(0.55)), q, db(-20 if q < M.T_BUZZ + 0.5 else -26))
+        place(amb, stereo(band(rattle(0.5), 300, 3000)), q, db(-31 if q < M.T_BUZZ + 0.5 else -38))
+        q += 1.0
+    place(amb, stereo(sub_hit(1.8, 34)), M.T_BUZZ, db(-15))
+    bed((41.2, 43.6, 61.7), M.T_BUZZ + 0.3, M.T_BLACK, -29, 0.2)
+    place(amb, stereo(tick()), M.T_ANSWER, db(-20))
+    d_ = M.T_ONE_OUT - M.T_ANSWER
+    lh = stereo(on_line(hum(d_)))
+    place(amb, lh * env(lh.shape[0], [(0, 0), (0.08, 1), (d_ - 0.05, 1), (d_, 0)])[:, None], M.T_ANSWER, db(-31))
+    # ---- the hand
+    place(amb, stereo(riser(M.T_SEEN - M.T_LOOK, 120, 4000)), M.T_LOOK, db(-28))
+    place(amb, stereo(sub_hit(2.4, 32)), M.Ce(58) + 0.03, db(-12))
+    place(amb, stereo(sting(2.0)), M.Ce(58) + 0.03, db(-22))
+    place(amb, stereo(whoosh_down(0.5)), M.T_ONE_OUT, db(-26))
+    bed((73.4, 77.8, 103.8), M.T_ONE_OUT, M.T_BLACK, -29, 0.4)
+    place(amb, stereo(sub_hit(2.6, 30)), M.Ce(65) + 0.02, db(-9))
+    place(amb, iface(1), M.T_BLACK - 0.1, db(-20))
+    # ---- the end: and, very far, behind a door, somebody still knocking
+    place(amb, stereo(sub_hit(2.2, 34)), M.T_END, db(-13))
+    bed((41.2, 43.6, 61.7), M.T_END, dur, -30)
+    place(amb, stereo(tick()), M.T_COMMENT, db(-24))
+    e = T.end_voice + 0.5
+    for dt in (0.0, 0.26, 0.52):
+        place(amb, stereo(band(knock(), None, 700), 0.2), e + dt, db(-19))
+    g = decode(os.path.join(ROOT, "audio/narracao", tl.TAKES["grito"]["file"]), "highpass=f=180,lowpass=f=900")
+    g = echo(np.concatenate([g, np.zeros((SR, 2), np.float32)]), (0.21, 0.47, 0.83), (0.5, 0.32, 0.2), 900)
+    place(amb, g, e + 0.95, db(-13))
+
+
+def lowbatt_st():
+    x = lowbatt()
+    return x if x.ndim == 2 else stereo(x)
+
+
 def voice_band(x):
     """Zero-phase 250 Hz .. 5 kHz part of x, soft edges (x minus it is exactly the rest)."""
     m = int(2 ** math.ceil(math.log2(len(x))))
@@ -921,7 +1094,7 @@ def main(kind, out_path):
         trim = "atrim=start=%.3f:end=%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.08," % (
             ca, cb, max(0, cb - ca - 0.08))
         tempo = "atempo=%.4f," % sg["tempo"] if abs(sg["tempo"] - 1) > 1e-3 else ""
-        if kind == "p3" and sg["kind"] == "door":
+        if kind in ("p3", "p4") and sg["kind"] == "door":
             place_line(voice, path, trim, comp, sg, NARR)
         elif sg["take"] == "grito":
             v = decode(path, trim + "highpass=f=120,lowpass=f=8000," + comp)
@@ -942,7 +1115,9 @@ def main(kind, out_path):
                 TG[sg["take"]] = NARR - lufs(decode(path, "highpass=f=75,lowpass=f=9500," + comp))
             v = decode(path, trim + tempo + "highpass=f=75,lowpass=f=9500," + comp)
             place(voice, v * db(TG[sg["take"]]), sg["t"])
-    if kind == "p3":
+    if kind == "p4":
+        design_p4(amb, n, dur, C)
+    elif kind == "p3":
         design_p3(amb, n, dur, C)
     elif kind == "p2":
         design_p2(amb, n, dur, C)
@@ -958,7 +1133,7 @@ def main(kind, out_path):
     # where the words live (250 Hz to 5 kHz) the bed steps back 16 dB; the lows and the air only 4
     mid = np.stack([voice_band(amb[:, c]) for c in (0, 1)], 1)
     amb = (amb - mid) * (1 - 0.37 * hold) + mid * (1 - 0.84 * hold)
-    if kind == "p3":                               # phones do not play it, the limiter would only push the voice with it
+    if kind in ("p3", "p4"):                       # phones do not play it, the limiter would only push the voice with it
         amb -= 0.55 * band(amb, None, 110, 0.12)
     mixb = voice + amb
     b0, b1 = C["black"]
