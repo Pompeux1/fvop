@@ -7,7 +7,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..")]
 import chars  # noqa: E402
 import kit  # noqa: E402
 
-for tag, who in (("alive", "alive"), ("dead", "loira")):
+for tag, who in [q for q in (("alive", "alive"), ("dead", "loira")) if q[0] in (sys.argv[1:] or ("alive", "dead"))]:
     kit.reset()
     r = chars.load(who)
     r.rotation_euler = (0, 0, 0.18 if tag == "alive" else 0.05)

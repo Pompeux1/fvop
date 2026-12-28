@@ -139,11 +139,16 @@ def hair(name, guides, mat, per=26, spread=0.012, r0=0.00016, seed=1, clump=0.75
     return kit.link(ob)
 
 
-def hair_mat(name, col, rough=0.28):
+def hair_mat(name, col, rough=0.28, body=None):
     g = N(name)
     rnd = g.node("HairInfo").outputs["Random"]
     c = g.mix(rnd, tuple(x * 0.55 for x in col), tuple(min(1, x * 1.35) for x in col))
     b = g.node("BsdfHairPrincipled", {"Color": c, "Roughness": rough, "Radial Roughness": 0.35, "Random Roughness": 0.2}, model="CHIANG", parametrization="COLOR")
+    if body:                                            # few light bounces make fair hair go black: give the lock a body of its own
+        lk = g.ramp(g.noise(g.node("Mapping", {"Vector": g.pos(), "Scale": (1.0, 1.0, 0.09)}).outputs[0], 95, 3, 0.6), [(0.36, 0.10), (0.62, 1.0)])     # wet locks
+        c = g.mix(g.math("MULTIPLY", lk, g.math("ADD", 0.55, g.math("MULTIPLY", rnd, 0.45))), tuple(x * 0.10 for x in body), tuple(min(1, x * 1.25) for x in body))
+        d = g.node("BsdfPrincipled", {"Base Color": c, "Roughness": 0.38, "Specular IOR Level": 0.4})
+        b = g.node("MixShader", {0: 0.62, 1: b.outputs[0], 2: d.outputs[0]})
     g.t.links.new(b.outputs[0], g.out.inputs[0])
     return g.m
 
@@ -327,6 +332,16 @@ def loira(tilt=0.0, nod=9, alive=False, reach=0.0, name="loira"):
                   [(tuple(mouth + np.array([0, .05, -.004])), 0.030, 0.6, (0.07, 0.035, 0.055))], ghost=True)
     bo = body_ob(h, sk, sub=1)
     eyes(h, eye_mat("eye", (0.16, 0.24, 0.20), (0.62, 0.60, 0.56)) if alive else eye_mat("eye", (0.42, 0.47, 0.48), (0.50, 0.50, 0.46), 0.13, 0.25), look=(0, 6))
+    if not alive:                                       # a faint shine of their own: the stare must read in the dark
+        for o in bpy.data.objects:
+            if o.name.startswith("eye") and o.type == "MESH":
+                o.lightgroup = "ghost"
+        for nd in bpy.data.materials["eye"].node_tree.nodes:
+            if nd.type == "BSDF_PRINCIPLED":
+                src = nd.inputs["Base Color"]
+                if src.is_linked:
+                    bpy.data.materials["eye"].node_tree.links.new(src.links[0].from_socket, nd.inputs["Emission Color"])
+                nd.inputs["Emission Strength"].default_value = 0.16
     # what fills the open mouth: darkness
     # nightgown
     arms = set(by_bones(h, ("upperarm", "lowerarm", "wrist", "metacarpal", "finger")).tolist())
@@ -400,11 +415,11 @@ def loira(tilt=0.0, nod=9, alive=False, reach=0.0, name="loira"):
     if alive:
         ro, nr = scalp_roots(h, 420, 2)
         g = fall(h, allb, ro, nr, 0.62, gap=0.075, seed=5, stiff=0.72)
-        hair("hair", g, hair_mat("hairm", (0.78, 0.58, 0.27), 0.27), 34, 0.010, 0.00020, 1, 0.35, 0.0009)
+        hair("hair", g, hair_mat("hairm", (0.78, 0.58, 0.27), 0.27, (0.74, 0.57, 0.33)), 34, 0.010, 0.00020, 1, 0.35, 0.0009)
     else:
         ro, nr = scalp_roots(h, 460, 2, ztop=0.105)
         g = fall(h, allb, ro, nr, 0.74, gap=0.030, eye_x=0.012, seed=5, stiff=0.60)
-        hair("hair", g, hair_mat("hairm", (0.80, 0.66, 0.36), 0.24), 30, 0.0085, 0.00020, 1, 0.80, 0.0013)
+        hair("hair", g, hair_mat("hairm", (0.80, 0.66, 0.36), 0.24, (0.70, 0.575, 0.37)), 30, 0.0085, 0.00020, 1, 0.80, 0.0013)
         ro, nr = scalp_roots(h, 90, 9, ztop=0.105)                    # a few loose, dry ones
         g = fall(h, allb, ro, nr, 0.5, gap=0.012, eye_x=0.012, seed=8, stiff=0.80)
         hair("hair2", g, bpy.data.materials["hairm"], 5, 0.012, 0.00014, 4, 0.1, 0.0025)

@@ -23,6 +23,16 @@ KW, KH = 648, 1152
 OUT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../out"))
 
 
+def soft(a, s):
+    """Gaussian blur of a small float picture."""
+    n = int(s * 3) + 1
+    g = np.exp(-0.5 * (np.arange(-n, n + 1) / s) ** 2)
+    g /= g.sum()
+    for ax in (0, 1):
+        a = np.apply_along_axis(lambda v: np.convolve(np.pad(v, n, mode="edge"), g, "valid"), ax, a)
+    return a.astype(np.float32)
+
+
 class Film:
     def __init__(self, kind):
         self.kind, self.F = kind, shots.FILMS[kind]()
@@ -106,7 +116,7 @@ class Film:
         f = h / 2 / math.tan(math.radians(cam[3]) / 2) * self.body(s, t)[3]
         R = film.look(*cam[:3])
         b = film.beam(zs, R, np.asarray(cam[0], float), f, w, h, np.asarray(p, float), d, math.cos(math.radians(half)), 14.0, 1.0, 1.0, w, h)
-        b = np.asarray(Image.fromarray(b).filter(ImageFilter.GaussianBlur(2)).resize((W, H), Image.BICUBIC))
+        b = np.asarray(Image.fromarray(soft(b, 2)).resize((W, H), Image.BICUBIC))
         n = self.smoke(t)
         return (0.030 * k * g * np.minimum(b, 6.0) * (0.55 + 0.9 * n))[..., None] * np.float32([1.0, 0.90, 0.74])
 
@@ -143,7 +153,7 @@ class Film:
         m = self.inv(s, t)
         X, Y = m[0, 0] * x + m[0, 1] * y + m[0, 2], m[1, 0] * x + m[1, 1] * y + m[1, 2]
         k = max(1, W // 90)
-        sm = np.asarray(Image.fromarray(a.mean(-1)).resize((W // k, H // k), Image.BOX).filter(ImageFilter.GaussianBlur(4)), np.float32)
+        sm = soft(np.asarray(Image.fromarray(a.mean(-1)).resize((W // k, H // k), Image.BOX), np.float32), 4)
         bm = s["beam"](t) if s.get("beam") else None
         if bm:
             bp, bd = np.asarray(bm[0], float), np.asarray(bm[1], float)

@@ -148,7 +148,7 @@ def pov():
         m = 1.0 if t < dark else ease(t, dark + 0.2, dark + 1.2, 0.0, 3.0)
         return dict(front=0.015 * off * (t < dark), back=b, moon=0.9 * m, ghost=g)
     S.append(dict(name="p01", t0=t0, t1=t1, ks=span(0, face, 5) + [dark + 0.2, t1], stage=stage, cam=cam, lamps=lamps, fog=(0.028, (0.0030, 0.0042, 0.0046)),
-                  groups=("front", "back", "moon", "ghost"), hand=0.8, dust=60, vis=lambda t: face - 0.25 <= t < dark, pairs=[face - 0.25, dark]))
+                  groups=("front", "back", "moon", "ghost"), hand=0.8, dust=60, ev=0.6, vis=lambda t: face - 0.25 <= t < dark, pairs=[face - 0.25, dark]))
 
     # 2. the corridor
     t0, t1 = S[-1]["t1"], w(31) - 0.12

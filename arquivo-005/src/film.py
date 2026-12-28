@@ -144,32 +144,34 @@ SIGN = [-1.0, -1.0]        # measured against the albedo of the neighbouring key
 
 
 def develop_shot(d, keep_raw=False, dn=None, reach=1):
-    """raw exr of a shot -> npz (float16) per key, denoised."""
+    """raw exr of a shot -> npz (float16) per key. Denoise every key alone first (mixing the raw neighbours in ties the
+    noise of near pixels together, and the denoiser then takes it for texture); steady the clean pictures afterwards."""
     fs = sorted(glob.glob(d + "/k*.exr"))
     dn = dn or Oidn()
     cache = {}
+
+    def clean(j):
+        if j not in cache:
+            k = read(fs[j])
+            alb = dn(np.clip(k["alb"], 0, 1), hdr=False)
+            k["names"] = sorted(k["g"])
+            k["d"] = np.dstack([dn(despeck(np.ascontiguousarray(k["g"][n].astype(np.float32))), alb, k["nor"]) for n in k["names"]])
+            del k["g"]
+            cache[j] = k
+        return cache[j]
     for i, f in enumerate(fs):
-        o = f[:-4] + ".npz"
-        for j in range(max(0, i - reach), min(len(fs), i + reach + 1)):
-            if j not in cache:
-                cache[j] = read(fs[j])
         for j in [j for j in cache if j < i - reach]:
             del cache[j]
-        k = cache[i]
+        k = clean(i)
         pv, nx = vectors(k["vec"], i == 0, i == len(fs) - 1)
-        names = sorted(k["g"])
-        acc = despeck(np.ascontiguousarray(np.dstack([k["g"][n] for n in names]).astype(np.float32)))
-        wt = np.ones(acc.shape[:2], np.float32)
-        if reach:
-            for j, fl in ((i - 1, pv), (i + 1, nx)):
-                if j in cache:
-                    q = cache[j]
-                    gather(acc, wt, despeck(np.ascontiguousarray(np.dstack([q["g"][n] for n in names]).astype(np.float32))), q["z"], k["z"], fl, k["alb"], q["alb"])
+        acc, wt = 2.0 * np.ascontiguousarray(k["d"]), np.full(k["z"].shape, 2.0, np.float32)
+        for j, fl in ((i - 1, pv), (i + 1, nx)):
+            if reach and 0 <= j < len(fs):
+                q = clean(j)
+                gather(acc, wt, np.ascontiguousarray(q["d"]), q["z"], k["z"], fl, k["alb"], q["alb"])
         acc /= wt[..., None]
-        alb = dn(np.clip(k["alb"], 0, 1), hdr=False)
-        nor = dn(k["nor"], hdr=False) if False else k["nor"]
-        out = {n: dn(np.ascontiguousarray(acc[..., 3 * q:3 * q + 3]), alb, nor).astype(np.float16) for q, n in enumerate(names)}
-        np.savez(o, z=np.minimum(k["z"], 6e4).astype(np.float16), pv=pv.astype(np.float16), nx=nx.astype(np.float16), **{"g_" + n: v for n, v in out.items()})
+        np.savez(f[:-4] + ".npz", z=np.minimum(k["z"], 6e4).astype(np.float16), pv=pv.astype(np.float16), nx=nx.astype(np.float16),
+                 **{"g_" + n: acc[..., 3 * q:3 * q + 3].astype(np.float16) for q, n in enumerate(k["names"])})
     if not keep_raw:
         for f in fs:
             os.remove(f)
