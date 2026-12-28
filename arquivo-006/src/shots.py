@@ -552,7 +552,7 @@ def mae_dagua():
     def cam(t):
         k = ease(t, t0, t1)
         return FC + lerp3((-0.34, 0.88, -0.04), (-0.20, 0.72, -0.03), k), FC + A([0, 0, -0.030]), 2.0 - 3 * k, 27, 0.86 - 0.20 * k
-    add("s23", t0, t1, 7, stage6(), cam, lambda t: dict(sky=(0.55, 0.60, 0.82), moon=0.8, lamp=2.4, fill=0.45), MG, dof=(0.8, 2.8), mist=(0.05, 0.6, (0.022, 0.030, 0.040)), sea=0.5, spp=6, hand=1.0, ev=0.5)
+    add("s23", t0, t1, 7, stage6(), cam, lambda t: dict(sky=(0.55, 0.60, 0.82), moon=0.8, lamp=2.4, fill=0.45), MG, dof=(0.8, 2.8), mist=(0.05, 0.6, (0.022, 0.030, 0.040)), sea=0.5, spp=6, hand=1.0, ev=0.2)
 
     # ------------------------------------------------------------------ 19. he answered
     t0, t1 = S[-1]["t1"], w(133) - 0.10
@@ -578,9 +578,10 @@ def mae_dagua():
         import sets
         sets.river(hut=False)
         g = chars.garlic()
-        g.location = tuple(GP + A([0, 0, 0.026]))
-        g.rotation_euler = (math.radians(74), 0, 0.9)
-        rim("sun", "lamp", (3.2, 1.6, 1.25), tuple(GP), 300, (0.5, 0.5), (1.0, 0.70, 0.42))
+        g.location = tuple(GP + A([0, 0, 0.006]))
+        g.rotation_euler = (math.radians(9), math.radians(17), 0.9)
+        rim("sun", "lamp", (2.3, 5.6, 1.55), tuple(GP), 420, (0.35, 0.35), (1.0, 0.66, 0.36))
+        rim("sb", "sky", (-0.9, 1.5, 1.5), tuple(GP), 5, (1.0, 1.0), (0.80, 0.90, 1.0))
         sm = kit.plain("twine", (0.40, 0.29, 0.16), 0.9)
         r = np.random.default_rng(3)
         for q in range(2):
@@ -593,9 +594,9 @@ def mae_dagua():
 
     def cam(t):
         k = ease(t, t0, t1 + 0.3)
-        q = lerp3((-0.02, 2.22, 0.66), (0.06, 2.34, 0.53), k)
-        return q, GP + lerp3((0.0, 0.0, 0.03), (0.02, 0.1, 0.045), k), 0, 40, float(np.linalg.norm(q - GP)) - 0.01
-    add("s25", t0, t1, 3.5, stage, cam, lambda t: dict(sky=(2.6, 2.9, 3.4), lamp=1.0), ("sky", "lamp"), dof=(0.6, 5.0), mist=(0.10, 0.9, (0.42, 0.36, 0.34)), sea=0.7, hand=0.5, ev=0.35, dust=30)
+        q = lerp3((-0.02, 2.22, 0.60), (0.08, 2.36, 0.485), k)
+        return q, GP + lerp3((0.0, 0.0, 0.035), (0.0, 0.0, 0.030), k), 0, 38 - 6 * k, float(np.linalg.norm(q - GP)) - 0.01
+    add("s25", t0, t1, 3.5, stage, cam, lambda t: dict(sky=(2.6, 2.9, 3.4), lamp=1.0), ("sky", "lamp"), dof=(0.6, 5.0), mist=(0.10, 0.9, (0.80, 0.56, 0.38)), sea=0.7, hand=0.5, ev=0.65, dust=30)
 
     # ------------------------------------------------------------------ 21. and you? the first picture again
     t0, t1 = S[-1]["t1"], D
