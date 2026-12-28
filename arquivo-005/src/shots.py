@@ -612,7 +612,7 @@ def cls():
                 if o.name.startswith("gls") and o.data.materials[0].name == "warm":
                     o.lightgroup = "win"
             rim("fl", "flash", (6, -14, 12), (0, 0, 3), 9000, (2, 2), (0.75, 0.85, 1.0))
-        S.append(dict(name=nm, t0=a, t1=b, ks=span(a, b, 3), stage=stage, cam=cam, lamps=lambda t: dict(moon=1.3, win=0.75 + 0.2 * wob(t, 71, 3), flash=1.2 * math.exp(-abs(t - cut) * 9) + 0.8 * math.exp(-abs(t - cut - 0.22) * 14)),
+        S.append(dict(name=nm, t0=a, t1=b, ks=span(a, b, 3), stage=stage, cam=cam, lamps=lambda t: dict(moon=1.3, win=0.75 + 0.2 * wob(t, 71, 3), flash=0.75 * math.exp(-abs(t - cut) * 9) + 0.5 * math.exp(-abs(t - cut - 0.22) * 14)),
                       groups=("moon", "win", "flash"), hand=0.3, sky=True, ev=0.45, rain=0.6, fog=(0.012, (0.006, 0.008, 0.012))))
 
     # 9. three stalls
@@ -655,7 +655,7 @@ def cls():
         rim("k2", "rimx", (3.1, 5.9, 0.9), (2.5, 5.5, 0.1), 2.2, (0.15, 0.15), (0.5, 0.72, 1.0))
     S.append(dict(name="c11", t0=t0, t1=t1, ks=span(t0, t1, 4), stage=stage,
                   cam=lambda t: (lerp3((0.95, 4.60, 0.62), (1.52, 5.18, 0.085), ease(t, t0, w(83))) + A([0.16, 0.06, 0]) * ease(t, w(83), t1), lerp3((2.2, 5.5, 0.72), (2.45, 5.52, 0.105), ease(t, t0, w(83))), ease(t, t0, w(84), -5, 0), ease(t, t0, t1, 46, 33)),
-                  lamps=lambda t: dict(front=0.0, back=0.06 * flick(t, 280), moon=0.6, key=0.55, rimx=1.0), groups=("front", "back", "moon", "key", "rimx"), fog=FOG, hand=0.45, dust=30, ev=0.4))
+                  lamps=lambda t: dict(front=0.0, back=0.06 * flick(t, 280), moon=0.6, key=0.42, rimx=1.0), groups=("front", "back", "moon", "key", "rimx"), fog=FOG, hand=0.45, dust=30, ev=0.4))
 
     # 12. he knocks. once; twice; three times
     hits = [w(91) + 0.02, w(95) + 0.05, w(98) + 0.10]

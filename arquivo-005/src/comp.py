@@ -186,7 +186,7 @@ class Film:
 
     def sky(self, a, z, t, gains):
         m = np.clip((z - 60) / 60, 0, 1)[..., None]
-        n = self.smoke(t * 1.6)
+        n = np.clip(self.smoke(t * 1.6), 0, 1)
         yy = np.linspace(1, 0, H, dtype=np.float32)[:, None]
         fl = float(gains.get("flash", 0))
         c = (0.004 + 0.030 * n ** 2 * (0.4 + yy) + fl * (0.05 + 0.55 * n ** 1.5) * (0.35 + yy))[..., None] * np.float32([0.62, 0.78, 1.15])
@@ -320,6 +320,13 @@ def main(kind, jobs=4):
         ps += list(zip(e, e[1:]))
     todo = [(a, b, OUT + "/_part_%s_%05d.mp4" % (kind, a)) for a, b in ps if b > a]
 
+    def ready(f):                                    # READY=1: only the shots whose keys are all there
+        s = F.shot((f + 0.5) / FPS)
+        d = os.path.join(film.KEYS, kind + "_" + s.get("src", s["name"]))
+        return all(os.path.exists(d + "/k%04d.npz" % i) for i in range(len(s["ks"])))
+    if os.environ.get("READY"):
+        todo = [q for q in todo if ready(q[0])]
+
     def run(q):
         a, b, o = q
         if not os.path.exists(o):
@@ -327,6 +334,8 @@ def main(kind, jobs=4):
             print(kind, a, b, flush=True)
     with ThreadPoolExecutor(jobs) as ex:
         list(ex.map(run, sorted(todo, key=lambda q: q[0] - q[1])))
+    if os.environ.get("READY"):
+        return
     with open(OUT + "/_list_%s.txt" % kind, "w") as fh:
         fh.writelines("file '%s'\n" % o for _, _, o in todo)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", OUT + "/_list_%s.txt" % kind, "-c", "copy", OUT + "/_video_%s.mp4" % kind], check=True)
