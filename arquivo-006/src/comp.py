@@ -56,7 +56,7 @@ class Film:
     def clip(self, s):
         n = s.get("src", s["name"])
         if n not in self.clips:
-            self.clips = {n: film.Clip(os.path.join(film.KEYS, self.kind + "_" + n), s["ks"])}
+            self.clips = {n: film.Clip(os.path.join(film.KEYS, self.kind + "_" + n), s["ks"], s["cam"], bool(s.get("under")))}
         return self.clips[n]
 
     # ---- the operator's body
@@ -105,9 +105,11 @@ class Film:
         if s.get("under"):
             u = s["under"]
             o = np.empty_like(a)
-            water.deep(o, a, z, M, R, loc, f, KW, KH, t, np.asarray(u["col"], float), u["dens"], np.asarray(u.get("sun", (0.35, -0.5)), float), float(u["light"](t) if callable(u["light"]) else u["light"]),
+            water.deep(o, a, z, M, R, loc - np.array([0.0, 0.0, u.get("top", 0.0)]), f, KW, KH, t, np.asarray(u["col"], float), u["dens"], np.asarray(u.get("sun", (0.35, -0.5)), float), float(u["light"](t) if callable(u["light"]) else u["light"]),
                        water.TILE, 22, u.get("dark", 0.10))
-            a = o
+            m = soft((z < 5e4).astype(np.float32), 1.3)                       # the outline is cut pixel by pixel out of the depth: round it off
+            e = np.clip(4.5 * m * (1 - m), 0, 1)[..., None]
+            a = o * (1 - e) + e * np.stack([soft(np.ascontiguousarray(o[..., c]), 1.3) for c in range(3)], 2)
         else:
             if s.get("flies"):
                 self.flies(a, s, t, cam, z, float(s["flies"][1]))
@@ -253,7 +255,7 @@ class Film:
         row = big[src.astype(int)]
         r = np.take_along_axis(row, i0, 1) * (1 - (i - i0)) + np.take_along_axis(row, i0 + 1, 1) * (i - i0)
         low = np.zeros_like(big)
-        low[y0:] = r * refl * np.exp(-yy / 170.0)[:, None] * (0.75 + 0.25 * np.sin(yy * 0.5 - t * 8))[:, None]
+        low[y0:] = r * refl * np.exp(-yy / 125.0)[:, None] * (0.75 + 0.25 * np.sin(yy * 0.5 - t * 8))[:, None]
         k = a.mean() * 0
         shade = np.clip(soft_box(up, 14), 0, 1)[..., None]
         return a * (1 - 0.45 * on * shade) + on * (1.9 * up + 1.5 * low + k)[..., None] * np.float32(col)

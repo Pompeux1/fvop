@@ -250,17 +250,71 @@ def warp(out, wt, zo, img, z, pv, nx, nf, s, w0, M, W, H):
             wt[y, x] += k
 
 
+@nb.njit(cache=True)
+def nearest(b):
+    """For every pixel of the mask, (about) the closest one outside it: two sweeps handing the address along."""
+    h, w = b.shape
+    J, I = np.full((h, w), -9999, np.int32), np.full((h, w), -9999, np.int32)
+    for y in range(h):
+        for x in range(w):
+            if not b[y, x]:
+                J[y, x], I[y, x] = y, x
+    for sw in range(2):
+        g = 1 if sw == 0 else -1
+        for yy in range(h):
+            y = yy if sw == 0 else h - 1 - yy
+            for g2 in (g, -g):
+                for xx in range(w):
+                    x = xx if g2 == 1 else w - 1 - xx
+                    d = (J[y, x] - y) ** 2 + (I[y, x] - x) ** 2
+                    for dy, dx in ((0, -g2), (-g, 0), (-g, -g2), (-g, g2)):
+                        j, i = y + dy, x + dx
+                        if 0 <= j < h and 0 <= i < w and J[j, i] >= 0:
+                            e = (J[j, i] - y) ** 2 + (I[j, i] - x) ** 2
+                            if e < d:
+                                d, J[y, x], I[y, x] = e, J[j, i], I[j, i]
+    return J, I
+
+
 class Clip:
     """The keys of one shot, at times ks."""
 
-    def __init__(self, d, ks):
-        self.d, self.ks, self.c = d, list(ks), {}
+    def __init__(self, d, ks, cam=None, empty=False):
+        """cam(t): lets the sky, which comes without motion, turn with the camera. empty: nothing at all behind the things,
+        so what is behind may simply move with whatever is nearest (or it eats the edges of all that moves fast)."""
+        self.d, self.ks, self.c, self.cam, self.empty = d, list(ks), {}, cam, empty
+
+    def behind(self, i, z, pv, nx):
+        b = z > 5e4
+        if not b.any() or b.all():
+            return
+        if self.empty:
+            jy, jx = nearest(b)
+            pv[b], nx[b] = pv[jy[b], jx[b]], nx[jy[b], jx[b]]
+        elif self.cam:
+            h, w = z.shape
+            y, x = np.nonzero(b)
+            c = self.cam(self.ks[i])
+            f = h / 2 / math.tan(math.radians(c[3]) / 2)
+            D = np.stack([(x + 0.5 - w / 2) / f, (h / 2 - y - 0.5) / f, -np.ones(len(x))], 1) @ look(*c[:3])
+            fl = {}
+            for j in (i - 1, i + 1):
+                if 0 <= j < len(self.ks):
+                    q = self.cam(self.ks[j])
+                    e = D @ look(*q[:3]).T
+                    g = h / 2 / math.tan(math.radians(q[3]) / 2)
+                    fl[j] = np.stack([w / 2 - g * e[:, 0] / e[:, 2] - 0.5 - x, h / 2 + g * e[:, 1] / e[:, 2] - 0.5 - y], 1)
+            if fl:
+                pv[b] = fl[i - 1] if i - 1 in fl else -fl[i + 1]
+                nx[b] = fl[i + 1] if i + 1 in fl else -fl[i - 1]
 
     def key(self, i):
         if i not in self.c:
             f = np.load(self.d + "/k%04d.npz" % i)
             z = f["z"].astype(np.float32)
-            self.c[i] = dict(z=z, pv=f["pv"].astype(np.float32), nx=f["nx"].astype(np.float32), nf=near_flow(z, 4),
+            pv, nx = f["pv"].astype(np.float32), f["nx"].astype(np.float32)
+            self.behind(i, z, pv, nx)
+            self.c[i] = dict(z=z, pv=pv, nx=nx, nf=near_flow(z, 4),
                              g={k[2:]: f[k].astype(np.float32) for k in f.files if k.startswith("g_")})
             for k in [k for k in self.c if abs(k - i) > 2]:
                 del self.c[k]

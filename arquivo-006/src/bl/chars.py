@@ -910,7 +910,7 @@ def avo():
     subsurf(mesh("skirt", v, f, g.m, True), 1)
     # hair: drawn back into a bun
     hm = hair_mat("ahair", (0.42, 0.40, 0.38), 0.35, (0.46, 0.44, 0.42))
-    bun = world(h, h.head["head"] + np.array([0, -0.100, 0.085]))
+    bun = world(h, h.head["head"] + np.array([0, -0.108, 0.004]))
     ro, nr = scalp_roots(h, 2600, 4, zmin=0.045, yface=0.055, ztop=0.104)
     bv = bvh_of(h)
     r = np.random.default_rng(3)
@@ -935,15 +935,15 @@ def avo():
         b2 = np.cross(ax, b1)
         cu.append([bun + np.array([0, -0.022, 0]) + (b1 * math.cos(a0 + t) + b2 * math.sin(a0 + t)) * 0.034 * w for t in np.linspace(0, 3.4, 14)])
     hair("bun", np.array(cu), hm, 6, 0.0022, 0.00012, 4, 0.2, 0.0006)
-    # a white kerchief tied behind, gold drops in the ears
+    # a red kerchief tied behind, gold drops in the ears
     hz, hy = h.head["head"][2], h.head["head"][1]
-    kc = verts_where(h, lambda r: (r[:, 2] > hz + 0.030) & (r[:, 2] > hz + 0.106 + 0.62 * (r[:, 1] - hy - 0.030)) & (np.abs(r[:, 0]) < 0.10) & ~((np.abs(r[:, 0]) > 0.062) & (r[:, 2] < hz + 0.074) & (r[:, 1] > hy - 0.018)))
+    kc = verts_where(h, lambda r: (r[:, 2] > hz + 0.045 + 0.36 * (r[:, 1] - hy)) & (np.abs(r[:, 0]) < 0.10) & ~((np.abs(r[:, 0]) > 0.062) & (r[:, 2] < hz + 0.074) & (r[:, 1] > hy - 0.018)))
     gk = N("lenco")
     vk = gk.node("TexVoronoi", {"Vector": gk.obj(), "Scale": 62.0, "Randomness": 0.25}).outputs[0]
     gk.bsdf(gk.mix(gk.ramp(vk, [(0.22, 1.0), (0.27, 0.0)]), (0.42, 0.045, 0.035), (0.78, 0.70, 0.58)), 0.85, 0.0, gk.bump(gk.noise(gk.obj(), 600, 1), 0.3, 0.0005))
     km = gk.m
-    garment(h, kc, 0.031, km, 6, 0.0022, (26, 26, 20), 10, "lenco", 0.0015)
-    kn = world(h, h.head["head"] + np.array([0, -0.112, 0.030]))
+    garment(h, kc, 0.025, km, 6, 0.0022, (26, 26, 20), 10, "lenco", 0.0015)
+    kn = world(h, h.head["head"] + np.array([0, -0.118, 0.050]))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.015, location=kn)
     bpy.context.object.data.materials.append(km)
     for s in (-1, 1):

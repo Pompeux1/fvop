@@ -242,7 +242,7 @@ def regras(amb, F):
     place(amb, wet(song(2.6), HALL, 0.9), t, db(-26))
     # one bell for every rule, and one more stroke each time under it
     for k, t0, _ in F["heads"]:
-        place(amb, wet(bell(392.0 * 2 ** (-(k - 1) / 12)), HALL, 0.55), t0, db(-17))
+        place(amb, wet(bell(392.0 * 2 ** (-(k - 1) / 12)), HALL, 0.55), t0, db(-19))
         place(amb, stereo(sub_hit(1.6, 40 - k)), t0, db(-11.5))
     place(amb, wet(stereo(rustle(0.7)), TILE, 0.3), at("s02") + 0.1, db(-27))
     # who broke one: wood knocks on wood
@@ -263,7 +263,7 @@ def regras(amb, F):
     s0, s1 = w(78) - 0.2, at("s16") + 0.1
     so = song(s1 - s0 + 0.6)
     e = env(len(so), [(0, 0), (0.8, .55), (w(83) - s0, .8), (at("s15") - s0, 1.0), (at("s15") - s0 + 3, 1.25), (s1 - s0, 1.3), (s1 - s0 + .1, 0), (s1 - s0 + .6, 0)])
-    place(amb, wet(stereo(so * e, -0.25), HALL, 0.75), s0, db(-22.5))
+    place(amb, wet(stereo(so * e, -0.25), HALL, 0.75), s0, db(-25))
     # each blink
     for i, c in enumerate((at("s17"), at("s18"))):
         place(amb, reverse_swell(0.7), c - 0.62, db(-22 + 3 * i))
@@ -272,11 +272,11 @@ def regras(amb, F):
     place(amb, stereo(heartbeat(6, 0.86)), at("s15") + 0.6, db(-16))
     # under
     u = gulp(at("s21") - at("s19"))
-    place(amb, u, at("s19"), db(-19))
+    place(amb, u, at("s19"), db(-23))
     place(amb, splash(0.5, 1.0), at("s19") - 0.02, db(-20))
     place(amb, stereo(sub_hit(3.0, 30)), w(117) - 0.05, db(-10))
     gl = band(wet(song(3.6, 6), HALL, 0.9), None, 700)
-    place(amb, gl, at("s20") + 0.2, db(-28))
+    place(amb, gl, at("s20") + 0.2, db(-34))
     # the baptism
     place(amb, splash(0.4, 1.4), at("s21") + 1.4, db(-23))
     place(amb, riser(2.8, 90, 2600), ma(0)[0] - 2.7, db(-22))

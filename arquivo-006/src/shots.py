@@ -310,7 +310,7 @@ def mae_dagua():
         def move(t):
             L.rotation_euler = (0.05 * math.sin(t * 2.1), 0.03 * math.sin(t * 1.7), 0)
             bl = max(0.0, 1 - abs(t - (av(5)[0] + 0.1)) / 0.12)
-            return [(L, "rotation_euler")] + lk(7 + 2 * wob(t, 4, .4), -4) + chars.turn(k, "talk", mouth(T, "avo", 0, 11, t)) + chars.turn(k, "shut", bl) + chars.turn(k, "frown", 0.30 * (t > av(7)[0] - 0.3))
+            return [(L, "rotation_euler")] + lk(7 + 2 * wob(t, 4, .4), -4) + chars.turn(k, "talk", mouth(T, "avo", 0, 11, t) * (1.0 if t < av(7)[0] - 0.1 else 0.5)) + chars.turn(k, "shut", bl) + chars.turn(k, "frown", 0.30 * (t > av(7)[0] - 0.3))
         return move
 
     def cam(t):
@@ -498,7 +498,7 @@ def mae_dagua():
         k = ease(t, t0 + 0.15, t1 - 0.5, fn=lambda x: smooth(x))
         q = lerp3((0.55, 1.75, -0.35), (1.15, 2.7, -2.35), k)
         return q, lerp3((0.0, 0.05, -0.42), (-0.05, -0.25, -2.05), k), 6 * math.sin(k * 3.1) - 3, 40 + 14 * k
-    add("s20", t0, t1, 6, below(tail), cam, lambda t: dict(moon=1.1, fill=0.8, eyes=1.2), UG, under=dict(col=UC, dens=0.24, light=1.5, dark=0.10), spp=6, hand=0.8, ev=0.55, dust=90)
+    add("s20", t0, t1, 6, below(tail), cam, lambda t: dict(moon=1.1, fill=0.8, eyes=1.2), UG, under=dict(top=0.9, col=UC, dens=0.24, light=1.5, dark=0.10), spp=6, hand=0.8, ev=0.55, dust=90)
 
     # ------------------------------------------------------------------ 17. rule six: the baptism
     t0, t1 = S[-1]["t1"], ma(0)[0] - 0.12
@@ -608,7 +608,7 @@ def mae_dagua():
         mist=(0.10, 0.55, FOGD), rings=lambda t: [(0, HY, rise - 0.15 + 0.33 * i, 0.09 - 0.012 * i, 0.20) for i in range(5)], sea=0.75, hand=0.5, ev=0.35)
 
     heads = [(i + 1, x - 0.10, T.we(j) + 0.42) for i, (x, j) in enumerate(zip(h, (31, 54, 64, 77, 89, 122)))]
-    ends = [h[1] - 0.14, h[2] - 0.14, h[3] - 0.14, h[4] - 0.14, h[5] - 0.14, w(130) - 0.12]
+    ends = [23.45, h[2] - 0.14, h[3] - 0.14, h[4] - 0.14, 61.15, w(130) - 0.12]
     tx = ["DAS 6 DA NOITE AO MEIO-DIA: LONGE DA ÁGUA", "ALHO AMARRADO NO PULSO", "OS SAPOS CALARAM? SAIA DEVAGAR", "NÃO PROCURE A VOZ", "NÃO PISQUE. NÃO OLHE PRA BAIXO", "NÃO RESPONDA"]
     at = [w(34), w(58), w(69), w(83), w(97), w(128)]
     return dict(T=T, S=list(S), title=TITLE, vote=None, heads=heads, tags=[(i + 1, at[i], ends[i], tx[i]) for i in range(6)], cues={})
