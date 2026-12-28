@@ -1,0 +1,4 @@
+out/_*
+**/__pycache__/
+assets/tex/_p_*.exr
+assets/lib/*.blend

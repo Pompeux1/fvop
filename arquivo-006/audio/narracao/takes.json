@@ -1,0 +1,833 @@
+{
+ "flow_id": "B3zXgKxoDBBZByIDXAZT",
+ "takes": {
+  "regras": {
+   "file": "regras.mp3",
+   "generation_id": "Slun52jp8uFViUIVP8dD",
+   "words": [
+    {
+     "text": "Se",
+     "start": 0.03,
+     "end": 0.16
+    },
+    {
+     "text": "você",
+     "start": 0.2,
+     "end": 0.48
+    },
+    {
+     "text": "não",
+     "start": 0.64,
+     "end": 0.8
+    },
+    {
+     "text": "é",
+     "start": 0.88,
+     "end": 0.96
+    },
+    {
+     "text": "batizado...",
+     "start": 1.04,
+     "end": 2.24
+    },
+    {
+     "text": "não",
+     "start": 2.28,
+     "end": 2.48
+    },
+    {
+     "text": "entre",
+     "start": 2.56,
+     "end": 2.8
+    },
+    {
+     "text": "no",
+     "start": 2.88,
+     "end": 2.96
+    },
+    {
+     "text": "igarapé.",
+     "start": 3.04,
+     "end": 3.49
+    },
+    {
+     "text": "Só",
+     "start": 4.09,
+     "end": 4.32
+    },
+    {
+     "text": "entre...",
+     "start": 4.48,
+     "end": 5.12
+    },
+    {
+     "text": "se",
+     "start": 5.16,
+     "end": 5.2
+    },
+    {
+     "text": "tiver",
+     "start": 5.28,
+     "end": 5.6
+    },
+    {
+     "text": "um",
+     "start": 5.64,
+     "end": 5.68
+    },
+    {
+     "text": "alho",
+     "start": 5.76,
+     "end": 6
+    },
+    {
+     "text": "amarrado",
+     "start": 6.04,
+     "end": 6.48
+    },
+    {
+     "text": "no",
+     "start": 6.56,
+     "end": 6.64
+    },
+    {
+     "text": "corpo.",
+     "start": 6.72,
+     "end": 7.085
+    },
+    {
+     "text": "Os",
+     "start": 7.795,
+     "end": 7.92
+    },
+    {
+     "text": "mais",
+     "start": 7.96,
+     "end": 8.08
+    },
+    {
+     "text": "antigos",
+     "start": 8.16,
+     "end": 8.64
+    },
+    {
+     "text": "deixaram",
+     "start": 8.72,
+     "end": 9.28
+    },
+    {
+     "text": "seis",
+     "start": 9.36,
+     "end": 9.52
+    },
+    {
+     "text": "regras.",
+     "start": 9.6,
+     "end": 10.15
+    },
+    {
+     "text": "Quem",
+     "start": 10.595,
+     "end": 10.72
+    },
+    {
+     "text": "quebrou",
+     "start": 10.8,
+     "end": 11.12
+    },
+    {
+     "text": "uma...",
+     "start": 11.28,
+     "end": 11.92
+    },
+    {
+     "text": "o",
+     "start": 11.96,
+     "end": 12
+    },
+    {
+     "text": "rio",
+     "start": 12.08,
+     "end": 12.24
+    },
+    {
+     "text": "levou.",
+     "start": 12.32,
+     "end": 12.725
+    },
+    {
+     "text": "Regra",
+     "start": 13.24,
+     "end": 13.76
+    },
+    {
+     "text": "um.",
+     "start": 13.84,
+     "end": 14.025
+    },
+    {
+     "text": "Entre",
+     "start": 14.58,
+     "end": 14.8
+    },
+    {
+     "text": "as",
+     "start": 14.88,
+     "end": 14.96
+    },
+    {
+     "text": "seis",
+     "start": 15.04,
+     "end": 15.2
+    },
+    {
+     "text": "da",
+     "start": 15.28,
+     "end": 15.36
+    },
+    {
+     "text": "noite",
+     "start": 15.44,
+     "end": 15.76
+    },
+    {
+     "text": "e",
+     "start": 15.8,
+     "end": 15.84
+    },
+    {
+     "text": "o",
+     "start": 15.88,
+     "end": 15.92
+    },
+    {
+     "text": "meio-dia,",
+     "start": 16,
+     "end": 16.8
+    },
+    {
+     "text": "o",
+     "start": 16.88,
+     "end": 16.92
+    },
+    {
+     "text": "rio",
+     "start": 16.96,
+     "end": 17.2
+    },
+    {
+     "text": "tem",
+     "start": 17.32,
+     "end": 17.44
+    },
+    {
+     "text": "dona.",
+     "start": 17.547,
+     "end": 17.84
+    },
+    {
+     "text": "Se",
+     "start": 18.245,
+     "end": 18.32
+    },
+    {
+     "text": "você",
+     "start": 18.4,
+     "end": 18.64
+    },
+    {
+     "text": "não",
+     "start": 18.8,
+     "end": 18.96
+    },
+    {
+     "text": "é",
+     "start": 19.04,
+     "end": 19.12
+    },
+    {
+     "text": "batizado,",
+     "start": 19.2,
+     "end": 20.08
+    },
+    {
+     "text": "fique",
+     "start": 20.16,
+     "end": 20.48
+    },
+    {
+     "text": "longe",
+     "start": 20.56,
+     "end": 20.88
+    },
+    {
+     "text": "da",
+     "start": 20.96,
+     "end": 21.04
+    },
+    {
+     "text": "água.",
+     "start": 21.16,
+     "end": 21.525
+    },
+    {
+     "text": "Regra",
+     "start": 21.865,
+     "end": 22.32
+    },
+    {
+     "text": "dois.",
+     "start": 22.4,
+     "end": 22.895
+    },
+    {
+     "text": "Se",
+     "start": 23.295,
+     "end": 23.44
+    },
+    {
+     "text": "precisar",
+     "start": 23.52,
+     "end": 24
+    },
+    {
+     "text": "entrar,",
+     "start": 24.12,
+     "end": 24.72
+    },
+    {
+     "text": "amarre",
+     "start": 24.92,
+     "end": 25.2
+    },
+    {
+     "text": "um",
+     "start": 25.28,
+     "end": 25.36
+    },
+    {
+     "text": "alho",
+     "start": 25.44,
+     "end": 25.6
+    },
+    {
+     "text": "no",
+     "start": 25.68,
+     "end": 25.84
+    },
+    {
+     "text": "pulso.",
+     "start": 25.92,
+     "end": 26.31
+    },
+    {
+     "text": "Regra",
+     "start": 26.83,
+     "end": 27.12
+    },
+    {
+     "text": "três.",
+     "start": 27.28,
+     "end": 27.75
+    },
+    {
+     "text": "Se",
+     "start": 28.08,
+     "end": 28.24
+    },
+    {
+     "text": "os",
+     "start": 28.32,
+     "end": 28.4
+    },
+    {
+     "text": "sapos",
+     "start": 28.44,
+     "end": 28.8
+    },
+    {
+     "text": "calarem...",
+     "start": 28.92,
+     "end": 29.405
+    },
+    {
+     "text": "saia",
+     "start": 29.73,
+     "end": 30.16
+    },
+    {
+     "text": "da",
+     "start": 30.2,
+     "end": 30.24
+    },
+    {
+     "text": "água.",
+     "start": 30.32,
+     "end": 30.63
+    },
+    {
+     "text": "Devagar.",
+     "start": 31.025,
+     "end": 32.08
+    },
+    {
+     "text": "Sem",
+     "start": 32.2,
+     "end": 32.32
+    },
+    {
+     "text": "fazer",
+     "start": 32.4,
+     "end": 32.72
+    },
+    {
+     "text": "onda.",
+     "start": 32.88,
+     "end": 33.15
+    },
+    {
+     "text": "Regra",
+     "start": 33.555,
+     "end": 33.84
+    },
+    {
+     "text": "quatro.",
+     "start": 34,
+     "end": 34.38
+    },
+    {
+     "text": "Se",
+     "start": 34.685,
+     "end": 34.96
+    },
+    {
+     "text": "ouvir",
+     "start": 35.04,
+     "end": 35.28
+    },
+    {
+     "text": "uma",
+     "start": 35.36,
+     "end": 35.44
+    },
+    {
+     "text": "mulher",
+     "start": 35.52,
+     "end": 35.76
+    },
+    {
+     "text": "cantando,",
+     "start": 35.92,
+     "end": 36.4
+    },
+    {
+     "text": "não",
+     "start": 36.66,
+     "end": 36.96
+    },
+    {
+     "text": "procure",
+     "start": 37.04,
+     "end": 37.52
+    },
+    {
+     "text": "de",
+     "start": 37.56,
+     "end": 37.6
+    },
+    {
+     "text": "onde",
+     "start": 37.68,
+     "end": 37.84
+    },
+    {
+     "text": "vem.",
+     "start": 37.88,
+     "end": 38.17
+    },
+    {
+     "text": "Regra",
+     "start": 38.57,
+     "end": 38.88
+    },
+    {
+     "text": "cinco.",
+     "start": 39.04,
+     "end": 39.455
+    },
+    {
+     "text": "Se",
+     "start": 39.665,
+     "end": 40
+    },
+    {
+     "text": "ela",
+     "start": 40.08,
+     "end": 40.16
+    },
+    {
+     "text": "aparecer",
+     "start": 40.24,
+     "end": 40.72
+    },
+    {
+     "text": "no",
+     "start": 40.8,
+     "end": 40.96
+    },
+    {
+     "text": "meio",
+     "start": 41.04,
+     "end": 41.2
+    },
+    {
+     "text": "do",
+     "start": 41.28,
+     "end": 41.36
+    },
+    {
+     "text": "rio...",
+     "start": 41.52,
+     "end": 41.79
+    },
+    {
+     "text": "não",
+     "start": 42.105,
+     "end": 42.32
+    },
+    {
+     "text": "pisque.",
+     "start": 42.48,
+     "end": 42.87
+    },
+    {
+     "text": "Cada",
+     "start": 43.39,
+     "end": 43.6
+    },
+    {
+     "text": "vez",
+     "start": 43.68,
+     "end": 43.92
+    },
+    {
+     "text": "que",
+     "start": 43.96,
+     "end": 44
+    },
+    {
+     "text": "você",
+     "start": 44.08,
+     "end": 44.24
+    },
+    {
+     "text": "pisca...",
+     "start": 44.4,
+     "end": 44.815
+    },
+    {
+     "text": "ela",
+     "start": 45.14,
+     "end": 45.28
+    },
+    {
+     "text": "chega",
+     "start": 45.36,
+     "end": 45.6
+    },
+    {
+     "text": "mais",
+     "start": 45.64,
+     "end": 45.84
+    },
+    {
+     "text": "perto.",
+     "start": 45.92,
+     "end": 46.26
+    },
+    {
+     "text": "E",
+     "start": 46.605,
+     "end": 46.72
+    },
+    {
+     "text": "não",
+     "start": 46.88,
+     "end": 47.04
+    },
+    {
+     "text": "olhe",
+     "start": 47.12,
+     "end": 47.32
+    },
+    {
+     "text": "pra",
+     "start": 47.36,
+     "end": 47.52
+    },
+    {
+     "text": "baixo.",
+     "start": 47.6,
+     "end": 47.925
+    },
+    {
+     "text": "Porque,",
+     "start": 48.265,
+     "end": 48.52
+    },
+    {
+     "text": "debaixo",
+     "start": 48.56,
+     "end": 48.96
+    },
+    {
+     "text": "da",
+     "start": 49.04,
+     "end": 49.12
+    },
+    {
+     "text": "água...",
+     "start": 49.2,
+     "end": 49.92
+    },
+    {
+     "text": "ela",
+     "start": 50,
+     "end": 50.08
+    },
+    {
+     "text": "não",
+     "start": 50.32,
+     "end": 50.4
+    },
+    {
+     "text": "tem",
+     "start": 50.56,
+     "end": 50.8
+    },
+    {
+     "text": "pernas.",
+     "start": 50.88,
+     "end": 51.365
+    },
+    {
+     "text": "Regra",
+     "start": 51.83,
+     "end": 52.16
+    },
+    {
+     "text": "seis.",
+     "start": 52.32,
+     "end": 52.79
+    },
+    {
+     "text": "Se",
+     "start": 53.015,
+     "end": 53.36
+    },
+    {
+     "text": "ela",
+     "start": 53.44,
+     "end": 53.52
+    },
+    {
+     "text": "oferecer",
+     "start": 53.6,
+     "end": 54.08
+    },
+    {
+     "text": "o",
+     "start": 54.107,
+     "end": 54.133
+    },
+    {
+     "text": "batismo...",
+     "start": 54.16,
+     "end": 54.77
+    },
+    {
+     "text": "não",
+     "start": 55.14,
+     "end": 55.44
+    },
+    {
+     "text": "responda.",
+     "start": 55.52,
+     "end": 56.08
+    },
+    {
+     "text": "O",
+     "start": 56.71,
+     "end": 56.76
+    },
+    {
+     "text": "Raimundo",
+     "start": 56.8,
+     "end": 57.2
+    },
+    {
+     "text": "respondeu.",
+     "start": 57.28,
+     "end": 57.805
+    },
+    {
+     "text": "De",
+     "start": 58.3,
+     "end": 58.4
+    },
+    {
+     "text": "manhã,",
+     "start": 58.48,
+     "end": 59.12
+    },
+    {
+     "text": "acharam",
+     "start": 59.24,
+     "end": 59.6
+    },
+    {
+     "text": "só",
+     "start": 59.76,
+     "end": 59.84
+    },
+    {
+     "text": "o",
+     "start": 59.92,
+     "end": 60
+    },
+    {
+     "text": "alho...",
+     "start": 60.08,
+     "end": 60.72
+    },
+    {
+     "text": "na",
+     "start": 60.76,
+     "end": 60.8
+    },
+    {
+     "text": "beira.",
+     "start": 60.88,
+     "end": 61.225
+    },
+    {
+     "text": "E",
+     "start": 61.91,
+     "end": 61.96
+    },
+    {
+     "text": "você?",
+     "start": 62,
+     "end": 62.38
+    },
+    {
+     "text": "É",
+     "start": 62.895,
+     "end": 62.96
+    },
+    {
+     "text": "batizado?",
+     "start": 63.04,
+     "end": 63.62
+    }
+   ]
+  },
+  "avo": {
+   "file": "avo.mp3",
+   "generation_id": "2vPPxASxTJztOcqpUDjO",
+   "words": [
+    {
+     "text": "Não",
+     "start": 0.185,
+     "end": 0.48
+    },
+    {
+     "text": "tira",
+     "start": 0.56,
+     "end": 0.88
+    },
+    {
+     "text": "isso",
+     "start": 0.96,
+     "end": 1.12
+    },
+    {
+     "text": "do",
+     "start": 1.2,
+     "end": 1.36
+    },
+    {
+     "text": "braço,",
+     "start": 1.52,
+     "end": 1.88
+    },
+    {
+     "text": "meu",
+     "start": 1.92,
+     "end": 2.08
+    },
+    {
+     "text": "filho.",
+     "start": 2.16,
+     "end": 2.66
+    },
+    {
+     "text": "Ela",
+     "start": 3.14,
+     "end": 3.36
+    },
+    {
+     "text": "conhece",
+     "start": 3.44,
+     "end": 4
+    },
+    {
+     "text": "quem",
+     "start": 4.08,
+     "end": 4.24
+    },
+    {
+     "text": "é",
+     "start": 4.32,
+     "end": 4.4
+    },
+    {
+     "text": "pagão.",
+     "start": 4.52,
+     "end": 4.87
+    }
+   ]
+  },
+  "mae": {
+   "file": "mae.mp3",
+   "generation_id": "ENmhrKuwlV4s07DQ8D6L",
+   "words": [
+    {
+     "text": "Vem...",
+     "start": 0.175,
+     "end": 0.975
+    },
+    {
+     "text": "que",
+     "start": 2.4,
+     "end": 2.48
+    },
+    {
+     "text": "eu",
+     "start": 2.56,
+     "end": 2.64
+    },
+    {
+     "text": "te",
+     "start": 2.72,
+     "end": 2.8
+    },
+    {
+     "text": "batizo.",
+     "start": 2.88,
+     "end": 3.7
+    }
+   ]
+  }
+ }
+}
