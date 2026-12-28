@@ -148,7 +148,7 @@ def pov():
         m = 1.0 if t < dark else ease(t, dark + 0.2, dark + 1.2, 0.0, 3.0)
         return dict(front=0.015 * off * (t < dark), back=b, moon=0.9 * m, ghost=g)
     S.append(dict(name="p01", t0=t0, t1=t1, ks=span(0, face, 5) + [dark + 0.2, t1], stage=stage, cam=cam, lamps=lamps, fog=(0.028, (0.0030, 0.0042, 0.0046)),
-                  groups=("front", "back", "moon", "ghost"), hand=0.8, dust=60, ev=0.6, vis=lambda t: face - 0.25 <= t < dark, pairs=[face - 0.25, dark]))
+                  groups=("front", "back", "moon", "ghost"), shake=[(face, 1.1), (dark, 0.5)], hand=0.8, dust=60, ev=0.6, vis=lambda t: face - 0.25 <= t < dark, pairs=[face - 0.25, dark]))
 
     # 2. the corridor
     t0, t1 = S[-1]["t1"], w(31) - 0.12
@@ -260,7 +260,7 @@ def pov():
             rim("x%d" % i, "x%d" % i, (1.55, 5.75 - 0.2 * i, 1.75), (2.2, 5.68 - 0.12 * i, 1.43), 0.26, (0.08, 0.08), (1.0, 0.80, 0.62)).data.spread = math.radians(26)
     S.append(dict(name="p06", t0=t0, t1=t1, ks=span(t0, t1, 4), stage=stage,
                   cam=lambda t: (lerp3((1.25, 5.00, 1.40), (1.50, 5.40, 1.50), ease(t, t0, t1)), lerp3((2.2, 5.60, 1.55), (2.2, 5.56, 1.49), ease(t, t0, t1)), ease(t, t0, t1, 5, -2), ease(t, t0, t1, 52, 44)),
-                  lamps=lambda t: dict(front=0.02, back=0.30 * flick(t, 61, deep=0.8), moon=1.2, **{"x%d" % i: 1.1 * (t >= m) for i, m in enumerate(marks)}),
+                  lamps=lambda t: dict(front=0.02, back=0.30 * flick(t, 61, deep=0.8), moon=1.2, **{"x%d" % i: (0.95, 0.62, 0.62)[i] * (t >= m) for i, m in enumerate(marks)}),
                   groups=("front", "back", "moon", "x0", "x1", "x2"), hand=0.9, dust=20, shake=[(m, 0.5) for m in marks]))
 
     # 7 to 10. the mirror. You call.
@@ -365,14 +365,14 @@ def pov():
 
     def cam(t):
         k = ease(t, tw - 0.05, tw + 0.36, fn=lambda x: 1 - (1 - min(max(x, 0), 1)) ** 2.4 if x > 0 else 0)
-        a = math.radians(-82 + 158 * k - 6 * math.exp(-max(0, t - tw - 0.36) * 5) * (t > tw + 0.36))
+        a = math.radians(-82 + 158 * k + 16 * max(0, t - tw - 0.30) * math.exp(-max(0, t - tw - 0.30) * 7))
         loc = lerp3((1.02, 0.62, 1.58), (0.80, 2.9, 1.54), ease(t, tw + 0.1, t1))
         d = A([math.cos(a) if k < 0.5 else math.cos(a), math.sin(a), -0.055])
         tg = loc + d * 3 if t < tw + 0.40 else lerp3(loc + d * 3, (2.10, 5.50, 1.25), ease(t, tw + 0.40, tw + 0.8))
         return loc, tg, 6 * math.sin(math.pi * k), ease(t, tw, t1, 50, 40)
     S.append(dict(name="p13", t0=t0, t1=t1, ks=span(t0, t1, 4, list(np.arange(tw - 0.08, tw + 0.46, 0.035))), stage=lambda: room(mirror=True) and None, cam=cam,
                   lamps=lambda t: dict(front=0.05, back=0.75 * flick(t, 131, deep=0.6), moon=1.1), groups=("front", "back", "moon"), fog=(0.030, (0.0030, 0.0042, 0.0046)),
-                  hand=1.5, dust=60, ev=0.35))
+                  sub=28, hand=1.5, dust=60, ev=0.35))
 
     # 14. the mirror again. Now there is somebody
     t0, t1 = t1, lo(0) - 0.16
@@ -387,7 +387,7 @@ def pov():
         g = 0.0 if t < seen else 1.0 * q
         return dict(front=0.03, back=0.60 * q * (1.0 if t < seen else 0.8), moon=1.0, ghost=g)
     S.append(dict(name="p14", t0=t0, t1=t1, ks=span(t0, t1, 4), stage=mirror_stage(cam, ghost=(1.80, -1.62, 0.10)), cam=cam, lamps=lamps, groups=("front", "back", "moon", "ghost"),
-                  fog=(0.030, (0.0030, 0.0042, 0.0046)), hand=0.8, dust=60, ev=0.35, vis=lambda t: t >= seen, pairs=[seen]))
+                  fog=(0.030, (0.0030, 0.0042, 0.0046)), shake=[(seen, 1.2)], hand=0.8, dust=60, ev=0.55, vis=lambda t: t >= seen, pairs=[seen]))
 
     # 15. she speaks into your ear; the choice
     t0, t1 = t1, w(86) - 0.12
@@ -397,7 +397,7 @@ def pov():
         return lerp3((1.55, 0.62, 1.60), (1.56, 0.50, 1.60), k), lerp3((1.63, 0, 1.595), (1.655, 0, 1.60), k), ease(t, t0, t1, -3, -5), ease(t, t0, t1, 37, 32)
     S.append(dict(name="p15", t0=t0, t1=t1, ks=span(t0, t1, 4), stage=mirror_stage(cam, ghost=(1.80, -0.86, 0.10, lambda t: (0, 0.05 * ease(t, t0, t1), 0))), cam=cam,
                   lamps=lambda t: dict(front=0.02, back=0.42 * flick(t, 151, deep=0.6), moon=0.9, ghost=1.0 * (0.85 + 0.15 * flick(t, 152))), groups=("front", "back", "moon", "ghost"),
-                  fog=(0.030, (0.0030, 0.0042, 0.0046)), hand=0.9, dust=40, ev=0.4))
+                  fog=(0.030, (0.0030, 0.0042, 0.0046)), hand=0.9, dust=40, ev=0.6))
     t0 = t1
     end = D - 0.75
 
@@ -410,7 +410,7 @@ def pov():
         d = ease(t, w(93), D - 1.0, 1.0, 0.72)
         return dict(front=0.02, back=0.50 * d * q * flick(t, 161, 7, 0.4), moon=0.9 * (t < end), ghost=0.85 * d * q)
     S.append(dict(name="p16", t0=t0, t1=D, ks=span(t0, D, 2.2), stage=mirror_stage(cam, ghost=(1.80, -1.50, 0.10, lambda t: (-0.05 * ease(t, t0, D), 0.62 * ease(t, t0, D, fn=lambda x: min(max(x, 0), 1)), 0))),
-                  cam=cam, lamps=lamps, groups=("front", "back", "moon", "ghost"), fog=(0.030, (0.0030, 0.0042, 0.0046)), hand=0.8, dust=50, ev=0.35, card=True))
+                  cam=cam, lamps=lamps, groups=("front", "back", "moon", "ghost"), fog=(0.030, (0.0030, 0.0042, 0.0046)), hand=0.8, dust=50, ev=0.6, card=True))
     title = (dark + 0.35, S[0]["t1"])
     vote = dict(a=w(93) - 0.1, b=w(98) - 0.1, end=w(103) - 0.05, left=("CURTIU", "CORRE PRA PORTA"), right=("COMENTOU “ESPELHO”", "CONTINUA OLHANDO"))
     cues = dict(face=face, dark=dark, hits=hits, push=push, marks=marks, drops=drops, blink=blink, whip=tw, seen=seen, end=end, corridor=(S[1]["t0"], S[1]["t1"]), door=S[2]["t0"], calls=[c(0), c(3), c(6)],
@@ -444,8 +444,8 @@ def cls():
     def lamps(t):
         q = blackout(t, [(1.35, 0.09), (1.52, 0.06), (see - 0.42, 0.42), (dark, 9)])
         q2 = blackout(t, [(see - 0.42, 0.42), (dark, 9)])
-        return dict(front=0.55 * q * flick(t, 201, deep=0.4) * (t < see - 0.42), back=0.55 * q2 * flick(t, 202, deep=0.5), moon=1.0 if t < dark else ease(t, dark + 0.2, dark + 1.2, 0, 0.8), ghost=1.0 * (see <= t < dark))
-    S.append(dict(name="c01", t0=t0, t1=t1, ks=span(0, dark, 5) + [t1], stage=stage, cam=cam, lamps=lamps, groups=("front", "back", "moon", "ghost"), fog=FOG, hand=0.25, dust=90, ev=0.3,
+        return dict(front=0.55 * q * flick(t, 201, deep=0.4) * (t < see - 0.42), back=0.55 * q2 * flick(t, 202, deep=0.5), moon=1.0 if t < dark else ease(t, dark + 0.2, dark + 1.2, 0, 0.10), ghost=1.0 * (see <= t < dark))
+    S.append(dict(name="c01", t0=t0, t1=t1, ks=span(0, dark, 5) + [t1], stage=stage, cam=cam, lamps=lamps, groups=("front", "back", "moon", "ghost"), fog=FOG, shake=[(see, 0.9)], zoom=lambda t: 1.0 if t < see else 1.10 + 0.28 * ease(t, see, dark, fn=lambda x: min(max(x, 0), 1)), hand=0.25, dust=90, ev=0.3,
                   vis=lambda t: see <= t < dark, pairs=[see, dark]))
 
     # 2, 3. Nelson on his round
@@ -767,7 +767,7 @@ def cls():
         g = 1.0 * any(a <= t < a + d for a, d in peek)
         return dict(front=0.0, back=0.13 * q * flick(t, 340, deep=0.8), moon=0.8 * q, torch=0.55 * q, key=1.0 * q, inside=(0.55 + 0.45 * flick(t, 341, 8)) * q * (0.35 if g else 1.0), ghost=1.35 * g * q)
     S.append(dict(name="c20", t0=t0, t1=D, ks=span(t0, D, 2.4), stage=stage, cam=lambda t: (lerp3((0.40, 3.75, 1.38), (0.80, 4.22, 1.52), ease(t, t0, D, fn=lambda x: min(max(x, 0), 1))), lerp3((2.15, 5.52, 1.28), (2.30, 5.60, 1.50), ease(t, t0, D)), ease(t, t0, D, -3, 2), ease(t, t0, D, 56, 38)),
-                  lamps=lamps, groups=("front", "back", "moon", "torch", "key", "inside", "ghost"), fog=FOG, hand=0.5, dust=60, ev=0.45, card=True, vis=lambda t: any(a <= t < a + d for a, d in peek), pairs=[x for a, d in peek for x in (a, a + d)]))
+                  lamps=lamps, groups=("front", "back", "moon", "torch", "key", "inside", "ghost"), fog=FOG, shake=[(peek[2][0], 1.3)], hand=0.5, dust=60, ev=0.45, card=True, vis=lambda t: any(a <= t < a + d for a, d in peek), pairs=[x for a, d in peek for x in (a, a + d)]))
     S.sort(key=lambda s: s["t0"])
     title = (dark + 0.35, S[0]["t1"])
     vote = dict(a=w(108) - 0.1, b=w(114) - 0.1, end=w(119) - 0.05, left=("CURTIU", "ABRE A PORTA"), right=("COMENTOU “CORRE”", "SAI DALI"))

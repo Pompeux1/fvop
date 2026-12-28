@@ -627,8 +627,8 @@ def nelson(name="nelson", pose="torch", hood=False):
             d = R @ np.array(dirf(x - cx))
             d = d + r.normal(0, 0.16, 3)
             st.append([a + (d * t + nn * (0.35 * t - 0.45 * t * t) * 1.2) * ln * r.uniform(.7, 1.1) for t in np.linspace(0, 1, 6)])
-        hair("tuft", np.array(st), col, 4, 0.0010, 0.00008, seed, 0.2, 0.0002)
-    gm = hair_mat("mousth", (0.22, 0.18, 0.15), 0.35)
+        hair("tuft", np.array(st), col, 3, 0.0012, 0.00013, seed, 0.35, 0.0002)
+    gm = hair_mat("mousth", (0.30, 0.26, 0.22), 0.35, (0.36, 0.32, 0.27))
     mz = h.raw[group("joint-mouth")].mean(0)[2]
     lips = raw[(np.abs(raw[:, 0]) < 0.003) & (raw[:, 2] > ey[0][2] - 0.10) & (raw[:, 2] < ey[0][2] - 0.02)]
     nose = lips[np.argmax(lips[:, 1])]

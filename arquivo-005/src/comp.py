@@ -71,7 +71,8 @@ class Film:
                 x += 0.007 * e * math.sin(d * 71)
                 y += 0.013 * e * math.cos(d * 58)
                 r += 0.55 * e * math.sin(d * 47)
-        return x, y, r, 1.055 * s.get("zoom", 1.0)
+        z = s.get("zoom", 1.0)
+        return x, y, r, 1.055 * (z(t) if callable(z) else z)
 
     def matrix(self, s, off):
         def M(ts):
@@ -88,7 +89,7 @@ class Film:
         off = s.get("off", 0.0)
         gains = s["lamps"](t)
         fog = s.get("fog")
-        a, z = self.clip(s).frame(t - off, gains, self.matrix(s, off), (W, H), shutter=1 / 60, fog=fog)
+        a, z = self.clip(s).frame(t - off, gains, self.matrix(s, off), (W, H), shutter=1 / 60, fog=fog, maxsub=s.get("sub", 10))
         cam = s["cam"](t)
         lit = max([float(np.max(v)) for v in gains.values()] + [0])
         if s.get("sky"):
