@@ -239,7 +239,7 @@ class Film:
             self.titles[key] = np.asarray(im.resize((W, H), Image.LANCZOS), np.float32) / 255
         return self.titles[key]
 
-    def stand(self, a, big, t, on, line, col, refl=0.42, sink=0.0):
+    def stand(self, a, big, t, on, line, col, refl=0.42, sink=0.0, dim=0.45):
         """Add letters and, under the line (a height at 1080x1920), their wavering double. sink: 0..1 slides them under."""
         y0 = int(line * W / 1080)
         big = np.roll(big, int(sink * 260), 0)
@@ -257,8 +257,8 @@ class Film:
         low = np.zeros_like(big)
         low[y0:] = r * refl * np.exp(-yy / 125.0)[:, None] * (0.75 + 0.25 * np.sin(yy * 0.5 - t * 8))[:, None]
         k = a.mean() * 0
-        shade = np.clip(soft_box(up, 14), 0, 1)[..., None]
-        return a * (1 - 0.45 * on * shade) + on * (1.9 * up + 1.5 * low + k)[..., None] * np.float32(col)
+        shade = np.clip(soft_box(up, 14) * (1.0 if dim < 0.5 else 2.2), 0, 1)[..., None]
+        return a * (1 - dim * on * shade) + on * (1.9 * up + 1.5 * low + k)[..., None] * np.float32(col)
 
     def title(self, a, t):
         t0, t1 = self.F["title"]
@@ -274,7 +274,7 @@ class Film:
                 u = t - t0
                 on = smooth(u / 0.18) * (1 - smooth((t - t1 + 0.26) / 0.26))
                 big = self.letters("h%d" % n, (("REGRA", 112, 470, 26), (str(n), 420, 745, 0)))
-                a = self.stand(a, big, t, on, 925, (1.0, 0.80, 0.44), sink=(1 - smooth(u / 0.30)) * 0.35)
+                a = self.stand(a, big, t, on, 925, (1.0, 0.80, 0.44), sink=(1 - smooth(u / 0.30)) * 0.35, dim=0.93 if n == 1 else 0.45)
         return a
 
     # ---- the rule that is in force, small, on top

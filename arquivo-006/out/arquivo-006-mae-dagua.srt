@@ -31,130 +31,138 @@ o rio levou.
 Regra um.
 
 9
-00:00:17,055 --> 00:00:20,715
-Entre as seis da noite e o meio-dia, o rio tem dona.
+00:00:16,975 --> 00:00:18,125
+Ao meio-dia...
 
 10
+00:00:18,145 --> 00:00:19,605
+e às seis da tarde...
+
+11
+00:00:19,625 --> 00:00:20,865
+o rio tem dona.
+
+12
 00:00:20,885 --> 00:00:24,565
 Se você não é batizado, fique longe da água.
 
-11
+13
 00:00:24,985 --> 00:00:26,415
 Regra dois.
 
-12
+14
 00:00:26,535 --> 00:00:29,950
 Se precisar entrar, amarre um alho no pulso.
 
-13
+15
 00:00:30,170 --> 00:00:32,995
 — Não tira isso do braço, meu filho.
 
-14
+16
 00:00:33,015 --> 00:00:35,145
 — Ela conhece quem é pagão.
 
-15
+17
 00:00:35,615 --> 00:00:36,935
 Regra três.
 
-16
+18
 00:00:37,055 --> 00:00:38,780
 Se os sapos calarem...
 
-17
+19
 00:00:39,350 --> 00:00:40,650
 saia da água.
 
-18
+20
 00:00:40,720 --> 00:00:41,875
 Devagar.
 
-19
+21
 00:00:41,895 --> 00:00:43,245
 Sem fazer onda.
 
-20
+22
 00:00:43,665 --> 00:00:44,890
 Regra quatro.
 
-21
+23
 00:00:45,010 --> 00:00:47,125
 Se ouvir uma mulher cantando,
 
-22
+24
 00:00:47,395 --> 00:00:49,305
 não procure de onde vem.
 
-23
+25
 00:00:49,725 --> 00:00:51,010
 Regra cinco.
 
-24
+26
 00:00:51,130 --> 00:00:53,655
 Se ela aparecer no meio do rio...
 
-25
+27
 00:00:53,775 --> 00:00:54,940
 não pisque.
 
-26
+28
 00:00:55,260 --> 00:00:57,085
 Cada vez que você pisca...
 
-27
+29
 00:00:57,305 --> 00:00:58,825
 ela chega mais perto.
 
-28
+30
 00:00:59,295 --> 00:01:01,015
 E não olhe pra baixo.
 
-29
+31
 00:01:01,235 --> 00:01:02,950
 Porque, debaixo da água...
 
-30
+32
 00:01:02,970 --> 00:01:04,735
 ela não tem pernas.
 
-31
+33
 00:01:05,255 --> 00:01:06,615
 Regra seis.
 
-32
+34
 00:01:06,735 --> 00:01:08,890
 Se ela oferecer o batismo...
 
-33
+35
 00:01:09,210 --> 00:01:10,410
 — Vem...
 
-34
+36
 00:01:10,480 --> 00:01:12,180
 — que eu te batizo.
 
-35
+37
 00:01:12,550 --> 00:01:13,890
 não responda.
 
-36
+38
 00:01:14,460 --> 00:01:15,955
 O Raimundo respondeu.
 
-37
+39
 00:01:16,375 --> 00:01:18,815
 De manhã, acharam só o alho...
 
-38
+40
 00:01:18,835 --> 00:01:19,700
 na beira.
 
-39
+41
 00:01:20,270 --> 00:01:21,140
 E você?
 
-40
+42
 00:01:21,160 --> 00:01:22,285
 É batizado?
 

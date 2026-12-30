@@ -828,6 +828,202 @@
      "end": 3.7
     }
    ]
+  },
+  "horas": {
+   "file": "horas.mp3",
+   "generation_id": "QnCnhdRhJfoUDCRrZJZ4",
+   "words": [
+    {
+     "text": "Quem",
+     "start": 0,
+     "end": 0.16
+    },
+    {
+     "text": "quebrou",
+     "start": 0.24,
+     "end": 0.56
+    },
+    {
+     "text": "uma...",
+     "start": 0.64,
+     "end": 1.28
+    },
+    {
+     "text": "o",
+     "start": 1.36,
+     "end": 1.44
+    },
+    {
+     "text": "rio",
+     "start": 1.52,
+     "end": 1.76
+    },
+    {
+     "text": "levou.",
+     "start": 1.88,
+     "end": 2.24
+    },
+    {
+     "text": "Regra",
+     "start": 2.8,
+     "end": 3.12
+    },
+    {
+     "text": "um.",
+     "start": 3.2,
+     "end": 3.4
+    },
+    {
+     "text": "Ao",
+     "start": 4.05,
+     "end": 4.18
+    },
+    {
+     "text": "meio-dia...",
+     "start": 4.24,
+     "end": 4.9
+    },
+    {
+     "text": "e",
+     "start": 5.22,
+     "end": 5.28
+    },
+    {
+     "text": "às",
+     "start": 5.32,
+     "end": 5.52
+    },
+    {
+     "text": "seis",
+     "start": 5.6,
+     "end": 5.76
+    },
+    {
+     "text": "da",
+     "start": 5.84,
+     "end": 5.92
+    },
+    {
+     "text": "tarde...",
+     "start": 6.0,
+     "end": 6.43
+    },
+    {
+     "text": "o",
+     "start": 6.7,
+     "end": 6.8
+    },
+    {
+     "text": "rio",
+     "start": 6.88,
+     "end": 7.12
+    },
+    {
+     "text": "tem",
+     "start": 7.24,
+     "end": 7.36
+    },
+    {
+     "text": "dona.",
+     "start": 7.4,
+     "end": 7.68
+    },
+    {
+     "text": "Se",
+     "start": 8.16,
+     "end": 8.24
+    },
+    {
+     "text": "você",
+     "start": 8.28,
+     "end": 8.48
+    },
+    {
+     "text": "não",
+     "start": 8.56,
+     "end": 8.72
+    },
+    {
+     "text": "é",
+     "start": 8.76,
+     "end": 8.8
+    },
+    {
+     "text": "batizado,",
+     "start": 8.92,
+     "end": 9.68
+    },
+    {
+     "text": "fique",
+     "start": 9.76,
+     "end": 10
+    },
+    {
+     "text": "longe",
+     "start": 10.16,
+     "end": 10.52
+    },
+    {
+     "text": "da",
+     "start": 10.56,
+     "end": 10.64
+    },
+    {
+     "text": "água.",
+     "start": 10.72,
+     "end": 11.04
+    },
+    {
+     "text": "Regra",
+     "start": 11.44,
+     "end": 11.68
+    },
+    {
+     "text": "dois.",
+     "start": 11.76,
+     "end": 12.24
+    },
+    {
+     "text": "Se",
+     "start": 12.64,
+     "end": 12.8
+    },
+    {
+     "text": "precisar",
+     "start": 12.88,
+     "end": 13.28
+    },
+    {
+     "text": "entrar,",
+     "start": 13.36,
+     "end": 14.08
+    },
+    {
+     "text": "amarre",
+     "start": 14.24,
+     "end": 14.48
+    },
+    {
+     "text": "um",
+     "start": 14.56,
+     "end": 14.64
+    },
+    {
+     "text": "alho",
+     "start": 14.72,
+     "end": 14.96
+    },
+    {
+     "text": "no",
+     "start": 15,
+     "end": 15.04
+    },
+    {
+     "text": "pulso.",
+     "start": 15.12,
+     "end": 15.6
+    }
+   ]
   }
  }
 }

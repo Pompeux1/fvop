@@ -108,6 +108,18 @@ def crickets(dur, seed=2):
     return norm(x)
 
 
+def cicadas(dur, seed=9):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(seed)
+    x = np.zeros((n, 2), np.float32)
+    for k in range(7):
+        f, rate = r.uniform(4300, 7200), r.uniform(85, 150)
+        g = np.clip(np.sin(2 * np.pi * rate * t + r.uniform(0, 6)) * 1.4, 0, 1) * (0.75 + 0.25 * np.sin(2 * np.pi * r.uniform(0.5, 1.6) * t + r.uniform(0, 6)))
+        x += stereo((g * (np.sin(2 * np.pi * f * t) + 0.6 * band(noise(n), f - 500, f + 500)) * r.uniform(0.4, 1.0)).astype(np.float32), r.uniform(-1, 1))
+    return norm(x)
+
+
 def lapping(dur, seed=3):
     """Slow water against wood: filtered noise in small swells, and bubbles."""
     n = int(dur * SR)
@@ -219,7 +231,7 @@ def regras(amb, F):
     ma = lambda i: T.W[("mae", i)]
     hush = w(67) + 0.12
     # the river, alive until the toads stop; from then on it never quite comes back
-    night = [(0, .75), (w(5), .75), (w(5) + .25, .10), (at("s02"), .25), (at("s02") + .5, .7), (at("s03"), 1), (at("s09"), .8), (at("s09") + .1, .45), (at("s11"), .5), (at("s11") + .1, 1.35), (hush, 1.35), (hush + .07, 0),
+    night = [(0, .75), (w(5), .75), (w(5) + .25, .10), (at("s02"), .25), (at("s02") + .5, .7), (at("s03"), 1), (at("s06n") - .1, 1), (at("s06n") + .15, .08), (at("s06") - .02, .08), (at("s06") + .5, 1), (at("s09"), .8), (at("s09") + .1, .45), (at("s11"), .5), (at("s11") + .1, 1.35), (hush, 1.35), (hush + .07, 0),
              (at("s25") - .1, 0), (at("s25") + .6, .35), (at("s26"), .45), (at("s26") + .2, .75), (w(142), .75), (w(142) + .4, .15), (D - .25, .3), (D, .75)]
     ch = chorus(D)[:n]
     amb[: len(ch)] += ch * env(len(ch), night)[:, None] * db(-15.5)
@@ -248,7 +260,11 @@ def regras(amb, F):
     # who broke one: wood knocks on wood
     for q in (0.5, 1.45, 2.3):
         place(amb, wet(stereo(hollow(), -0.3), HALL, 0.4), at("s05") + q, db(-19))
-    place(amb, riser(2.6, 90, 2400), w(43) - 2.4, db(-24))
+    place(amb, riser(2.6, 90, 2400), T.W[("horas", 18)][0] - 2.4, db(-24))
+    # noon: cicadas, one held breath of heat; they stop dead when the evening cuts in
+    c0, c1 = at("s06n"), to("s06n")
+    ci = cicadas(c1 - c0 + 0.5)
+    place(amb, ci * env(len(ci), [(0, 0), (0.25, .8), (c1 - c0 - 0.05, 1), (c1 - c0 + 0.06, 0), (c1 - c0 + 0.5, 0)])[:, None], c0, db(-25))
     # watched from the river
     place(amb, stereo(heartbeat(4, 0.98)), at("s07") + 0.1, db(-15))
     place(amb, wet(stereo(rustle(0.9)), TILE, 0.3), w(58), db(-25))
@@ -346,7 +362,7 @@ def main(kind, out_path):
             place(voice, level(wet(q, HALL, 0.16), NARR + 0.5), t)
             place(amb, level(pre, NARR - 13), t)
         else:
-            place(voice, decode(path, trim + clean), t)
+            place(voice, decode(path, trim + clean) * db(-1.1 if sg["take"] == "horas" else 0.0), t)       # a later recording, a touch louder
     {"regras": regras}[kind](amb, F)
     vrms = np.sqrt(np.convolve((voice[:, 0] ** 2 + voice[:, 1] ** 2) / 2, np.ones(2400) / 2400, mode="same"))
     # hold the bed down through a whole sentence: no pumping between the words

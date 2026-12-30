@@ -250,7 +250,24 @@ def mae_dagua():
     add("s05", t0, t1, 4, stage, cam, lambda t: dict(sky=2.0, moon=1.3, fill=1.2), ("sky", "moon", "fill"), mist=(0.12, 0.6, FOGN), sea=0.9, hand=0.5, ev=0.6,
         rings=lambda t: [(0.15 + 0.11 * (q - t0), 6.4 + 0.2 * (q - t0), q, 0.045, 0.26) for q in np.arange(t0 - 4, t1, 0.8)])
 
-    # ------------------------------------------------------------------ 6. rule one: the sun goes down on the river
+    # ------------------------------------------------------------------ 6. rule one, first hour: noon. She is there in full light too
+    o = lambda i: T.W[("horas", i)]
+    t0, t1 = S[-1]["t1"], o(10)[0] - 0.12
+
+    def stage():
+        import sets
+        import chars
+        sets.river(jet=False, hut=False, dusk=1.0, noon=True, moon_at=(-58, 62), clear=[(0, 10.5, 1.6)])
+        r, k = person("mae_neck", (0.0, 10.5, -0.05), math.pi)
+        rim("nf", "fill", (0.8, 8.2, 0.9), (0, 10.5, 0.15), 30, (0.7, 0.5), (0.9, 1.0, 0.95))
+        return lambda t: chars.turn(k, "phase", t * 0.8) + chars.turn(k, "smile", 0.0)
+
+    def cam(t):
+        k = ease(t, t0, t1, fn=lambda x: x)
+        return A([0.45 - 0.35 * k, 4.6 + 2.2 * k, 0.62 - 0.14 * k]), A([0.0, 14.0, -0.05 - 0.35 * k]), 1.5 - 1.5 * k, 46 - 8 * k
+    add("s06n", t0, t1, 3.6, stage, cam, lambda t: dict(sky=(2.1, 2.1, 1.95), moon=3.0, fill=1.4, eyes=0.8), ("sky", "moon", "fill", "eyes"), mist=(0.004, 0.7, (1.5, 1.5, 1.3)), sea=0.7, hand=0.6, ev=0.55)
+
+    # ------------------------------------------------------------------ 6b. second hour: six in the evening, the sun goes down on the river
     t0, t1 = S[-1]["t1"], w(44) - 0.12
 
     def stage():
@@ -259,13 +276,13 @@ def mae_dagua():
 
     def cam(t):
         k = ease(t, t0, t1)
-        return lerp3((0.9, -3.4, 4.6), (0.35, -0.6, 1.75), k), lerp3((0.2, 16, 1.0), (0.4, 18, 3.4), k), 0, 56
+        return lerp3((0.7, -2.4, 3.6), (0.35, -0.6, 1.75), k), lerp3((0.25, 16.5, 1.6), (0.4, 18, 3.4), k), 0, 56
 
     def lamps(t):
-        k = ease(t, w(32), w(43))
+        k = ease(t, o(12)[0], t1 - 0.2)
         a = lerp3((1.5, 1.45, 1.45), (0.09, 0.15, 0.30), k ** 0.7)
         return dict(sky=tuple(a), moon=0.8 * k ** 2)
-    add("s06", t0, t1, 3.4, stage, cam, lamps, ("sky", "moon"), mist=(0.07, 0.9, lambda t: tuple(lerp3(FOGD, FOGN, ease(t, w(32), w(43))))), sea=1.2, hand=0.4, ev=0.3, flies=(30, 0.9))
+    add("s06", t0, t1, 3.8, stage, cam, lamps, ("sky", "moon"), mist=(0.07, 0.9, lambda t: tuple(lerp3(FOGD, FOGN, ease(t, o(12)[0], t1 - 0.2)))), sea=1.2, hand=0.4, ev=0.3, flies=(30, 0.9))
 
     # ------------------------------------------------------------------ 7. from the water, something watches him
     t0, t1 = S[-1]["t1"], h[1] - 0.12
@@ -610,8 +627,8 @@ def mae_dagua():
 
     heads = [(i + 1, x - 0.10, T.we(j) + 0.42) for i, (x, j) in enumerate(zip(h, (31, 54, 64, 77, 89, 122)))]
     ends = [23.45, h[2] - 0.14, h[3] - 0.14, h[4] - 0.14, 61.15, w(130) - 0.12]
-    tx = ["DAS 6 DA NOITE AO MEIO-DIA: LONGE DA ÁGUA", "ALHO AMARRADO NO PULSO", "OS SAPOS CALARAM? SAIA DEVAGAR", "NÃO PROCURE A VOZ", "NÃO PISQUE. NÃO OLHE PRA BAIXO", "NÃO RESPONDA"]
-    at = [w(34), w(58), w(69), w(83), w(97), w(128)]
+    tx = ["MEIO-DIA E 6 DA TARDE: LONGE DA ÁGUA", "ALHO AMARRADO NO PULSO", "OS SAPOS CALARAM? SAIA DEVAGAR", "NÃO PROCURE A VOZ", "NÃO PISQUE. NÃO OLHE PRA BAIXO", "NÃO RESPONDA"]
+    at = [o(8)[0] + 0.45, w(58), w(69), w(83), w(97), w(128)]
     return dict(T=T, S=list(S), title=TITLE, vote=None, heads=heads, tags=[(i + 1, at[i], ends[i], tx[i]) for i in range(6)], cues={})
 
 

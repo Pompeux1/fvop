@@ -12,7 +12,7 @@ from kit import N, box, empty, lathe, mesh, plain, tube
 
 
 # ============================================================================ sky and water
-def sky(dusk=2.6, sun_az=90.0, night=False):
+def sky(dusk=2.6, sun_az=90.0, night=False, noon=False):
     """Low sun already behind the trees at the end of the river (+y). One light group ("sky"), tinted later by the hour."""
     w = bpy.context.scene.world
     t = w.node_tree
@@ -38,6 +38,9 @@ def sky(dusk=2.6, sun_az=90.0, night=False):
         c = g.mix(g.math("MULTIPLY", cl, 0.75), c, g.mix(g.math("MINIMUM", glow, 1.0), (0.010, 0.014, 0.022), (0.16, 0.19, 0.22)))
         st = g.node("TexVoronoi", {"Vector": d, "Scale": 130.0}).outputs[0]
         c = g.mix(1.0, c, g.math("MULTIPLY", g.ramp(st, [(0.030, 1.0), (0.055, 0.0)]), g.math("SUBTRACT", 1.0, cl)), "ADD")
+    if noon:                                                          # the hour without shadows: white haze low, hard blue above, few clouds
+        c = g.ramp(g.math("MAXIMUM", up, 0.0), [(0.0, (0.95, 0.98, 0.95)), (0.12, (0.55, 0.74, 0.92)), (0.45, (0.16, 0.36, 0.72)), (1.0, (0.07, 0.20, 0.52))])
+        c = g.mix(g.ramp(g.noise(v, 1.5, 7, 0.6, 0.4), [(0.50, 0.0), (0.70, 0.9)]), c, (1.15, 1.13, 1.08))
     g.set(bg.inputs[0], c)
     bg.inputs[1].default_value = dusk
     w.lightgroup = "sky"
@@ -554,10 +557,13 @@ def frog(loc, rot=0.0, sc=1.0):
 
 
 # ============================================================================ the whole place
-def river(leaves=1.0, dense=1.0, y1=62, hut=True, jet=True, pads=True, dusk=2.6, seed=4, clear=(), night=False, moon_at=(88, 19)):
+def river(leaves=1.0, dense=1.0, y1=62, hut=True, jet=True, pads=True, dusk=2.6, seed=4, clear=(), night=False, moon_at=(88, 19), noon=False):
     S = {}
-    sky(dusk, night=night)
-    S["moon"] = moon(*moon_at)
+    sky(dusk, night=night, noon=noon)
+    S["moon"] = moon(*moon_at, disc=not noon)
+    if noon:
+        l = bpy.data.objects["moon"].data
+        l.energy, l.color, l.angle = 9.0, (1.0, 0.94, 0.82), math.radians(0.6)
     S["water"] = water()
     S["f"] = forest(seed, y1=y1, dense=dense, leaves=leaves)
     if jet:

@@ -17,11 +17,12 @@ CAP_MAXW = 880
 END_HOLD = 2.2
 PRE = 0.9
 
+GAP1 = 0.1100            # set below: what follows the hours stays exactly where it was
 # (take, first word, last word, gap before)
 SEGS = {"regras": [
     ("regras", 0, 8, 0.35), ("regras", 9, 17, 0.45),
     ("regras", 18, 23, 2.3), ("regras", 24, 29, 0.35),
-    ("regras", 30, 31, 0.7), ("regras", 32, 43, 0.35), ("regras", 44, 52, 0.40),
+    ("regras", 30, 31, 0.7), ("horas", 8, 14, 0.27), ("horas", 15, 18, 0.10), ("regras", 44, 52, GAP1),
     ("regras", 53, 54, 0.65), ("regras", 55, 62, 0.35), ("avo", 0, 6, 0.45), ("avo", 7, 11, 0.20),
     ("regras", 63, 64, 0.7), ("regras", 65, 68, 0.35), ("regras", 69, 71, 0.8), ("regras", 72, 75, 0.30),
     ("regras", 76, 77, 0.65), ("regras", 78, 82, 0.35), ("regras", 83, 87, 0.5),
@@ -30,7 +31,7 @@ SEGS = {"regras": [
     ("regras", 121, 122, 0.75), ("regras", 123, 127, 0.35), ("mae", 0, 0, 0.55), ("mae", 1, 4, 0.3), ("regras", 128, 129, 0.6),
     ("regras", 130, 132, 0.8), ("regras", 133, 140, 0.65), ("regras", 141, 142, 0.8), ("regras", 143, 144, 0.25)]}
 HEADS = {("regras", i): n for n, i in enumerate((30, 53, 63, 76, 88, 121), 1)}      # "Regra um.": shown as a figure, not as a caption
-TEMPO = {k: 1.0 for k in ("regras", "avo", "mae")}
+TEMPO = {k: 1.0 for k in ("regras", "avo", "mae", "horas")}
 MAIN = {}
 DOOR = {"regras": "mae"}
 
